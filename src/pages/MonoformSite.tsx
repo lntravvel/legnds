@@ -22,6 +22,7 @@ import {
   Radio,
   Video,
   Download,
+  Users,
 } from 'lucide-react';
 import { BrandIcons } from '../components/BrandIcons';
 
@@ -94,95 +95,36 @@ const SHOWREEL_VIDEOS: YoutubeShowreelItem[] = [
   },
 ];
 
-const CrispSnapchatIcon: React.FC<{ className?: string }> = ({ className }) => (
-  <svg viewBox="0 0 64 64" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
-    <rect width="64" height="64" rx="16" fill="#FFFC00" />
-    <path
-      d="M32 13C24.5 13 20 17.8 20 24.8C20 26.8 20.3 28.6 20.7 30C20.9 30.6 20.5 31.1 19.9 31.3C18.4 31.8 16.5 32.1 15.6 32.9C15.1 33.4 15.1 34.3 15.7 34.9C16.7 35.8 19.2 36.6 20.6 37.3C21.1 37.6 21.3 38.2 21 38.8C19.8 41.3 17.5 43.7 14.3 44.7C13.6 44.9 13.4 45.8 14 46.3C15.8 47.9 18.8 48.6 21.5 48.8C22.2 48.9 22.7 49.4 23.1 49.9C24.4 51.3 27.5 52.5 32 52.5C36.5 52.5 39.6 51.3 40.9 49.9C41.3 49.4 41.8 48.9 42.5 48.8C45.2 48.6 48.2 47.9 50 46.3C50.6 45.8 50.4 44.9 49.7 44.7C46.5 43.7 44.2 41.3 43 38.8C42.7 38.2 42.9 37.6 43.4 37.3C44.8 36.6 47.3 35.8 48.3 34.9C48.9 34.3 48.9 33.4 48.4 32.9C47.5 32.1 45.6 31.8 44.1 31.3C43.5 31.1 43.1 30.6 43.3 30C43.7 28.6 44 26.8 44 24.8C44 17.8 39.5 13 32 13Z"
-      fill="#FFFFFF"
-      stroke="#000000"
-      strokeWidth="2.8"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
-
-const CrispTelegramIcon: React.FC<{ className?: string }> = ({ className }) => (
-  <svg viewBox="0 0 64 64" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
-    <rect width="64" height="64" rx="16" fill="url(#tg-grad)" />
-    <defs>
-      <linearGradient id="tg-grad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-        <stop stopColor="#37BBFE" />
-        <stop offset="1" stopColor="#007DBB" />
-      </linearGradient>
-    </defs>
-    <path
-      d="M47.6 18.2L14.2 31.1C11.9 32 11.9 33.3 13.8 33.9L22.4 36.6L42.2 24.1C43.1 23.5 44 23.8 43.3 24.5L27.2 39L26.6 48.1C27.5 48.1 28.1 47.7 28.7 47.1L33.1 42.8L42.2 49.5C43.9 50.4 45.1 49.9 45.5 47.9L51.3 20.5C51.9 18.1 50.3 17.1 47.6 18.2Z"
-      fill="#FFFFFF"
-    />
-  </svg>
-);
-
-const CrispYouTubeIcon: React.FC<{ className?: string }> = ({ className }) => (
-  <svg viewBox="0 0 64 64" fill="none" className={className} xmlns="http://www.w3.org/2000/svg">
-    <rect width="64" height="64" rx="16" fill="#FF0000" />
-    <path
-      d="M50.8 23.3C50.3 21.3 48.7 19.7 46.7 19.2C43.1 18.2 32 18.2 32 18.2C32 18.2 20.9 18.2 17.3 19.2C15.3 19.7 13.7 21.3 13.2 23.3C12.2 26.9 12.2 32 12.2 32C12.2 32 12.2 37.1 13.2 40.7C13.7 42.7 15.3 44.3 17.3 44.8C20.9 45.8 32 45.8 32 45.8C32 45.8 43.1 45.8 46.7 44.8C48.7 44.3 50.3 42.7 50.8 40.7C51.8 37.1 51.8 32 51.8 32C51.8 32 51.8 26.9 50.8 23.3Z"
-      fill="#FFFFFF"
-    />
-    <path d="M28 38.2V25.8L38.8 32L28 38.2Z" fill="#FF0000" />
-  </svg>
-);
-
-const SOCIAL_CHANNELS = [
+const AGENCY_FAQS = [
   {
-    id: 'whatsapp',
-    nameAr: 'واتساب',
-    nameEn: 'WhatsApp',
-    url: 'https://wa.me/201069560025',
-    Icon: BrandIcons.WhatsApp,
+    qAr: 'من يستطيع الانضمام لوكالة الأساطير؟',
+    qEn: 'Who can join Legends Agency?',
+    aAr: 'أي مذيع أو صانع محتوى جاد (+18) على تانجو لايف أو زينا لايف — من المبدعين الصاعدين وحتى المحترفين من جميع الدول، مع التركيز على الاستمرارية وجودة البث.',
+    aEn: 'Any serious adult (18+) broadcaster on Tango Live or Xena Live — from rising creators to experienced streamers worldwide.',
   },
   {
-    id: 'telegram',
-    nameAr: 'تيليجرام',
-    nameEn: 'Telegram',
-    url: 'https://t.me/legeends1agency',
-    Icon: CrispTelegramIcon,
+    qAr: 'هل هناك أي تكلفة أو رسوم للانضمام؟',
+    qEn: 'Is there any cost to join?',
+    aAr: 'لا، صفر رسوم. الانضمام للوكالة وتوثيق الحساب والتدريب مجاني تماماً 100%. نحن ننجح معاً؛ عندما ينمو بثك تنمو الوكالة.',
+    aEn: 'Zero. Joining Legends Agency, verification, and mentorship are completely free.',
   },
   {
-    id: 'tiktok',
-    nameAr: 'تيك توك',
-    nameEn: 'TikTok',
-    url: 'https://www.tiktok.com/@legends.1.agency',
-    Icon: BrandIcons.TikTok,
+    qAr: 'كيف يتم صرف المستحقات والمكافآت الشهرية؟',
+    qEn: 'How do monthly payouts and bonuses work?',
+    aAr: 'تُصرف حصتك الأساسية عبر المنصة وفق جدولها الرسمي، وتُضاف المكافآت الشهرية المعتمدة للملتزمين في موعدها كل شهر. تُعرض كافة القيم والتفاصيل المالية حصرياً عبر إدارة الوكالة.',
+    aEn: 'Platform shares settle on schedule, plus monthly agency bonuses for active creators. Exact financial details are shared privately by Management.',
   },
   {
-    id: 'instagram',
-    nameAr: 'انستجرام',
-    nameEn: 'Instagram',
-    url: 'https://www.instagram.com/legends_agenccy/',
-    Icon: BrandIcons.Instagram,
+    qAr: 'ما نوع الدعم الذي أحصل عليه بعد الانضمام؟',
+    qEn: 'What kind of support do I get?',
+    aAr: 'دعم بشري فوري 24/7، إرشاد وتدريب شخصي من أنجح المبدعين، حماية مباشرة للحساب بالتنسيق مع إدارات المنصات، ومجتمع عالمي من المذيعين.',
+    aEn: '24/7 human support, direct mentorship from top broadcasters, account protection, and a global creator community.',
   },
   {
-    id: 'snapchat',
-    nameAr: 'سناب شات',
-    nameEn: 'Snapchat',
-    url: 'https://www.snapchat.com/@legeendsagency',
-    Icon: CrispSnapchatIcon,
-  },
-  {
-    id: 'youtube',
-    nameAr: 'يوتيوب',
-    nameEn: 'YouTube',
-    url: 'https://www.youtube.com/shorts/Fykwnnekw-U',
-    Icon: CrispYouTubeIcon,
-  },
-  {
-    id: 'facebook',
-    nameAr: 'فيسبوك',
-    nameEn: 'Facebook',
-    url: 'https://www.facebook.com/share/18K86fqxqd/?mibextid=wwXIfr',
-    Icon: BrandIcons.Facebook,
+    qAr: 'ما مدة الاتفاق مع الوكالة؟',
+    qEn: 'How long is the agreement?',
+    aAr: 'مرن وواضح بدون قيود قاسية؛ نحن نحتفظ بالمبدعين لأنهم يلمسون الدعم الحقيقي ويرغبون بالبقاء، وليس لأنهم مجبرون.',
+    aEn: 'Flexible with no harsh lock-ins — creators stay with Legends because they want to, not because they have to.',
   },
 ];
 
@@ -297,6 +239,7 @@ export function MonoformSite() {
   // Discreet Fixed System & Rewards Vault State (Collapsed by default so it stays subtle & exclusive!)
   const [vaultOpen, setVaultOpen] = useState(false);
   const [selectedTierIdx, setSelectedTierIdx] = useState(2);
+  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
 
   // Lightweight On-Demand Modals
   const [xenaDetailsOpen, setXenaDetailsOpen] = useState(false);
@@ -550,7 +493,7 @@ export function MonoformSite() {
               <div className="w-4 h-4 rounded-md overflow-hidden shrink-0 border border-white/25">
                 <BrandIcons.Tango className="w-full h-full" />
               </div>
-              <span>{isAr ? 'تحميل تانجو' : 'Tango Download'}</span>
+              <span>{isAr ? 'تحميل تانجو والروابط' : 'Tango & Links'}</span>
               <Download className="w-3.5 h-3.5 shrink-0" />
             </button>
 
@@ -580,10 +523,10 @@ export function MonoformSite() {
               </button>
               <button
                 type="button"
-                onClick={() => scrollToSection('showreel')}
+                onClick={() => scrollToSection('faq')}
                 className="hover:text-white transition cursor-pointer"
               >
-                {isAr ? 'أعمالنا' : 'Showreel'}
+                {isAr ? 'الأسئلة' : 'FAQ'}
               </button>
             </nav>
           </div>
@@ -1392,66 +1335,100 @@ export function MonoformSite() {
       </section>
 
       {/* =====================================================================
-          4. MODERN BENTO 2.0 GRID: AGENCY STANDARDS & 3-STEP ONBOARDING
+          4. WHY LEGENDS (ALL 6 REASONS EXCLUSIVE TO MAIN PAGE — ZERO DUPLICATION)
          ===================================================================== */}
       <section id="benefits" className="py-16 sm:py-24 bg-[#000000] border-b border-white/[0.07]">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-12">
           <div className="reveal-item max-w-2xl space-y-2.5">
             <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#d4af37]">
-              {isAr ? 'EXECUTIVE STANDARDS · معايير الأساطير' : 'WHY LEGENDS AGENCY'}
+              {isAr ? 'WHY LEGENDS · لماذا ليجندز' : 'WHY LEGENDS'}
             </div>
             <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#f5f5f7]">
-              {isAr ? 'تقنيات إدارة حديثة تصنع فارقاً حقيقياً.' : 'Modern Management Built for Creators.'}
+              {isAr
+                ? 'صُممت للمبدعين الذين لم يعودوا يقبلون بالقليل.'
+                : 'Built for creators who are done settling.'}
             </h2>
             <p className="text-sm sm:text-base text-[#86868b]">
               {isAr
-                ? 'منظومة عمل احترافية تمنحك التوثيق، التدريب، والحماية الكاملة لتتفرغ لتقديم أفضل محتوى.'
-                : 'A refined operational structure giving you verification, mentorship, and 24/7 protection.'}
+                ? 'ستة أسباب تجعل أفضل صناع المحتوى والمذيعين يختارون وكالة الأساطير.'
+                : 'Six reasons top creators choose Legends Agency over everyone else.'}
             </p>
           </div>
 
-          {/* Upgraded Modern Bento 2.0 Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {/* 6 Modern Bento 2.0 Spotlight Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {[
               {
                 num: '01',
-                Icon: ShieldCheck,
-                chipAr: 'تفعيل فوري',
-                chipEn: 'Instant Code',
-                titleAr: 'توثيق رسمي ومعتمد',
-                titleEn: 'Official Verification',
-                descAr: 'ربط حسابك مباشرة بكود الوكالة الرسمي وتفعيل شارة المذيع المعتمد مجاناً.',
-                descEn: 'Direct linking to our official agency code with verified broadcaster status.',
+                Icon: TrendingUp,
+                chipAr: 'عوائد متميزة',
+                chipEn: 'Top Splits',
+                titleAr: 'نسب وعوائد من الطراز الأول',
+                titleEn: 'Top-Tier Revenue Splits',
+                descAr:
+                  'نسب مشاركة متميزة ومكافآت قائمة على الأهداف تضاعف ثمار مجهودك، وتُعرض تفاصيلها عبر الإدارة.',
+                descEn:
+                  'Top-tier revenue splits and goal-based rewards tailored to multiply your effort.',
               },
               {
                 num: '02',
-                Icon: TrendingUp,
-                chipAr: 'تطوير مستمر',
-                chipEn: 'Growth Engine',
-                titleAr: 'تأهيل وتصدر البث',
-                titleEn: 'Audience & Explore Growth',
-                descAr: 'تدريب عملي على الإضاءة والصوت وإدارة الحوار لجذب المتابعين وتصدر الصفحات.',
-                descEn: 'Practical coaching on lighting, audio, and engagement to scale your audience.',
+                Icon: Award,
+                chipAr: 'مكافآت منتظمة',
+                chipEn: 'Monthly Bonus',
+                titleAr: 'مكافآت شهرية دائمة',
+                titleEn: 'Permanent Monthly Bonuses',
+                descAr:
+                  'كل مبدع نشط يحصل على نظام مكافآت شهرية إضافية بجانب حصته الأساسية، تُعتمد في موعدها كل شهر.',
+                descEn:
+                  'Active broadcasters qualify for monthly agency bonuses on top of platform shares.',
               },
               {
                 num: '03',
-                Icon: Headphones,
-                chipAr: 'استجابة 24/7',
-                chipEn: '24/7 Shield',
-                titleAr: 'حماية ودعم فني مباشر',
-                titleEn: 'Direct Account Protection',
-                descAr: 'فريق إداري متخصص لحل المشكلات التقنية وحماية حسابك بالتواصل المباشر مع المنصة.',
-                descEn: 'Dedicated supervisors resolving technical issues and protecting your profile.',
+                Icon: Sparkles,
+                chipAr: 'توجيه مباشر',
+                chipEn: 'Mentorship',
+                titleAr: 'إرشاد وتدريب شخصي',
+                titleEn: 'Direct 1-on-1 Mentorship',
+                descAr:
+                  'تعلّم مباشرة من أنجح المبدعين ومشرفي البث؛ تدريب عملي حقيقي لتصدر البث بدون حشو.',
+                descEn:
+                  'Learn directly from top broadcasters and supervisors. Real coaching, zero fluff.',
               },
               {
                 num: '04',
-                Icon: Award,
-                chipAr: 'خصوصية تامة',
-                chipEn: 'Private Desk',
-                titleAr: 'إدارة عقود ومكافآت خاصة',
-                titleEn: 'Confidential Rewards Desk',
-                descAr: 'متابعة دقيقة لساعات نشاطك وصرف المستحقات والمكافآت بسرية وموثوقية عبر الإدارة.',
-                descEn: ' Confidential, punctual monthly settlements handled directly by agency management.',
+                Icon: Headphones,
+                chipAr: 'استجابة 24/7',
+                chipEn: '24/7 Support',
+                titleAr: 'دعم بشري فوري 24/7',
+                titleEn: '24/7 Human Support',
+                descAr:
+                  'علقت أثناء البث أو لديك استفسار؟ مشرف بشري حقيقي يرد عليك خلال دقائق في أي توقيت.',
+                descEn:
+                  'Got stuck mid-live? A real human supervisor replies in minutes across any timezone.',
+              },
+              {
+                num: '05',
+                Icon: ShieldCheck,
+                chipAr: 'حماية رسمية',
+                chipEn: 'Protection',
+                titleAr: 'حماية الحساب المباشرة',
+                titleEn: 'Direct Account Protection',
+                descAr:
+                  'خط تواصل مباشر مع شركاء وإدارات المنصات لمعالجة أي مشكلة تقنية أو طارئة بسرعة ونظافة.',
+                descEn:
+                  'Direct line to platform partners so account issues get resolved fast and clean.',
+              },
+              {
+                num: '06',
+                Icon: Users,
+                chipAr: '+12,000 مبدع',
+                chipEn: 'Global Family',
+                titleAr: 'مجتمع عالمي من النجوم',
+                titleEn: 'Global Creator Community',
+                descAr:
+                  'عائلة من آلاف المذيعين عبر الشرق الأوسط وأوروبا وآسيا والأمريكتين ينمون ويتألقون معاً.',
+                descEn:
+                  'A family of thousands of broadcasters across MENA, Europe, Asia, and the Americas.',
               },
             ].map((item) => (
               <VipSpotlightCard key={item.num} className="reveal-item p-6">
@@ -1474,7 +1451,7 @@ export function MonoformSite() {
                   </div>
                 </div>
                 <div className="pt-5 mt-4 border-t border-white/[0.06] flex items-center justify-between text-[10px] font-mono text-white/35">
-                  <span>LEGENDS · STD</span>
+                  <span>LEGENDS · VIP</span>
                   <span>{item.num}</span>
                 </div>
               </VipSpotlightCard>
@@ -1594,9 +1571,57 @@ export function MonoformSite() {
       </section>
 
       {/* =====================================================================
-          6. TACTILE VIP APPLICATION DESK & OFFICIAL CHANNELS
+          5B. FAQ SECTION (EXCLUSIVE TO MAIN PAGE — ZERO DUPLICATION)
          ===================================================================== */}
-      <section id="apply" className="py-16 sm:py-24 bg-[#000000]">
+      <section id="faq" className="py-16 sm:py-20 bg-[#000000] border-b border-white/[0.07]">
+        <div className="max-w-4xl mx-auto px-5 sm:px-8 space-y-8">
+          <div className="reveal-item text-center space-y-2">
+            <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#d4af37]">
+              {isAr ? 'FAQ · الأسئلة الشائعة' : 'FREQUENTLY ASKED QUESTIONS'}
+            </div>
+            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#f5f5f7]">
+              {isAr ? 'أسئلة، بإجاباتها الواضحة.' : 'Questions, answered.'}
+            </h2>
+          </div>
+
+          <div className="reveal-item space-y-3">
+            {AGENCY_FAQS.map((faq, idx) => {
+              const open = openFaqIdx === idx;
+              return (
+                <div
+                  key={idx}
+                  className="rounded-2xl bg-[#0b0c11] border border-white/[0.09] overflow-hidden"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaqIdx(open ? null : idx)}
+                    className="w-full p-4 sm:p-5 text-start flex items-center justify-between gap-3 cursor-pointer hover:bg-white/[0.02] transition"
+                  >
+                    <span className="text-xs sm:text-sm font-bold text-[#f5f5f7]">
+                      {isAr ? faq.qAr : faq.qEn}
+                    </span>
+                    <ChevronDown
+                      className={`w-4 h-4 text-[#d4af37] shrink-0 transition-transform duration-200 ${
+                        open ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                  {open && (
+                    <div className="px-4 sm:px-5 pb-4 sm:pb-5 text-xs sm:text-[13px] text-[#a1a1a6] leading-relaxed border-t border-white/[0.06] pt-3">
+                      {isAr ? faq.aAr : faq.aEn}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          6. TACTILE VIP APPLICATION DESK & PORTAL TO DOWNLOAD/LINKS PAGE
+         ===================================================================== */}
+      <section id="apply" className="py-16 sm:py-24 bg-[#050508]">
         <div className="max-w-6xl mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
             {/* APPLICATION CARD (7 COLS) */}
@@ -1849,46 +1874,47 @@ export function MonoformSite() {
                 </div>
               </VipSpotlightCard>
 
-              {/* Official Social Channels & QR Card */}
+              {/* Portal Card to Dedicated Download, Links, Team & QR Page (Zero Duplicate Link Grids!) */}
               <VipSpotlightCard className="reveal-item p-6">
-                <div className="space-y-5">
-                  <div className="flex items-center justify-between gap-4">
-                    <div className="space-y-1">
-                      <h3 className="text-base font-bold text-[#f5f5f7]">
-                        {isAr ? 'المنصات الرسمية للوكالة' : 'Official Agency Channels'}
-                      </h3>
-                      <p className="text-xs text-[#86868b]">
-                        {isAr ? 'تابع أحدث الفعاليات وأخبار نجوم الأساطير' : 'Follow Legends official social accounts'}
-                      </p>
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <div className="w-11 h-11 rounded-2xl overflow-hidden border border-white/15 p-0.5 bg-black shrink-0">
+                        <BrandIcons.Tango className="w-full h-full rounded-xl" />
+                      </div>
+                      <div>
+                        <h3 className="text-base font-bold text-[#f5f5f7]">
+                          {isAr ? 'صفحة التحميل والروابط الرسمية' : 'Download, Links & Admins Hub'}
+                        </h3>
+                        <p className="text-xs text-[#86868b]">
+                          {isAr
+                            ? 'تحميل تانجو (أندرويد وآيفون) + روابط السوشيال وحسابات الإداريين بالـ QR'
+                            : 'Tango APK/iOS downloads, all social QR codes & admin profiles'}
+                        </p>
+                      </div>
                     </div>
                     <button
                       type="button"
                       onClick={() => setQrModalOpen(true)}
                       className="px-3 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.12] text-xs font-semibold text-[#f5d08a] flex items-center gap-1.5 transition cursor-pointer shrink-0"
+                      title="QR"
                     >
                       <QrCode className="w-4 h-4" />
-                      <span>QR</span>
                     </button>
                   </div>
 
-                  <div className="grid grid-cols-4 sm:grid-cols-7 lg:grid-cols-4 gap-2.5">
-                    {SOCIAL_CHANNELS.map((ch) => (
-                      <a
-                        key={ch.id}
-                        href={ch.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="p-2.5 rounded-2xl bg-white/[0.03] hover:bg-white/[0.09] border border-white/[0.08] hover:border-[#d4af37]/40 flex flex-col items-center justify-center gap-1.5 text-center transition"
-                      >
-                        <div className="w-7 h-7 rounded-lg overflow-hidden flex items-center justify-center">
-                          <ch.Icon className="w-full h-full" />
-                        </div>
-                        <span className="text-[10px] text-[#a1a1a6] truncate w-full">
-                          {isAr ? ch.nameAr : ch.nameEn}
-                        </span>
-                      </a>
-                    ))}
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => switchView('tango')}
+                    className="tango-glow-tab w-full py-3 px-4 rounded-2xl text-[#fff5db] text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition cursor-pointer"
+                  >
+                    <Download className="w-4 h-4 text-amber-300" />
+                    <span>
+                      {isAr
+                        ? 'افتح صفحة التحميل والروابط وفريق الإدارة'
+                        : 'Open Download, Links & Team Page'}
+                    </span>
+                  </button>
                 </div>
               </VipSpotlightCard>
             </div>

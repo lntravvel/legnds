@@ -1,37 +1,27 @@
 import React, { useState, useEffect } from 'react';
 import {
   Download,
-  Smartphone,
-  ArrowUpRight,
-  ChevronDown,
+  ArrowRight,
+  ArrowLeft,
   ChevronLeft,
   ChevronRight,
-  ShieldCheck,
-  Headphones,
-  TrendingUp,
-  Users,
-  Award,
-  Sparkles,
-  QrCode,
+  Crown,
+  Mail,
+  MessageCircle,
   Copy,
   Check,
   X,
-  Lock,
-  Clock,
-  CheckCircle2,
-  Mail,
-  Crown,
-  MessageCircle,
   ExternalLink,
+  Maximize2,
 } from 'lucide-react';
 import { BrandIcons } from './BrandIcons';
 
-// Exact Direct Tango Live Android APK URL from legendsagency.app
+// Exact Direct Tango Live Android APK URL & Version from legendsagency.app
 const TANGO_ANDROID_APK_URL =
   'https://resources.tango.me/web/tango-Tango_APK-android-9.84.7-20261110232620-production-assemblefullrelease-all.apk';
 const TANGO_APK_VERSION = '9.84.7';
 
-// Official Tango Desk WhatsApp & Channels from legendsagency.app
+// Exact Tango WhatsApp & Social Links from legendsagency.app
 const TANGO_WHATSAPP_URL = 'https://wa.me/447456068422';
 
 const CrispSnapchatIcon: React.FC<{ className?: string }> = ({ className }) => (
@@ -47,280 +37,117 @@ const CrispSnapchatIcon: React.FC<{ className?: string }> = ({ className }) => (
   </svg>
 );
 
-const EmailCardIcon: React.FC<{ className?: string }> = ({ className }) => (
+const EmailBlueIcon: React.FC<{ className?: string }> = ({ className }) => (
   <div
-    className={`${className} rounded-[22%] bg-gradient-to-br from-[#d4af37] to-[#8a6d1b] flex items-center justify-center text-black`}
+    className={`${className} rounded-xl bg-[#3b82f6]/15 border border-[#3b82f6]/40 flex items-center justify-center text-[#60a5fa]`}
   >
     <Mail className="w-4 h-4" />
   </div>
 );
 
-interface TangoChannelItem {
+interface ChannelItem {
   id: string;
-  nameAr: string;
   nameEn: string;
+  nameAr: string;
   url: string;
-  inIosModal?: boolean;
+  inIosModal: boolean;
   Icon: React.FC<{ className?: string }>;
 }
 
-const TANGO_SOCIAL_CHANNELS: TangoChannelItem[] = [
-  {
-    id: 'whatsapp',
-    nameAr: 'واتساب تانجو',
-    nameEn: 'WhatsApp',
-    url: TANGO_WHATSAPP_URL,
-    inIosModal: true,
-    Icon: BrandIcons.WhatsApp,
-  },
+const STAY_CONNECTED_CHANNELS: ChannelItem[] = [
   {
     id: 'instagram',
-    nameAr: 'انستجرام',
     nameEn: 'Instagram',
+    nameAr: 'Instagram',
     url: 'https://www.instagram.com/legendsleegends/?hl=ar',
     inIosModal: true,
     Icon: BrandIcons.Instagram,
   },
   {
-    id: 'snapchat',
-    nameAr: 'سناب شات',
-    nameEn: 'Snapchat',
-    url: 'https://www.snapchat.com/add/legends-agencyt?share_id=4qWfME7YYNE&locale=ar-AE',
-    inIosModal: true,
-    Icon: CrispSnapchatIcon,
-  },
-  {
     id: 'facebook',
-    nameAr: 'فيسبوك',
     nameEn: 'Facebook',
+    nameAr: 'Facebook',
     url: 'https://www.facebook.com/profile.php?id=61595009116087',
     inIosModal: true,
     Icon: BrandIcons.Facebook,
   },
   {
+    id: 'whatsapp',
+    nameEn: 'WhatsApp',
+    nameAr: 'WhatsApp',
+    url: TANGO_WHATSAPP_URL,
+    inIosModal: true,
+    Icon: BrandIcons.WhatsApp,
+  },
+  {
+    id: 'snapchat',
+    nameEn: 'Snapchat',
+    nameAr: 'Snapchat',
+    url: 'https://www.snapchat.com/add/legends-agencyt?share_id=4qWfME7YYNE&locale=ar-AE',
+    inIosModal: true,
+    Icon: CrispSnapchatIcon,
+  },
+  {
     id: 'tiktok',
-    nameAr: 'تيك توك',
     nameEn: 'TikTok',
+    nameAr: 'TikTok',
     url: 'https://www.tiktok.com/@legends_agencyt',
     inIosModal: false,
     Icon: BrandIcons.TikTok,
   },
   {
     id: 'email',
-    nameAr: 'البريد الرسمي',
     nameEn: 'Email',
+    nameAr: 'Email',
     url: 'mailto:legends56272@gmail.com',
     inIosModal: false,
-    Icon: EmailCardIcon,
+    Icon: EmailBlueIcon,
   },
 ];
 
-interface TangoAdminMember {
+interface AdminMember {
   id: string;
-  nameAr: string;
   nameEn: string;
-  roleAr: string;
+  nameAr: string;
   roleEn: string;
-  isOwner?: boolean;
+  roleAr: string;
   tangoUrl: string;
 }
 
-const TANGO_ADMINS: TangoAdminMember[] = [
+const LEGENDS_ADMINS: AdminMember[] = [
   {
     id: 'abdullah',
-    nameAr: 'عبدالله (Abdullah)',
     nameEn: 'Abdullah',
-    roleAr: 'مالك الوكالة',
+    nameAr: 'Abdullah · عبدالله',
     roleEn: 'AGENCY OWNER',
-    isOwner: true,
+    roleAr: 'مالك الوكالة',
     tangoUrl: 'https://www.tango.me/scHzDs-g7kXh_YS3L63g5Q',
   },
   {
     id: 'khaled',
-    nameAr: 'خالد (Khaled)',
     nameEn: 'Khaled',
-    roleAr: 'إداري الوكالة',
+    nameAr: 'Khaled · خالد',
     roleEn: 'AGENCY ADMIN',
+    roleAr: 'إداري الوكالة',
     tangoUrl: 'https://www.tango.me/6jQJbsYPNaQvCRmp6Ik0_w',
   },
   {
     id: 'hussam',
-    nameAr: 'حسام (Hussam)',
     nameEn: 'Hussam',
-    roleAr: 'إداري الوكالة',
+    nameAr: 'Hussam · حسام',
     roleEn: 'AGENCY ADMIN',
+    roleAr: 'إداري الوكالة',
     tangoUrl: 'https://www.tango.me/dDkE4h56QAn1T1rqzzgYKQ',
   },
   {
     id: 'jumali',
-    nameAr: 'جومالي (Jumali)',
     nameEn: 'Jumali',
-    roleAr: 'إداري الوكالة',
+    nameAr: 'Jumali · جومالي',
     roleEn: 'AGENCY ADMIN',
+    roleAr: 'إداري الوكالة',
     tangoUrl: 'https://www.tango.me/_ggOwoDaW_PfYPkU8V9ZIw',
   },
 ];
-
-const WHY_TANGO_LEGENDS = [
-  {
-    num: '01',
-    Icon: TrendingUp,
-    titleAr: 'نسب وعوائد من الطراز الأول',
-    titleEn: 'Top-Tier Revenue Splits',
-    descAr:
-      'نسب مشاركة متميزة ومكافآت قائمة على تحقيق الأهداف تضاعف ثمار مجهودك، وتُعرض تفاصيلها عبر الإدارة.',
-    descEn:
-      'Top-tier revenue splits and goal-based rewards tailored to multiply your effort, shared privately via Management.',
-  },
-  {
-    num: '02',
-    Icon: Award,
-    titleAr: 'مكافآت شهرية منتظمة',
-    titleEn: 'Monthly Active Bonuses',
-    descAr:
-      'كل مبدع نشط ومستمر يحصل على نظام مكافآت شهرية إضافية فوق عوائد تانجو الأساسية، في موعدها كل شهر.',
-    descEn:
-      'Every active broadcaster qualifies for monthly agency bonuses on top of standard Tango shares, settled on schedule.',
-  },
-  {
-    num: '03',
-    Icon: Sparkles,
-    titleAr: 'إرشاد وتدريب شخصي',
-    titleEn: 'Direct 1-on-1 Mentorship',
-    descAr:
-      'تعلّم مباشرة من أنجح مذيعي ومشرفي تانجو لايف؛ تدريب عملي حقيقي لتصدر البث وجذب الداعمين بدون حشو.',
-    descEn:
-      'Learn directly from top Tango broadcasters and supervisors. Practical live coaching with zero fluff.',
-  },
-  {
-    num: '04',
-    Icon: Headphones,
-    titleAr: 'دعم بشري فوري 24/7',
-    titleEn: '24/7 Human Support',
-    descAr:
-      'واجهت أي استفسار أو عائق أثناء البث؟ مشرف حقيقي من فريقنا يرد عليك خلال دقائق في أي توقيت.',
-    descEn:
-      'Need help mid-stream? A real human supervisor replies within minutes across any timezone.',
-  },
-  {
-    num: '05',
-    Icon: ShieldCheck,
-    titleAr: 'حماية الحساب المباشرة',
-    titleEn: 'Direct Account Protection',
-    descAr:
-      'خط تواصل مباشر مع شركاء وإدارة تانجو الرسمية لمعالجة أي مشكلة تقنية أو بلاغ طارئ بسرعة وأمان.',
-    descEn:
-      'Direct escalation channel with Tango partners so technical or account issues get resolved fast and clean.',
-  },
-  {
-    num: '06',
-    Icon: Users,
-    titleAr: 'مجتمع عالمي من المبدعين',
-    titleEn: 'Global Creator Family',
-    descAr:
-      'عائلة تضم أكثر من 3,000 مذيع ومبدع عبر الشرق الأوسط وأوروبا وآسيا والأمريكتين ينمون معاً.',
-    descEn:
-      'A supportive family of 3,000+ broadcasters across MENA, Europe, Asia, and the Americas.',
-  },
-];
-
-const TANGO_FAQS = [
-  {
-    qAr: 'من يستطيع الانضمام لوكالة الأساطير في تانجو؟',
-    qEn: 'Who can join Legends Agency on Tango?',
-    aAr: 'أي مذيع أو صانع محتوى جاد (+18) على تانجو لايف — سواء كنت في بداية مشوارك وتبحث عن التوجيه الصحيح، أو مذيعاً محترفاً يطمح لأعلى المستويات. نرحب بالمبدعين من كافة الدول مع التركيز على الاستمرارية وجودة البث.',
-    aEn: 'Any serious adult (18+) Tango Live broadcaster — from rising newcomers to established top streamers worldwide, focused on consistency and stream quality.',
-  },
-  {
-    qAr: 'هل هناك أي تكلفة أو رسوم للانضمام؟',
-    qEn: 'Is there any cost to join?',
-    aAr: 'صفر رسوم. الانضمام لوكالة الأساطير وتوثيق حسابك والتدريب مجاني بالكامل 100%. نحن ننجح معاً؛ عندما ينمو بثك تنمو الوكالة.',
-    aEn: 'Zero. Joining Legends Agency, account verification, and coaching are 100% free.',
-  },
-  {
-    qAr: 'كيف يتم صرف المستحقات والمكافآت الشهرية؟',
-    qEn: 'How do payouts and monthly bonuses work?',
-    aAr: 'تُصرف حصتك الأساسية عبر تطبيق تانجو مباشرة وفق الجدول المعتمد للمنصة، بالإضافة إلى نظام المكافآت الشهرية الإضافية من الوكالة في نهاية كل شهر للملتزمين. يتم توضيح كافة القيم والتفاصيل المالية حصرياً عن طريق إدارة الوكالة.',
-    aEn: 'Tango settles your standard share directly to your account, while monthly agency bonuses are settled on top at month-end. Exact financial schedules are disclosed privately by Management.',
-  },
-  {
-    qAr: 'كيف أحمّل تطبيق تانجو على الأندرويد أو الآيفون؟',
-    qEn: 'How do I download Tango on Android or iPhone?',
-    aAr: 'لمستخدمي الأندرويد: اضغط على زر «تحميل تانجو للأندرويد (APK مباشر)» أعلى هذه الصفحة لتثبيت النسخة الرسمية الكاملة فوراً. ولمستخدمي الآيفون أو الآيباد (iOS): اضغط على زر «للآيفون؟ تواصل معنا» ليرسل لك فريقنا خطوات التحميل والتفعيل الفورية.',
-    aEn: 'For Android: tap the Direct APK Download button at the top of this page. For iPhone/iPad (iOS): tap "iPhone? Contact us" and our team will guide you immediately.',
-  },
-  {
-    qAr: 'ما مدة الاتفاق مع الوكالة؟',
-    qEn: 'How long is the agreement?',
-    aAr: 'مرن وواضح بدون قيود معقدة؛ نحن نحافظ على مبدعينا لأنهم يلمسون الفرق ويرغبون بالاستمرار معنا، وليس لأنهم مجبرون.',
-    aEn: 'Flexible and transparent — creators stay with Legends because of real support and growth, not harsh lock-ins.',
-  },
-];
-
-const FIXED_TIERS = [
-  {
-    code: 'TIER · 01',
-    stars: 1,
-    titleAr: 'المستوى الأول — الانطلاق',
-    titleEn: 'Level 01 — Foundation',
-    hoursAr: '90 ساعة بث شهرياً',
-    hoursEn: '90 Broadcast Hours / Month',
-    daysAr: 'حد أدنى 20 يوم بث نشط',
-    daysEn: 'Min. 20 Active Days',
-    pct: 45,
-  },
-  {
-    code: 'TIER · 02',
-    stars: 2,
-    titleAr: 'المستوى الثاني — الاحتراف',
-    titleEn: 'Level 02 — Advanced',
-    hoursAr: '150 ساعة بث شهرياً',
-    hoursEn: '150 Broadcast Hours / Month',
-    daysAr: 'حد أدنى 20 يوم بث نشط',
-    daysEn: 'Min. 20 Active Days',
-    pct: 75,
-  },
-  {
-    code: 'TIER · 03 VIP',
-    stars: 3,
-    titleAr: 'المستوى الثالث — نخبة الأساطير VIP',
-    titleEn: 'Level 03 — VIP Elite',
-    hoursAr: '200 ساعة بث شهرياً',
-    hoursEn: '200 Broadcast Hours / Month',
-    daysAr: 'حد أدنى 20 يوم بث نشط',
-    daysEn: 'Min. 20 Active Days',
-    pct: 100,
-  },
-];
-
-const SpotlightBox: React.FC<{
-  children: React.ReactNode;
-  className?: string;
-  gold?: boolean;
-}> = ({ children, className = '', gold = false }) => {
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== 'mouse') return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-    e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
-  };
-
-  return (
-    <div
-      onPointerMove={handlePointerMove}
-      className={`vip-card ${gold ? 'vip-card-gold' : ''} ${className}`}
-    >
-      <div
-        className={`pointer-events-none absolute top-0 inset-x-8 h-[1px] ${
-          gold
-            ? 'bg-gradient-to-r from-transparent via-[#f5d08a]/65 to-transparent'
-            : 'bg-gradient-to-r from-transparent via-white/25 to-transparent'
-        }`}
-      />
-      <div className="relative z-10 h-full">{children}</div>
-    </div>
-  );
-};
 
 export function TangoHubPage({
   isAr,
@@ -329,56 +156,56 @@ export function TangoHubPage({
   isAr: boolean;
   onBackToMain: () => void;
 }) {
+  // Pre-generate crisp Blue-on-Obsidian QR codes for every card (just like legendsagency.app!)
+  const [qrMap, setQrMap] = useState<Record<string, string>>({});
+
+  // Modals matching legendsagency.app 1:1
+  const [joinModalOpen, setJoinModalOpen] = useState(false);
   const [iosModalOpen, setIosModalOpen] = useState(false);
-  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
-
-  // Discreet Fixed Rewards Vault (collapsed by default, management-only financials)
-  const [vaultOpen, setVaultOpen] = useState(false);
-  const [tierIdx, setTierIdx] = useState(2);
-
-  // Dynamic QR Modal State (for any Admin Tango Profile or Social Channel)
-  const [qrTarget, setQrTarget] = useState<{
+  const [enlargedQr, setEnlargedQr] = useState<{
     title: string;
-    subtitle: string;
     url: string;
+    qrSrc: string;
   } | null>(null);
-  const [qrDataUrl, setQrDataUrl] = useState<string>('');
   const [copiedUrl, setCopiedUrl] = useState(false);
 
-  // Private Invite Form State
-  const [inviteName, setInviteName] = useState('');
-  const [invitePhone, setInvitePhone] = useState('');
-  const [inviteTangoLink, setInviteTangoLink] = useState('');
-  const [inviteDevice, setInviteDevice] = useState<'android' | 'ios'>('android');
+  // "Join Legends Agency" 3-field quick invite modal state (verbatim from legendsagency.app)
+  const [fullName, setFullName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
 
-  // Generate crisp Gold-on-Obsidian QR code dynamically only when QR modal opens
   useEffect(() => {
-    let active = true;
-    if (!qrTarget) {
-      setQrDataUrl('');
-      setCopiedUrl(false);
-      return;
-    }
+    let mounted = true;
+    const allUrls = [
+      ...STAY_CONNECTED_CHANNELS.map((c) => c.url),
+      ...LEGENDS_ADMINS.map((a) => a.tangoUrl),
+    ];
+
     import('qrcode')
-      .then((QRCode) =>
-        QRCode.toDataURL(qrTarget.url, {
-          width: 360,
-          margin: 2,
-          color: {
-            dark: '#f5d08a',
-            light: '#090a0f',
-          },
-        })
-      )
-      .then((url) => {
-        if (active) setQrDataUrl(url);
+      .then(async (QRCode) => {
+        const entries = await Promise.all(
+          allUrls.map(async (u) => {
+            const dataUrl = await QRCode.toDataURL(u, {
+              width: 280,
+              margin: 1,
+              color: {
+                dark: '#4f9cf9',
+                light: '#060911',
+              },
+            });
+            return [u, dataUrl] as const;
+          })
+        );
+        if (mounted) {
+          setQrMap(Object.fromEntries(entries));
+        }
       })
       .catch(() => {});
 
     return () => {
-      active = false;
+      mounted = false;
     };
-  }, [qrTarget]);
+  }, []);
 
   const handleCopyLink = (url: string) => {
     navigator.clipboard?.writeText(url).then(() => {
@@ -387,19 +214,14 @@ export function TangoHubPage({
     });
   };
 
-  const scrollToId = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
-  const handlePrivateInviteSubmit = (e: React.FormEvent) => {
+  const handleInviteSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const lines = [
-      `✨ طلب دعوة انضمام خاصة — وكالة الأساطير الرسمية (Tango Live)`,
+      `✨ Join Legends Agency — دعوة انضمام تانغو`,
       `━━━━━━━━━━━━━━━━━━━━`,
-      `👤 الاسم: ${inviteName || 'غير محدد'}`,
-      `📞 رقم الهاتف / الواتساب: ${invitePhone || 'غير محدد'}`,
-      `📱 نوع الجهاز: ${inviteDevice === 'android' ? 'Android (أندرويد)' : 'iPhone / iPad (iOS)'}`,
-      inviteTangoLink ? `🔗 رابط حساب تانجو: ${inviteTangoLink}` : '',
+      `👤 الاسم: ${fullName}`,
+      `📞 الهاتف: ${phone}`,
+      email ? `✉️ البريد: ${email}` : '',
     ].filter(Boolean);
 
     window.open(
@@ -407,746 +229,481 @@ export function TangoHubPage({
       '_blank',
       'noopener,noreferrer'
     );
+    setJoinModalOpen(false);
   };
 
-  const currentTier = FIXED_TIERS[tierIdx] || FIXED_TIERS[0];
-
   return (
-    <div className="pt-20 sm:pt-24 pb-16 min-h-screen bg-[#000000] text-[#f5f5f7]">
+    <div className="relative min-h-screen bg-[#05070c] text-[#f5f5f7] pt-20 sm:pt-24 pb-20 overflow-hidden">
       {/* =====================================================================
-          TOP CONTEXT BAR: BACK TO MAIN SITE + LIVE RECRUITING BADGE
+          VERBATIM BACKGROUND: SUBTLE SQUARE GRID + SWEEPING BLUE/CYAN ARC
          ===================================================================== */}
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 mb-6">
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/[0.08]">
+      <div
+        className="pointer-events-none absolute inset-0 opacity-75"
+        style={{
+          backgroundSize: '42px 42px',
+          backgroundImage:
+            'linear-gradient(to right, rgba(79,156,249,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(79,156,249,0.045) 1px, transparent 1px)',
+        }}
+      />
+      <div
+        className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[1100px] h-[650px] rounded-[100%] border border-[#3b82f6]/25 opacity-70"
+        style={{
+          boxShadow: '0 0 140px rgba(59,130,246,0.18), inset 0 0 90px rgba(59,130,246,0.10)',
+        }}
+      />
+
+      <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 space-y-16 sm:space-y-20">
+        {/* Top Bar: Back to Main Agency Info Page + NOW RECRUITING */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
             onClick={onBackToMain}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.05] hover:bg-white/[0.11] border border-white/[0.12] text-xs font-semibold text-[#f5f5f7] transition cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.1] text-xs font-semibold text-white/85 transition cursor-pointer"
           >
-            {isAr ? <ChevronRight className="w-4 h-4 text-[#d4af37]" /> : <ChevronLeft className="w-4 h-4 text-[#d4af37]" />}
-            <span>{isAr ? 'العودة للصفحة الرئيسية للوكالة' : 'Back to Main Agency Page'}</span>
+            {isAr ? <ChevronRight className="w-4 h-4 text-[#4f9cf9]" /> : <ChevronLeft className="w-4 h-4 text-[#4f9cf9]" />}
+            <span>{isAr ? 'العودة للصفحة الرئيسية ومعلومات الوكالة' : 'Back to Main Agency Info'}</span>
           </button>
 
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-xs font-bold text-emerald-300">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-            <span>{isAr ? 'نوظف الآن · وكالة تانجو الرسمية' : 'NOW RECRUITING · OFFICIAL TANGO AGENCY'}</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#3b82f6]/10 border border-[#3b82f6]/35 text-[11px] font-mono font-bold tracking-wider text-[#7eb8ff]">
+            <span className="w-2 h-2 rounded-full bg-[#3b82f6] shadow-[0_0_10px_#3b82f6] animate-pulse" />
+            <span>{isAr ? 'نوظف الآن · NOW RECRUITING' : 'NOW RECRUITING'}</span>
           </div>
         </div>
-      </div>
 
-      {/* =====================================================================
-          1. HERO & OFFICIAL TANGO DOWNLOAD CENTER (ANDROID APK + iOS SUPPORT)
-         ===================================================================== */}
-      <section className="relative pb-14 sm:pb-20 border-b border-white/[0.07] overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 vip-arch-grid opacity-80" />
-        <div
-          className="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-[780px] h-[380px] rounded-full blur-3xl"
-          style={{
-            background:
-              'radial-gradient(circle, rgba(236,72,153,0.16) 0%, rgba(212,175,55,0.14) 45%, transparent 75%)',
-          }}
-        />
-
-        <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
-          {/* Center Hero Title & Emblem */}
-          <div className="max-w-3xl mx-auto text-center space-y-5">
-            <div className="inline-flex items-center gap-3 p-2 pr-4 pl-4 rounded-full bg-white/[0.05] border border-white/[0.12]">
-              <div className="w-7 h-7 rounded-lg overflow-hidden">
-                <BrandIcons.Tango className="w-full h-full" />
-              </div>
-              <span className="text-xs font-bold text-[#f5d08a]">
-                {isAr ? 'مركز تحميل Tango Live الرسمي · وكالة الأساطير' : 'Official Tango Live Download & Agency Hub'}
-              </span>
-            </div>
-
-            <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.1] text-[#f5f5f7]">
-              <span className="block">
-                {isAr ? 'حيث يصبح المبدعون ' : 'Where creators become '}
-                <span className="bg-gradient-to-r from-[#fff3d6] via-[#d4af37] to-[#f472b6] bg-clip-text text-transparent">
-                  {isAr ? 'أسطورة.' : 'legends.'}
-                </span>
-              </span>
-            </h1>
-
-            <p className="text-sm sm:text-lg text-[#a1a1a6] max-w-2xl mx-auto leading-relaxed">
-              {isAr
-                ? 'وكالة بث مباشر نخبوية على تانجو، مبنية للمذيعين الجادين. حمّل النسخة الرسمية المعتمدة للتطبيق، واحصل على دعوتك الخاصة مع نظام مكافآت شهرية وإرشاد شخصي 24/7.'
-                : 'An elite Tango live-streaming agency built for serious broadcasters. Download the official broadcaster release, claim your private invite, and unlock monthly rewards & 24/7 mentorship.'}
-            </p>
+        {/* ===================================================================
+            1. HERO SHOWCASE CARD + OFFICIAL TANGO DOWNLOAD BOX (VERBATIM)
+           =================================================================== */}
+        <section className="max-w-3xl mx-auto text-center space-y-7">
+          {/* Top Emblem Showcase Card ("LEGENDS · LIVE") */}
+          <div className="relative mx-auto max-w-md rounded-[28px] bg-gradient-to-b from-[#0b101b] to-[#060911] border border-white/[0.09] p-7 sm:p-9 shadow-[0_25px_80px_rgba(0,0,0,0.9),0_0_50px_rgba(59,130,246,0.1)]">
+            <span className="absolute top-4 left-5 text-[10px] font-mono tracking-[0.22em] text-white/45 uppercase">
+              LEGENDS · LIVE
+            </span>
+            <img
+              src="/assets/legends_official_3d.webp"
+              alt="Legends Agency logo"
+              className="w-28 h-28 sm:w-36 sm:h-36 mx-auto object-contain drop-shadow-[0_12px_35px_rgba(59,130,246,0.3)]"
+            />
+            <span className="absolute bottom-4 right-5 w-2.5 h-2.5 rounded-full bg-[#3b82f6] shadow-[0_0_12px_#3b82f6]" />
           </div>
 
-          {/* DUAL OFFICIAL DOWNLOAD CARDS (ANDROID DIRECT APK + iOS CONCIERGE) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            {/* ANDROID DIRECT APK DOWNLOAD CARD */}
-            <SpotlightBox gold className="p-6 sm:p-7">
-              <div className="h-full flex flex-col justify-between space-y-6">
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-[11px] font-bold text-emerald-300">
-                      <Smartphone className="w-3.5 h-3.5" />
-                      <span>Android · أندرويد</span>
-                    </span>
-                    <span className="px-2.5 py-1 rounded-lg bg-white/[0.07] border border-white/[0.12] text-[11px] font-mono font-bold text-[#f5d08a]">
-                      v{TANGO_APK_VERSION}
-                    </span>
-                  </div>
-
-                  <div className="flex items-center gap-3.5">
-                    <div className="w-14 h-14 rounded-2xl overflow-hidden border border-white/20 p-0.5 bg-black shrink-0 shadow-lg">
-                      <BrandIcons.Tango className="w-full h-full rounded-xl" />
-                    </div>
-                    <div>
-                      <h2 className="text-lg sm:text-xl font-bold text-white">
-                        {isAr ? 'تحميل تانجو للأندرويد' : 'Download Tango for Android'}
-                      </h2>
-                      <p className="text-xs text-[#a1a1a6] mt-0.5">
-                        {isAr
-                          ? 'ملف APK الرسمي الكامل والمعتمد للبث المباشر'
-                          : 'Official full production APK directly from Tango servers'}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="p-3 rounded-xl bg-black/55 border border-white/[0.07] text-[11.5px] text-[#d2d2d7] leading-relaxed">
-                    {isAr
-                      ? '• نسخة المذيعين الرسمية المحدثة بتحميل مباشر وسريع لجميع هواتف الأندرويد.'
-                      : '• Direct official broadcaster release compatible with all Android devices.'}
-                  </div>
-                </div>
-
-                <a
-                  href={TANGO_ANDROID_APK_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="vip-btn-shimmer w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-[#fff3d6] via-[#e5c158] to-[#d4af37] hover:brightness-105 text-black text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 shadow-[0_10px_30px_rgba(212,175,55,0.3)] transition"
-                >
-                  <Download className="w-4 h-4 stroke-[2.5]" />
-                  <span>
-                    {isAr
-                      ? `تحميل تانجو للأندرويد (${TANGO_APK_VERSION})`
-                      : `Download Tango APK (${TANGO_APK_VERSION})`}
-                  </span>
-                </a>
-              </div>
-            </SpotlightBox>
-
-            {/* iOS (iPHONE / iPAD) DOWNLOAD & ACTIVATION CARD */}
-            <SpotlightBox className="p-6 sm:p-7">
-              <div className="h-full flex flex-col justify-between space-y-6">
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.08] border border-white/[0.15] text-[11px] font-bold text-white">
-                      <BrandIcons.Apple className="w-3.5 h-3.5" />
-                      <span>iOS · iPhone / iPad</span>
-                    </span>
-                    <span className="px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/[0.1] text-[11px] font-mono text-[#a1a1a6]">
-                      VIP DESK
-                    </span>
-                  </div>
-
-                  <div className="flex items-center gap-3.5">
-                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-b from-white/15 to-white/5 border border-white/20 flex items-center justify-center text-white shrink-0 shadow-lg">
-                      <BrandIcons.Apple className="w-7 h-7" />
-                    </div>
-                    <div>
-                      <h2 className="text-lg sm:text-xl font-bold text-white">
-                        {isAr ? 'تطبيق تانجو للآيفون والآيباد' : 'Tango for iPhone & iPad'}
-                      </h2>
-                      <p className="text-xs text-[#a1a1a6] mt-0.5">
-                        {isAr
-                          ? 'تواصل مع فريقنا لتزويدك بطريقة التحميل والتفعيل على iOS'
-                          : 'Connect with our team for direct iOS download & setup guidance'}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="p-3 rounded-xl bg-black/55 border border-white/[0.07] text-[11.5px] text-[#d2d2d7] leading-relaxed">
-                    {isAr
-                      ? '• لمستخدمي أجهزة Apple، يرسل لك مشرفو الوكالة رابط وطريقة التثبيت المحدثة فوراً.'
-                      : '• Our supervisors provide instant iPhone/iPad installation support on your preferred app.'}
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => setIosModalOpen(true)}
-                  className="w-full py-3.5 px-5 rounded-2xl bg-[#f5f5f7] hover:bg-white text-black text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition cursor-pointer shadow-md"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>{isAr ? 'للآيفون؟ تواصل معنا للتحميل' : 'iPhone? Contact Us Now'}</span>
-                </button>
-              </div>
-            </SpotlightBox>
+          {/* Official Badge */}
+          <div>
+            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#3b82f6]/10 border border-[#3b82f6]/30 text-[11px] font-mono tracking-[0.18em] uppercase text-[#60a5fa] font-bold">
+              {isAr ? 'وكالة تانغو الرسمية' : 'OFFICIAL TANGO AGENCY'}
+            </span>
           </div>
 
-          {/* Quick Action Strip + 3 Stats */}
-          <div className="max-w-4xl mx-auto space-y-6">
-            <div className="flex flex-wrap items-center justify-center gap-3">
-              <button
-                type="button"
-                onClick={() => scrollToId('tango-invite-form')}
-                className="px-6 py-3 rounded-full bg-white/[0.08] hover:bg-white/[0.15] border border-white/[0.16] text-xs sm:text-sm font-bold text-white flex items-center gap-2 transition cursor-pointer"
-              >
-                <span>{isAr ? 'احصل على دعوة الانضمام للوكالة' : 'Claim Private Agency Invite'}</span>
-                <ArrowUpRight className="w-4 h-4 text-[#d4af37]" />
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollToId('tango-admins')}
-                className="px-6 py-3 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.1] text-xs sm:text-sm font-semibold text-[#d2d2d7] transition cursor-pointer"
-              >
-                {isAr ? 'تعرّف على إداريي تانجو ↓' : 'Meet Tango Admins ↓'}
-              </button>
-            </div>
-
-            <div className="rounded-2xl bg-white/[0.03] border border-white/[0.09] p-4 sm:p-5 grid grid-cols-3 gap-3 text-center">
-              <div>
-                <div className="text-xl sm:text-2xl font-extrabold text-white">+3,000</div>
-                <div className="text-[11px] sm:text-xs text-[#86868b] mt-0.5">
-                  {isAr ? 'مبدع ومذيع نشط' : 'ACTIVE CREATORS'}
-                </div>
-              </div>
-              <div className="border-x border-white/[0.08] px-2">
-                <div className="text-xl sm:text-2xl font-extrabold text-[#f5d08a]">+1M</div>
-                <div className="text-[11px] sm:text-xs text-[#86868b] mt-0.5">
-                  {isAr ? 'ساعة بث مباشر' : 'LIVE HOURS'}
-                </div>
-              </div>
-              <div>
-                <div className="text-xl sm:text-2xl font-extrabold text-white">24/7</div>
-                <div className="text-[11px] sm:text-xs text-[#86868b] mt-0.5">
-                  {isAr ? 'دعم بشري فوري' : 'HUMAN SUPPORT'}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          2. WHY LEGENDS ON TANGO (6 MODERN SPOTLIGHT CARDS + DISCREET VAULT)
-         ===================================================================== */}
-      <section className="py-16 sm:py-20 bg-[#050508] border-b border-white/[0.07]">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-12">
-          <div className="max-w-2xl space-y-2.5">
-            <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#d4af37]">
-              {isAr ? 'WHY LEGENDS · لماذا الأساطير' : 'WHY LEGENDS'}
-            </div>
-            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#f5f5f7]">
-              {isAr
-                ? 'صُممت للمبدعين الذين لم يعودوا يقبلون بالقليل.'
-                : 'Built for creators who are done settling.'}
-            </h2>
-            <p className="text-sm sm:text-base text-[#86868b]">
-              {isAr
-                ? 'ستة أسباب تجعل نخبة صناع المحتوى على تانجو يختارون وكالة الأساطير.'
-                : 'Six reasons top Tango creators choose Legends over everyone else.'}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {WHY_TANGO_LEGENDS.map((item) => (
-              <SpotlightBox key={item.num} className="p-6">
-                <div className="h-full flex flex-col justify-between space-y-4">
-                  <div className="space-y-3.5">
-                    <div className="flex items-center justify-between">
-                      <div className="w-11 h-11 rounded-2xl bg-[#d4af37]/15 border border-[#d4af37]/30 flex items-center justify-center text-[#f5d08a]">
-                        <item.Icon className="w-5 h-5" />
-                      </div>
-                      <span className="text-xs font-mono text-white/35">{item.num}</span>
-                    </div>
-                    <h3 className="text-base font-bold text-[#f5f5f7]">
-                      {isAr ? item.titleAr : item.titleEn}
-                    </h3>
-                    <p className="text-xs sm:text-[13px] text-[#86868b] leading-relaxed">
-                      {isAr ? item.descAr : item.descEn}
-                    </p>
-                  </div>
-                </div>
-              </SpotlightBox>
-            ))}
-          </div>
-
-          {/* Discreet Collapsible Fixed System & Rewards Vault (Zero Public Dollars) */}
-          <SpotlightBox gold className="p-5 sm:p-7">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div className="flex items-start sm:items-center gap-3.5">
-                <div className="w-11 h-11 rounded-2xl bg-[#d4af37]/15 border border-[#d4af37]/35 flex items-center justify-center text-[#f5d08a] shrink-0">
-                  <Lock className="w-5 h-5" />
-                </div>
-                <div>
-                  <span className="text-[10.5px] font-mono uppercase tracking-[0.18em] text-[#e5c158]">
-                    {isAr ? 'PRIVATE REWARDS VAULT · نظام الثابت والمكافآت' : 'CONFIDENTIAL REWARDS SYSTEM'}
-                  </span>
-                  <h3 className="text-base sm:text-xl font-bold text-[#f5f5f7] mt-0.5">
-                    {isAr
-                      ? 'مستويات الالتزام الشهري ونظام المكافآت الإضافية'
-                      : 'Monthly Activity Levels & Extra Bonus Eligibility'}
-                  </h3>
-                  <p className="text-xs text-[#a1a1a6] mt-0.5">
-                    {isAr
-                      ? 'اضغط لاستعراض شروط الساعات الشهرية — يتم عرض القيم المالية حصرياً عبر إدارة الوكالة.'
-                      : 'Expand to view monthly hour milestones — payout amounts are disclosed strictly via Management.'}
-                  </p>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setVaultOpen(!vaultOpen)}
-                className="self-start md:self-auto px-4 py-2.5 rounded-2xl bg-white/[0.06] hover:bg-white/[0.12] border border-[#d4af37]/35 text-xs font-bold text-[#f5d08a] flex items-center gap-2 transition cursor-pointer shrink-0"
-              >
-                <span>
-                  {vaultOpen
-                    ? isAr
-                      ? 'إخفاء المستويات'
-                      : 'Hide Levels'
-                    : isAr
-                    ? 'عرض مستويات وشروط النظام'
-                    : 'View Activity Levels'}
-                </span>
-                <ChevronDown
-                  className={`w-4 h-4 transition-transform duration-300 ${
-                    vaultOpen ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-            </div>
-
-            {vaultOpen && (
-              <div className="mt-6 pt-6 border-t border-white/[0.09] space-y-5">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="inline-flex p-1 rounded-2xl bg-black/70 border border-white/[0.1] gap-1">
-                    {FIXED_TIERS.map((t, i) => (
-                      <button
-                        key={t.code}
-                        type="button"
-                        onClick={() => setTierIdx(i)}
-                        className={`px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
-                          tierIdx === i
-                            ? 'bg-gradient-to-r from-[#fff3d6] to-[#d4af37] text-black'
-                            : 'text-[#a1a1a6] hover:text-white'
-                        }`}
-                      >
-                        {isAr ? `المستوى 0${i + 1}` : `Level 0${i + 1}`}
-                      </button>
-                    ))}
-                  </div>
-                  <span className="text-xs text-[#a1a1a6] flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-[#d4af37]" />
-                    <span>
-                      {isAr
-                        ? 'شهر واحد وقابل للتمديد حتى 3 أشهر'
-                        : '1 Month Contract (Renewable up to 3 Months)'}
-                    </span>
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                  <div className="lg:col-span-7 p-5 rounded-2xl bg-black/65 border border-white/[0.08] space-y-4">
-                    <div className="flex items-center justify-between">
-                      <h4 className="text-base font-bold text-white">
-                        {isAr ? currentTier.titleAr : currentTier.titleEn}
-                      </h4>
-                      <span className="text-xs font-mono text-[#d4af37]">{currentTier.code}</span>
-                    </div>
-                    <div className="space-y-1.5">
-                      <div className="flex justify-between text-xs">
-                        <span className="text-[#a1a1a6]">
-                          {isAr ? 'هدف الساعات الشهري' : 'Monthly Hours'}
-                        </span>
-                        <span className="font-bold text-white">
-                          {isAr ? currentTier.hoursAr : currentTier.hoursEn}
-                        </span>
-                      </div>
-                      <div className="w-full h-2 rounded-full bg-white/[0.07] overflow-hidden">
-                        <div
-                          className="h-full rounded-full bg-gradient-to-r from-[#d4af37] to-[#fff0c2] transition-all duration-500"
-                          style={{ width: `${currentTier.pct}%` }}
-                        />
-                      </div>
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-[#d2d2d7]">
-                      <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.07] flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-[#d4af37] shrink-0" />
-                        <span>{isAr ? currentTier.daysAr : currentTier.daysEn}</span>
-                      </div>
-                      <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.07] flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-[#d4af37] shrink-0" />
-                        <span>
-                          {isAr ? 'ممنوع الكتم أو إغلاق الكاميرا' : 'No muting or camera off'}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="lg:col-span-5 p-5 rounded-2xl bg-black/75 border border-[#d4af37]/35 flex flex-col justify-between space-y-4">
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between">
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/35 text-[10.5px] font-bold text-[#f5d08a]">
-                          <Lock className="w-3 h-3" />
-                          <span>{isAr ? 'يُعرض عبر الإدارة' : 'Via Management'}</span>
-                        </span>
-                        <span className="text-sm text-[#d4af37]">
-                          {'★'.repeat(currentTier.stars)}
-                          {'☆'.repeat(3 - currentTier.stars)}
-                        </span>
-                      </div>
-                      <p className="text-xs text-[#a1a1a6] leading-relaxed pt-1">
-                        {isAr
-                          ? 'تُصرف المكافأة الشهرية الإضافية مع النسبة بنهاية كل شهر. لمعرفة القيمة المالية المخصصة لهذا المستوى، تواصل مباشرة مع إدارة تانجو.'
-                          : 'Monthly rewards settle at month-end alongside your share. Contact Tango Management directly for exact payout figures.'}
-                      </p>
-                    </div>
-                    <a
-                      href={`${TANGO_WHATSAPP_URL}?text=${encodeURIComponent(
-                        `السلام عليكم، أرغب في الاستفسار من إدارة تانجو عن تفاصيل ومستحقات (${currentTier.titleAr}) في نظام الثابت.`
-                      )}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full py-2.5 px-4 rounded-xl bg-[#f5f5f7] hover:bg-white text-black text-xs font-bold flex items-center justify-center gap-2 transition"
-                    >
-                      <BrandIcons.WhatsApp className="w-4 h-4" />
-                      <span>{isAr ? 'استعلم عن المكافأة من الإدارة' : 'Ask Management on WhatsApp'}</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
+          {/* Headline with Blue Italic Serif Accent */}
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.1] text-white">
+            {isAr ? (
+              <>
+                حيث يصبح المبدعون{' '}
+                <span className="font-serif italic text-[#4f9cf9]">أسطورة.</span>
+              </>
+            ) : (
+              <>
+                Where creators become{' '}
+                <span className="font-serif italic font-normal text-[#4f9cf9]">legends.</span>
+              </>
             )}
-          </SpotlightBox>
-        </div>
-      </section>
+          </h1>
 
-      {/* =====================================================================
-          3. MEET THE TANGO ADMINS (4 OFFICIAL TANGO PROFILES + LIVE QR CODES)
-         ===================================================================== */}
-      <section id="tango-admins" className="py-16 sm:py-20 bg-[#000000] border-b border-white/[0.07]">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
-          <div className="max-w-2xl space-y-2.5">
-            <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#d4af37]">
-              {isAr ? 'THE TEAM · فريق إدارة تانجو' : 'THE TANGO TEAM'}
-            </div>
-            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#f5f5f7]">
-              {isAr ? 'تعرّف على إداريي وكالة الأساطير في تانجو.' : 'Meet the Legends Tango Admins.'}
-            </h2>
-            <p className="text-sm sm:text-base text-[#86868b]">
-              {isAr
-                ? 'الأشخاص خلف نجاح المذيعين في الوكالة — افتح الحساب الرسمي مباشرة في تانجو أو امسح رمز الـ QR للتواصل.'
-                : 'The people behind the agency. Open their official Tango profile directly or scan their QR code anytime.'}
-            </p>
+          {/* Primary Join CTA */}
+          <div className="pt-1 flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => setJoinModalOpen(true)}
+              className="px-7 py-3.5 rounded-full bg-[#3b82f6] hover:bg-[#4f9cf9] text-white text-sm font-bold flex items-center gap-2 shadow-[0_10px_35px_rgba(59,130,246,0.4)] transition cursor-pointer"
+            >
+              <span>{isAr ? 'انضم إلى الوكالة' : 'Join the Agency'}</span>
+              {isAr ? <ArrowLeft className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
+            </button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {TANGO_ADMINS.map((admin) => (
-              <SpotlightBox key={admin.id} gold={Boolean(admin.isOwner)} className="p-6">
-                <div className="h-full flex flex-col justify-between space-y-6">
-                  <div className="space-y-3.5">
-                    <div className="flex items-center justify-between">
-                      <div
-                        className={`w-11 h-11 rounded-2xl flex items-center justify-center border ${
-                          admin.isOwner
-                            ? 'bg-[#d4af37]/20 border-[#d4af37]/50 text-[#f5d08a]'
-                            : 'bg-white/[0.05] border-white/[0.12] text-[#e5c158]'
-                        }`}
-                      >
-                        <Crown className="w-5 h-5" />
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setQrTarget({
-                            title: isAr ? admin.nameAr : admin.nameEn,
-                            subtitle: isAr ? `${admin.roleAr} · حساب تانجو` : `${admin.roleEn} · Tango Profile`,
-                            url: admin.tangoUrl,
-                          })
-                        }
-                        className="p-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.12] border border-white/[0.12] text-[#f5d08a] transition cursor-pointer"
-                        title={isAr ? 'عرض رمز QR لحساب تانجو' : 'Show Tango Profile QR'}
-                      >
-                        <QrCode className="w-4 h-4" />
-                      </button>
-                    </div>
-
-                    <div>
-                      <div className="text-[10.5px] font-mono uppercase tracking-wider text-[#d4af37]">
-                        {isAr ? admin.roleAr : admin.roleEn}
-                      </div>
-                      <h3 className="text-lg font-bold text-white mt-0.5">
-                        {isAr ? admin.nameAr : admin.nameEn}
-                      </h3>
-                    </div>
-                  </div>
-
-                  <div className="space-y-2">
-                    <a
-                      href={admin.tangoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full py-2.5 px-3.5 rounded-xl bg-[#f5f5f7] hover:bg-white text-black text-xs font-bold flex items-center justify-center gap-1.5 transition"
-                    >
-                      <span>{isAr ? 'فتح الحساب في تانجو' : 'Open Tango Profile'}</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setQrTarget({
-                          title: isAr ? admin.nameAr : admin.nameEn,
-                          subtitle: isAr ? `${admin.roleAr} · حساب تانجو` : `${admin.roleEn} · Tango Profile`,
-                          url: admin.tangoUrl,
-                        })
-                      }
-                      className="w-full py-2 px-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.08] text-[11px] font-semibold text-[#d2d2d7] flex items-center justify-center gap-1.5 transition cursor-pointer"
-                    >
-                      <QrCode className="w-3.5 h-3.5 text-[#d4af37]" />
-                      <span>{isAr ? 'تكبير QR أو نسخ الرابط' : 'QR Code & Copy Link'}</span>
-                    </button>
-                  </div>
-                </div>
-              </SpotlightBox>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          4. STAY CONNECTED — TANGO DEDICATED CHANNELS (WITH QR SUPPORT)
-         ===================================================================== */}
-      <section className="py-16 sm:py-20 bg-[#050508] border-b border-white/[0.07]">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
-          <div className="max-w-2xl space-y-2.5">
-            <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#d4af37]">
-              {isAr ? 'STAY CONNECTED · ابقَ على تواصل' : 'STAY CONNECTED'}
+          {/* Verbatim 2-Column Download Row (Android APK 9.84.7 + iOS iPhone/iPad) */}
+          <div className="pt-6 border-t border-white/[0.08] grid grid-cols-1 sm:grid-cols-2 gap-4 text-start">
+            {/* Android Direct APK */}
+            <div className="p-4 sm:p-5 rounded-2xl bg-[#0a0e17] border border-white/[0.09] hover:border-[#3b82f6]/45 transition space-y-2.5">
+              <div className="text-[11px] font-mono uppercase tracking-wider text-white/50">
+                Android
+              </div>
+              <a
+                href={TANGO_ANDROID_APK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-3 px-4 rounded-full bg-[#3b82f6] hover:bg-[#4f9cf9] text-white text-xs sm:text-sm font-bold flex items-center justify-between gap-2 shadow-[0_8px_25px_rgba(59,130,246,0.3)] transition"
+              >
+                <span className="flex items-center gap-2 truncate">
+                  <Download className="w-4 h-4 shrink-0" />
+                  <span className="truncate">
+                    {isAr ? 'تحميل تانغو للأندرويد' : 'Download Tango for Android'}
+                  </span>
+                </span>
+                <span className="px-2 py-0.5 rounded-full bg-black/30 text-[10.5px] font-mono shrink-0">
+                  {TANGO_APK_VERSION}
+                </span>
+              </a>
             </div>
-            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#f5f5f7]">
-              {isAr ? 'الرسائل مفتوحة. اختر قناتك المفضلة.' : 'DMs open. Pick a channel.'}
+
+            {/* iOS iPhone / iPad */}
+            <div className="p-4 sm:p-5 rounded-2xl bg-[#0a0e17] border border-white/[0.09] hover:border-white/25 transition space-y-2.5">
+              <div className="text-[11px] font-mono uppercase tracking-wider text-white/50">
+                iOS · iPhone / iPad
+              </div>
+              <button
+                type="button"
+                onClick={() => setIosModalOpen(true)}
+                className="w-full py-3 px-4 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.14] text-white text-xs sm:text-sm font-bold flex items-center justify-between gap-2 transition cursor-pointer"
+              >
+                <span className="flex items-center gap-2">
+                  <BrandIcons.Apple className="w-4 h-4 shrink-0" />
+                  <span>{isAr ? 'للآيفون؟ تواصل معنا' : 'iPhone? Contact us'}</span>
+                </span>
+                <MessageCircle className="w-4 h-4 text-[#4f9cf9] shrink-0" />
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {/* ===================================================================
+            2. STAY CONNECTED — ALL 6 OFFICIAL LINKS + VISIBLE QR CODES ON CARDS
+           =================================================================== */}
+        <section id="connect" className="space-y-8">
+          <div className="space-y-2">
+            <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#4f9cf9]">
+              {isAr ? 'ابقَ على تواصل · STAY CONNECTED' : 'STAY CONNECTED'}
+            </div>
+            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+              {isAr ? (
+                <>
+                  الرسائل مفتوحة.{' '}
+                  <span className="font-serif italic text-[#4f9cf9]">اختر القناة.</span>
+                </>
+              ) : (
+                <>
+                  DMs open.{' '}
+                  <span className="font-serif italic font-normal text-[#4f9cf9]">
+                    Pick a channel.
+                  </span>
+                </>
+              )}
             </h2>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-            {TANGO_SOCIAL_CHANNELS.map((ch) => (
-              <SpotlightBox key={ch.id} className="p-4">
-                <div className="h-full flex flex-col justify-between space-y-4">
-                  <div className="flex items-center justify-between">
-                    <div className="w-9 h-9 rounded-xl overflow-hidden flex items-center justify-center">
-                      <ch.Icon className="w-full h-full" />
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setQrTarget({
-                          title: isAr ? ch.nameAr : ch.nameEn,
-                          subtitle: 'Legends Tango Official Channel',
-                          url: ch.url,
-                        })
-                      }
-                      className="p-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.12] border border-white/[0.1] text-[#d4af37] transition cursor-pointer"
-                      title="QR Code"
-                    >
-                      <QrCode className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-
-                  <div>
-                    <div className="text-xs sm:text-sm font-bold text-white">
-                      {isAr ? ch.nameAr : ch.nameEn}
-                    </div>
+            {STAY_CONNECTED_CHANNELS.map((ch) => {
+              const qrSrc = qrMap[ch.url];
+              return (
+                <div
+                  key={ch.id}
+                  className="rounded-2xl bg-[#090d16] border border-white/[0.09] hover:border-[#3b82f6]/45 p-4 flex flex-col justify-between space-y-4 transition"
+                >
+                  <div className="flex items-center justify-between gap-2">
                     <a
                       href={ch.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-[#f5d08a] hover:underline"
+                      className="flex items-center gap-2.5 min-w-0 group"
                     >
-                      <span>{isAr ? 'افتح الآن' : 'OPEN'}</span>
-                      <ArrowUpRight className="w-3 h-3" />
+                      <div className="w-8 h-8 rounded-lg overflow-hidden shrink-0 flex items-center justify-center">
+                        <ch.Icon className="w-full h-full" />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-xs font-bold text-white truncate group-hover:text-[#4f9cf9] transition">
+                          {isAr ? ch.nameAr : ch.nameEn}
+                        </div>
+                        <div className="text-[10px] font-mono text-[#4f9cf9] flex items-center gap-0.5">
+                          <span>{isAr ? 'افتح' : 'OPEN'}</span>
+                          <ExternalLink className="w-2.5 h-2.5" />
+                        </div>
+                      </div>
                     </a>
                   </div>
-                </div>
-              </SpotlightBox>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* =====================================================================
-          5. FAQ ACCORDION + PRIVATE TANGO INVITE FORM
-         ===================================================================== */}
-      <section className="py-16 sm:py-20 bg-[#000000]">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {/* FAQ Column (6 Cols) */}
-          <div className="lg:col-span-6 space-y-6">
-            <div className="space-y-2">
-              <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#d4af37]">
-                {isAr ? 'FAQ · الأسئلة الشائعة' : 'FREQUENTLY ASKED QUESTIONS'}
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#f5f5f7]">
-                {isAr ? 'أسئلة تهمك، بإجابات واضحة.' : 'Questions, answered.'}
-              </h2>
-            </div>
-
-            <div className="space-y-3">
-              {TANGO_FAQS.map((faq, idx) => {
-                const open = openFaqIdx === idx;
-                return (
-                  <div
-                    key={idx}
-                    className="rounded-2xl bg-[#0b0c11] border border-white/[0.09] overflow-hidden"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setOpenFaqIdx(open ? null : idx)}
-                      className="w-full p-4 sm:p-5 text-start flex items-center justify-between gap-3 cursor-pointer hover:bg-white/[0.02] transition"
-                    >
-                      <span className="text-xs sm:text-sm font-bold text-[#f5f5f7]">
-                        {isAr ? faq.qAr : faq.qEn}
-                      </span>
-                      <ChevronDown
-                        className={`w-4 h-4 text-[#d4af37] shrink-0 transition-transform duration-200 ${
-                          open ? 'rotate-180' : ''
-                        }`}
-                      />
-                    </button>
-                    {open && (
-                      <div className="px-4 sm:px-5 pb-4 sm:pb-5 text-xs sm:text-[13px] text-[#a1a1a6] leading-relaxed border-t border-white/[0.06] pt-3">
-                        {isAr ? faq.aAr : faq.aEn}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Private Tango Invite Form Column (6 Cols) */}
-          <div id="tango-invite-form" className="lg:col-span-6">
-            <SpotlightBox gold className="p-6 sm:p-8">
-              <div className="space-y-6">
-                <div className="space-y-1.5">
-                  <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#e5c158]">
-                    {isAr ? 'READY? · لحظتك تبدأ الآن' : 'CLAIM YOUR SPOT'}
-                  </div>
-                  <h2 className="text-2xl sm:text-3xl font-bold text-white">
-                    {isAr ? 'احصل على دعوتك الخاصة في تانجو' : 'Get Your Private Tango Invite'}
-                  </h2>
-                  <p className="text-xs sm:text-sm text-[#a1a1a6]">
-                    {isAr
-                      ? 'نقرة واحدة، دعوة رسمية واحدة، وفريق إدارة كامل خلف بثك القادم.'
-                      : 'One tap. One official invite. A full team behind your next live stream.'}
-                  </p>
-                </div>
-
-                <form onSubmit={handlePrivateInviteSubmit} className="space-y-4">
-                  {/* Device Selector */}
-                  <div className="space-y-1.5">
-                    <label className="block text-xs font-medium text-[#d2d2d7]">
-                      {isAr ? 'نوع جهازك' : 'Your Device'}
-                    </label>
-                    <div className="grid grid-cols-2 gap-2.5">
-                      <button
-                        type="button"
-                        onClick={() => setInviteDevice('android')}
-                        className={`py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer ${
-                          inviteDevice === 'android'
-                            ? 'bg-[#f5f5f7] text-black border-white'
-                            : 'bg-black/60 border-white/[0.1] text-[#a1a1a6]'
-                        }`}
-                      >
-                        <Smartphone className="w-4 h-4" />
-                        <span>Android</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setInviteDevice('ios')}
-                        className={`py-2.5 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer ${
-                          inviteDevice === 'ios'
-                            ? 'bg-[#f5f5f7] text-black border-white'
-                            : 'bg-black/60 border-white/[0.1] text-[#a1a1a6]'
-                        }`}
-                      >
-                        <BrandIcons.Apple className="w-4 h-4" />
-                        <span>iPhone / iPad</span>
-                      </button>
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-medium text-[#a1a1a6] mb-1.5">
-                      {isAr ? 'الاسم الكامل *' : 'Full Name *'}
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={inviteName}
-                      onChange={(e) => setInviteName(e.target.value)}
-                      placeholder={isAr ? 'اسمك أو لقبك في البث' : 'Your name'}
-                      className="w-full px-4 py-3 rounded-xl bg-black/75 border border-white/[0.12] focus:border-[#d4af37] text-sm text-white placeholder:text-white/30 focus:outline-none transition"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-medium text-[#a1a1a6] mb-1.5">
-                      {isAr ? 'رقم الهاتف / الواتساب (مع رمز الدولة) *' : 'Phone / WhatsApp (with country code) *'}
-                    </label>
-                    <input
-                      type="tel"
-                      required
-                      value={invitePhone}
-                      onChange={(e) => setInvitePhone(e.target.value)}
-                      placeholder="+966 5xx xxx xxxx"
-                      className="w-full px-4 py-3 rounded-xl bg-black/75 border border-white/[0.12] focus:border-[#d4af37] text-sm text-white placeholder:text-white/30 focus:outline-none transition"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-medium text-[#a1a1a6] mb-1.5">
-                      {isAr ? 'رابط ملفك في تانجو إن وجد (اختياري)' : 'Tango Profile Link (Optional)'}
-                    </label>
-                    <input
-                      type="text"
-                      value={inviteTangoLink}
-                      onChange={(e) => setInviteTangoLink(e.target.value)}
-                      placeholder="https://www.tango.me/..."
-                      className="w-full px-4 py-3 rounded-xl bg-black/75 border border-white/[0.12] focus:border-[#d4af37] text-sm text-white placeholder:text-white/30 focus:outline-none transition"
-                    />
-                  </div>
-
+                  {/* Visible Blue-on-Black QR Code Directly on Card (Click to Enlarge) */}
                   <button
-                    type="submit"
-                    className="vip-btn-shimmer w-full py-3.5 rounded-2xl bg-[#f5f5f7] hover:bg-white text-black text-sm font-extrabold flex items-center justify-center gap-2 transition cursor-pointer shadow-lg"
+                    type="button"
+                    onClick={() =>
+                      qrSrc &&
+                      setEnlargedQr({
+                        title: ch.nameEn,
+                        url: ch.url,
+                        qrSrc,
+                      })
+                    }
+                    aria-label="Enlarge QR code"
+                    className="group relative w-full aspect-square rounded-xl bg-[#060911] border border-[#3b82f6]/20 hover:border-[#4f9cf9]/60 p-2 flex items-center justify-center overflow-hidden cursor-pointer transition"
                   >
-                    <BrandIcons.WhatsApp className="w-4 h-4" />
-                    <span>{isAr ? 'احصل على دعوتي الخاصة الآن' : 'Get My Private Invite'}</span>
+                    {qrSrc ? (
+                      <img
+                        src={qrSrc}
+                        alt={`${ch.nameEn} QR`}
+                        className="w-full h-full object-contain rounded-lg"
+                      />
+                    ) : (
+                      <div className="w-full h-full rounded-lg bg-white/[0.02]" />
+                    )}
+                    <span className="absolute bottom-1.5 right-1.5 p-1 rounded-md bg-black/75 border border-white/15 text-[#4f9cf9] opacity-0 group-hover:opacity-100 transition">
+                      <Maximize2 className="w-3 h-3" />
+                    </span>
                   </button>
-                </form>
-              </div>
-            </SpotlightBox>
+                </div>
+              );
+            })}
           </div>
-        </div>
-      </section>
+        </section>
+
+        {/* ===================================================================
+            3. THE TEAM — ALL 4 TANGO ADMINS + DIRECT LINKS + VISIBLE QR CODES
+           =================================================================== */}
+        <section id="team" className="space-y-8">
+          <div className="space-y-2">
+            <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#4f9cf9]">
+              {isAr ? 'الفريق · THE TEAM' : 'THE TEAM'}
+            </div>
+            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+              {isAr ? (
+                <>
+                  تعرف على إداريي{' '}
+                  <span className="font-serif italic text-[#4f9cf9]">Legends.</span>
+                </>
+              ) : (
+                <>
+                  Meet the Legends{' '}
+                  <span className="font-serif italic font-normal text-[#4f9cf9]">admins.</span>
+                </>
+              )}
+            </h2>
+            <p className="text-sm text-white/60">
+              {isAr
+                ? 'الأشخاص خلف الوكالة. تواصل معنا في أي وقت — نحن هنا من أجلك.'
+                : "The people behind the agency. Reach out anytime — we're here for you."}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {LEGENDS_ADMINS.map((admin) => {
+              const qrSrc = qrMap[admin.tangoUrl];
+              return (
+                <div
+                  key={admin.id}
+                  className="rounded-2xl bg-[#090d16] border border-white/[0.09] hover:border-[#3b82f6]/45 p-5 flex flex-col justify-between space-y-5 transition"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="space-y-2">
+                      <div className="w-9 h-9 rounded-xl bg-[#3b82f6]/15 border border-[#3b82f6]/35 flex items-center justify-center text-[#4f9cf9]">
+                        <Crown className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <h3 className="text-base font-bold text-white">
+                          {isAr ? admin.nameAr : admin.nameEn}
+                        </h3>
+                        <div className="text-[10.5px] font-mono uppercase tracking-wider text-[#4f9cf9] mt-0.5">
+                          {isAr ? admin.roleAr : admin.roleEn}
+                        </div>
+                      </div>
+                    </div>
+
+                    <a
+                      href={admin.tangoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-2.5 py-1 rounded-lg bg-[#3b82f6]/15 hover:bg-[#3b82f6] text-[#7eb8ff] hover:text-white border border-[#3b82f6]/30 text-[10.5px] font-bold flex items-center gap-1 transition shrink-0"
+                    >
+                      <span>Tango</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  </div>
+
+                  {/* Visible Blue-on-Black QR Code Linking to Tango Admin Profile */}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      qrSrc &&
+                      setEnlargedQr({
+                        title: isAr ? admin.nameAr : admin.nameEn,
+                        url: admin.tangoUrl,
+                        qrSrc,
+                      })
+                    }
+                    aria-label="Enlarge QR code"
+                    className="group relative w-full aspect-square max-w-[190px] mx-auto rounded-xl bg-[#060911] border border-[#3b82f6]/20 hover:border-[#4f9cf9]/60 p-2.5 flex items-center justify-center cursor-pointer transition"
+                  >
+                    {qrSrc ? (
+                      <img
+                        src={qrSrc}
+                        alt={`${admin.nameEn} Tango QR`}
+                        className="w-full h-full object-contain rounded-lg"
+                      />
+                    ) : (
+                      <div className="w-full h-full rounded-lg bg-white/[0.02]" />
+                    )}
+                    <span className="absolute bottom-2 right-2 p-1.5 rounded-md bg-black/75 border border-white/15 text-[#4f9cf9] opacity-0 group-hover:opacity-100 transition">
+                      <Maximize2 className="w-3.5 h-3.5" />
+                    </span>
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* ===================================================================
+            4. READY? BOTTOM CTA BANNER (VERBATIM)
+           =================================================================== */}
+        <section className="rounded-[28px] bg-gradient-to-b from-[#0b111e] to-[#060911] border border-[#3b82f6]/25 p-8 sm:p-12 text-center space-y-4">
+          <div className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#4f9cf9]">
+            {isAr ? 'جاهز؟ · READY?' : 'READY?'}
+          </div>
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-white">
+            {isAr ? (
+              <>
+                لحظتك <span className="font-serif italic text-[#4f9cf9]">تبدأ الآن.</span>
+              </>
+            ) : (
+              <>
+                Your moment{' '}
+                <span className="font-serif italic font-normal text-[#4f9cf9]">starts now.</span>
+              </>
+            )}
+          </h2>
+          <p className="text-xs sm:text-sm text-white/65 max-w-md mx-auto">
+            {isAr
+              ? 'نقرة واحدة. دعوة واحدة. فريق كامل خلف بثك القادم.'
+              : 'One tap. One invite. A full team behind your next live stream.'}
+          </p>
+          <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => setJoinModalOpen(true)}
+              className="px-7 py-3.5 rounded-full bg-[#3b82f6] hover:bg-[#4f9cf9] text-white text-sm font-bold shadow-[0_10px_30px_rgba(59,130,246,0.35)] transition cursor-pointer"
+            >
+              {isAr ? 'احجز مكاني' : 'Claim my spot'}
+            </button>
+            <button
+              type="button"
+              onClick={onBackToMain}
+              className="px-6 py-3.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.12] text-white/85 text-xs sm:text-sm font-semibold transition cursor-pointer"
+            >
+              {isAr ? 'معلومات ومزايا الوكالة بالرئيسية' : 'Agency Details on Main Page'}
+            </button>
+          </div>
+        </section>
+      </div>
 
       {/* =====================================================================
-          MODAL 1: TANGO ON iOS (iPHONE / iPAD) CONCIERGE MODAL
+          MODAL 1: "JOIN LEGENDS AGENCY" (VERBATIM 3-FIELD PRIVATE INVITE MODAL)
+         ===================================================================== */}
+      {joinModalOpen && (
+        <div
+          className="fixed inset-0 z-[120] bg-black/85 flex items-center justify-center p-4"
+          onClick={() => setJoinModalOpen(false)}
+        >
+          <div
+            className="relative max-w-md w-full rounded-3xl bg-[#090d16] border border-white/15 p-6 sm:p-7 space-y-5 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setJoinModalOpen(false)}
+              className="absolute top-5 left-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+            <div className="space-y-1">
+              <div className="text-xs font-mono text-[#4f9cf9]">
+                {isAr ? 'كن أسطورة.' : 'Become a legend.'}
+              </div>
+              <h3 className="text-xl font-bold text-white">
+                {isAr ? 'انضم إلى ليجندز' : 'Join Legends Agency'}
+              </h3>
+              <p className="text-xs text-white/60">
+                {isAr
+                  ? 'بيانات سريعة، ثم نفتح لك الدعوة الخاصة.'
+                  : "Quick details — then we'll open your private invite."}
+              </p>
+            </div>
+
+            <form onSubmit={handleInviteSubmit} className="space-y-3.5">
+              <div>
+                <label className="block text-xs font-medium text-white/75 mb-1">
+                  {isAr ? 'الاسم الكامل' : 'Full name'}
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  placeholder={isAr ? 'اسمك' : 'Your name'}
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#05070c] border border-white/15 focus:border-[#4f9cf9] text-sm text-white placeholder:text-white/30 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-white/75 mb-1">
+                  {isAr ? 'رقم الهاتف (مع رمز الدولة)' : 'Phone (with country code)'}
+                </label>
+                <input
+                  type="tel"
+                  required
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="+966 5xx xxx xxxx"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#05070c] border border-white/15 focus:border-[#4f9cf9] text-sm text-white placeholder:text-white/30 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-white/75 mb-1">
+                  {isAr ? 'البريد الإلكتروني (اختياري)' : 'Email (optional)'}
+                </label>
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#05070c] border border-white/15 focus:border-[#4f9cf9] text-sm text-white placeholder:text-white/30 focus:outline-none"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="w-full py-3 rounded-full bg-[#3b82f6] hover:bg-[#4f9cf9] text-white text-sm font-bold shadow-lg transition cursor-pointer"
+              >
+                {isAr ? 'احصل على دعوتي' : 'Get my invite'}
+              </button>
+              <p className="text-[11px] text-center text-white/45">
+                {isAr
+                  ? 'بانضمامك فإنك توافق على تواصل فريق الإدارة معك.'
+                  : 'By joining you agree to be contacted by our team.'}
+              </p>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* =====================================================================
+          MODAL 2: "TANGO ON iOS" (VERBATIM 4 CHANNELS + QR CODES)
          ===================================================================== */}
       {iosModalOpen && (
         <div
-          className="fixed inset-0 z-[110] bg-black/90 flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 z-[120] bg-black/85 flex items-center justify-center p-4 overflow-y-auto"
           onClick={() => setIosModalOpen(false)}
         >
           <div
-            className="vip-card relative max-w-md w-full p-6 space-y-5"
+            className="relative max-w-lg w-full rounded-3xl bg-[#090d16] border border-white/15 p-6 space-y-5 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white">
                   <BrandIcons.Apple className="w-5 h-5" />
                 </div>
-                <div>
-                  <h3 className="text-lg font-bold text-white">
-                    {isAr ? 'تانجو على الآيفون والآيباد (iOS)' : 'Tango on iPhone & iPad'}
-                  </h3>
-                  <p className="text-xs text-[#86868b]">Legends Tango VIP Support</p>
-                </div>
+                <h3 className="text-lg font-bold text-white">
+                  {isAr ? 'تانغو على iOS' : 'Tango on iOS'}
+                </h3>
               </div>
               <button
                 type="button"
@@ -1157,99 +714,112 @@ export function TangoHubPage({
               </button>
             </div>
 
-            <p className="text-xs sm:text-sm text-[#d2d2d7] leading-relaxed">
+            <p className="text-xs sm:text-sm text-white/70 leading-relaxed">
               {isAr
-                ? 'تواصل معنا عبر القناة التي تناسبك بالأسفل ليقوم مشرفو تانجو بتزويدك برابط التحميل والتفعيل الخاص بأجهزة الآيفون والآيباد فوراً:'
-                : 'Contact us on your preferred channel below for immediate Tango iPhone / iPad download and onboarding assistance:'}
+                ? 'تواصل معنا عبر القناة اللي بتناسبك بخصوص تطبيق تانغو على الآيفون أو الآيباد.'
+                : 'Contact us on your preferred social channel about Tango for iPhone or iPad.'}
             </p>
 
             <div className="grid grid-cols-2 gap-3">
-              {TANGO_SOCIAL_CHANNELS.filter((c) => c.inIosModal).map((ch) => (
-                <a
-                  key={ch.id}
-                  href={ch.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.1] flex items-center gap-3 transition"
-                >
-                  <div className="w-8 h-8 rounded-lg overflow-hidden shrink-0">
-                    <ch.Icon className="w-full h-full" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-xs font-bold text-white truncate">
-                      {isAr ? ch.nameAr : ch.nameEn}
+              {STAY_CONNECTED_CHANNELS.filter((c) => c.inIosModal).map((ch) => {
+                const qrSrc = qrMap[ch.url];
+                return (
+                  <a
+                    key={ch.id}
+                    href={ch.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-3.5 rounded-2xl bg-[#060911] hover:bg-white/[0.06] border border-white/10 hover:border-[#4f9cf9]/50 flex flex-col items-center text-center gap-2.5 transition"
+                  >
+                    <div className="flex items-center gap-2">
+                      <div className="w-6 h-6 rounded-md overflow-hidden">
+                        <ch.Icon className="w-full h-full" />
+                      </div>
+                      <span className="text-xs font-bold text-white">{ch.nameEn}</span>
                     </div>
-                    <div className="text-[10px] text-[#f5d08a]">{isAr ? 'تواصل الآن' : 'Chat'}</div>
-                  </div>
-                </a>
-              ))}
+                    {qrSrc && (
+                      <img
+                        src={qrSrc}
+                        alt={ch.nameEn}
+                        className="w-28 h-28 object-contain rounded-lg border border-[#3b82f6]/20"
+                      />
+                    )}
+                  </a>
+                );
+              })}
             </div>
           </div>
         </div>
       )}
 
       {/* =====================================================================
-          MODAL 2: DYNAMIC QR CODE + DOWNLOAD PNG + COPY LINK MODAL
+          MODAL 3: "QR CODE" ENLARGE + DOWNLOAD + COPY LINK MODAL (VERBATIM)
          ===================================================================== */}
-      {qrTarget && (
+      {enlargedQr && (
         <div
-          className="fixed inset-0 z-[115] bg-black/90 flex items-center justify-center p-4"
-          onClick={() => setQrTarget(null)}
+          className="fixed inset-0 z-[125] bg-black/88 flex items-center justify-center p-4"
+          onClick={() => {
+            setEnlargedQr(null);
+            setCopiedUrl(false);
+          }}
         >
           <div
-            className="vip-card relative max-w-sm w-full p-6 text-center space-y-4"
+            className="relative max-w-sm w-full rounded-3xl bg-[#090d16] border border-white/15 p-6 text-center space-y-4 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <button
-              type="button"
-              onClick={() => setQrTarget(null)}
-              className="absolute top-4 left-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer"
-            >
-              <X className="w-4 h-4" />
-            </button>
-
-            <div className="pt-1">
-              <div className="text-[11px] font-mono text-[#d4af37]">{qrTarget.subtitle}</div>
-              <h3 className="text-base font-bold text-white mt-0.5">{qrTarget.title}</h3>
+            <div className="flex items-center justify-between">
+              <h3 className="text-base font-bold text-white">{enlargedQr.title} · QR Code</h3>
+              <button
+                type="button"
+                onClick={() => {
+                  setEnlargedQr(null);
+                  setCopiedUrl(false);
+                }}
+                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
             </div>
 
-            <div className="w-56 h-56 mx-auto rounded-2xl bg-[#090a0f] border border-[#d4af37]/35 p-3 flex items-center justify-center">
-              {qrDataUrl ? (
-                <img src={qrDataUrl} alt={qrTarget.title} className="w-full h-full object-contain rounded-xl" />
-              ) : (
-                <div className="text-xs text-[#86868b]">...</div>
-              )}
+            <div className="w-60 h-60 mx-auto rounded-2xl bg-[#060911] border border-[#3b82f6]/30 p-3 flex items-center justify-center">
+              <img
+                src={enlargedQr.qrSrc}
+                alt={enlargedQr.title}
+                className="w-full h-full object-contain rounded-xl"
+              />
             </div>
 
             <a
-              href={qrTarget.url}
+              href={enlargedQr.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="block text-[11px] text-[#a1a1a6] hover:text-white truncate px-2 underline"
+              className="block text-xs text-[#7eb8ff] hover:underline truncate px-2"
             >
-              {qrTarget.url}
+              {enlargedQr.url}
             </a>
 
             <div className="grid grid-cols-2 gap-2.5 pt-1">
+              <a
+                href={enlargedQr.qrSrc}
+                download={`${enlargedQr.title.toLowerCase()}-qr.png`}
+                className="py-2.5 px-3 rounded-xl bg-[#3b82f6] hover:bg-[#4f9cf9] text-white text-xs font-bold flex items-center justify-center gap-1.5 transition"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>{isAr ? 'تحميل QR' : 'Download'}</span>
+              </a>
+
               <button
                 type="button"
-                onClick={() => handleCopyLink(qrTarget.url)}
-                className="py-2.5 px-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.12] text-xs font-bold text-white flex items-center justify-center gap-1.5 transition cursor-pointer"
+                onClick={() => handleCopyLink(enlargedQr.url)}
+                className="py-2.5 px-3 rounded-xl bg-white/[0.07] hover:bg-white/[0.14] border border-white/15 text-xs font-bold text-white flex items-center justify-center gap-1.5 transition cursor-pointer"
               >
-                {copiedUrl ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-                <span>{copiedUrl ? (isAr ? 'تم النسخ' : 'Copied') : isAr ? 'نسخ الرابط' : 'Copy Link'}</span>
+                {copiedUrl ? (
+                  <Check className="w-3.5 h-3.5 text-emerald-400" />
+                ) : (
+                  <Copy className="w-3.5 h-3.5" />
+                )}
+                <span>{copiedUrl ? (isAr ? 'تم النسخ' : 'Copied') : isAr ? 'نسخ الرابط' : 'Copy link'}</span>
               </button>
-
-              {qrDataUrl && (
-                <a
-                  href={qrDataUrl}
-                  download={`legends-tango-qr.png`}
-                  className="py-2.5 px-3 rounded-xl bg-[#f5f5f7] hover:bg-white text-black text-xs font-bold flex items-center justify-center gap-1.5 transition"
-                >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>{isAr ? 'حفظ QR' : 'Download'}</span>
-                </a>
-              )}
             </div>
           </div>
         </div>
