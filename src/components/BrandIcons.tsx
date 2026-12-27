@@ -39,16 +39,20 @@ export const BrandIcons = {
   ),
   Tango: ({ className }: { className?: string }) => (
     <img 
-      src="https://play-lh.googleusercontent.com/X_q9qoZub_aLBjVppLpD5M2J4HF4xcFxvkKGKp4Suj53LzTFiFjj-1u3NQViixBe6Jp5p6cYkZyD0NDOV5WYZg=s512" 
+      src="https://play-lh.googleusercontent.com/X_q9qoZub_aLBjVppLpD5M2J4HF4xcFxvkKGKp4Suj53LzTFiFjj-1u3NQViixBe6Jp5p6cYkZyD0NDOV5WYZg=s128" 
       alt="Tango Live" 
+      loading="lazy"
+      decoding="async"
       referrerPolicy="no-referrer"
       className={`${className} object-cover rounded-[22%] shadow-sm`} 
     />
   ),
   Xena: ({ className }: { className?: string }) => (
     <img 
-      src="https://play-lh.googleusercontent.com/67LznToC42thuwsh8UMyj9DwWV6Pjltd_JXoyYw7fUF6K-X0rD-BbyXyRrBrDdDi9lNQ8wJzUkYhc_XFf14Kbg=s512" 
+      src="https://play-lh.googleusercontent.com/67LznToC42thuwsh8UMyj9DwWV6Pjltd_JXoyYw7fUF6K-X0rD-BbyXyRrBrDdDi9lNQ8wJzUkYhc_XFf14Kbg=s128" 
       alt="Xena Live" 
+      loading="lazy"
+      decoding="async"
       referrerPolicy="no-referrer"
       className={`${className} object-cover rounded-[22%] shadow-sm`} 
     />
