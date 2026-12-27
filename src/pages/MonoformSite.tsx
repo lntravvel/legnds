@@ -21,12 +21,16 @@ import {
   Layers,
   Radio,
   Video,
+  Download,
 } from 'lucide-react';
 import { BrandIcons } from '../components/BrandIcons';
 
-// Lazy-load AI Assistant so initial mobile page load stays instantaneous
+// Lazy-load AI Assistant & Tango Hub Page so initial mobile page load stays instantaneous
 const LazyAIChat = lazy(() =>
   import('../components/AIChat').then((mod) => ({ default: mod.AIChat }))
+);
+const LazyTangoHubPage = lazy(() =>
+  import('../components/TangoHubPage').then((mod) => ({ default: mod.TangoHubPage }))
 );
 
 export type PlatformId = 'tango' | 'xena' | 'bigo';
@@ -276,6 +280,13 @@ export function MonoformSite() {
   const [lang, setLang] = useState<'ar' | 'en'>('ar');
   const isAr = lang === 'ar';
 
+  // Active Page View ('main' | 'tango') synced cleanly with /tango URL path
+  const [activeView, setActiveView] = useState<'main' | 'tango'>(() =>
+    typeof window !== 'undefined' && window.location.pathname.toLowerCase().startsWith('/tango')
+      ? 'tango'
+      : 'main'
+  );
+
   // Deferred background video & AI widget for instant mobile First Contentful Paint
   const [enableHeroVideo, setEnableHeroVideo] = useState(false);
   const [mountAIWidget, setMountAIWidget] = useState(false);
@@ -325,8 +336,29 @@ export function MonoformSite() {
     document.documentElement.lang = isAr ? 'ar' : 'en';
   }, [isAr]);
 
+  // Sync browser Back/Forward navigation with /tango dedicated page
+  useEffect(() => {
+    const onPopState = () => {
+      setActiveView(
+        window.location.pathname.toLowerCase().startsWith('/tango') ? 'tango' : 'main'
+      );
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const switchView = (nextView: 'main' | 'tango') => {
+    setActiveView(nextView);
+    const targetPath = nextView === 'tango' ? '/tango' : '/';
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState({}, '', targetPath);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   // Hardware-Accelerated Scroll Reveal Observer (fires once per element, zero scroll lag)
   useEffect(() => {
+    if (activeView !== 'main') return;
     const items = document.querySelectorAll('.reveal-item');
     if (!('IntersectionObserver' in window)) {
       items.forEach((el) => el.classList.add('is-visible'));
@@ -345,7 +377,7 @@ export function MonoformSite() {
     );
     items.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, []);
+  }, [activeView]);
 
   // Defer desktop hero video & AI widget after initial render
   useEffect(() => {
@@ -403,6 +435,13 @@ export function MonoformSite() {
   };
 
   const scrollToSection = (id: string) => {
+    if (activeView !== 'main') {
+      switchView('main');
+      window.setTimeout(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 90);
+      return;
+    }
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -467,77 +506,94 @@ export function MonoformSite() {
       {/* =====================================================================
           1. FLOATING EXECUTIVE PILL NAVBAR (APPLE × BMW 2026 ARCHITECTURE)
          ===================================================================== */}
-      <header className="fixed top-3 sm:top-4 inset-x-0 z-50 px-3 sm:px-6 pointer-events-none">
-        <div className="max-w-6xl mx-auto h-13 sm:h-14 px-3.5 sm:px-5 rounded-full bg-[#090a0f]/90 border border-white/[0.11] shadow-[0_14px_40px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.12)] flex items-center justify-between gap-3 pointer-events-auto">
+      <header className="fixed top-3 sm:top-4 inset-x-0 z-50 px-2.5 sm:px-6 pointer-events-none">
+        <div className="max-w-6xl mx-auto h-13 sm:h-14 px-3 sm:px-5 rounded-full bg-[#090a0f]/92 border border-white/[0.12] shadow-[0_14px_40px_rgba(0,0,0,0.88),inset_0_1px_0_rgba(255,255,255,0.12)] flex items-center justify-between gap-2 sm:gap-3 pointer-events-auto">
           {/* Brand Mark */}
           <button
             type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="flex items-center gap-2.5 cursor-pointer group text-start"
+            onClick={() => switchView('main')}
+            className="flex items-center gap-2 cursor-pointer group text-start shrink-0"
           >
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/[0.05] border border-white/[0.12] p-1 flex items-center justify-center">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/[0.05] border border-white/[0.12] p-1 flex items-center justify-center shrink-0">
               <img
                 src="/assets/legends_official_3d.webp"
                 alt="Legends Agency"
                 className="w-full h-full object-contain"
               />
             </div>
-            <div className="leading-tight">
+            <div className="leading-tight hidden xs:block sm:block">
               <div className="text-xs sm:text-sm font-bold tracking-tight text-[#f5f5f7] group-hover:text-white transition">
-                {isAr ? 'وكالة الأساطير' : 'Legends Agency'}
+                {isAr ? 'وكالة الأساطير' : 'Legends'}
               </div>
-              <div className="text-[9px] font-mono tracking-[0.2em] text-[#d4af37] uppercase">
+              <div className="text-[8.5px] font-mono tracking-[0.18em] text-[#d4af37] uppercase hidden sm:block">
                 STAR MAKERS
               </div>
             </div>
           </button>
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-6 text-xs font-medium text-[#a1a1a6]">
+          {/* ALWAYS-VISIBLE GLOWING ILLUMINATED TANGO DOWNLOAD TAB (MOBILE + DESKTOP!) */}
+          <div className="flex items-center gap-3 lg:gap-5">
             <button
               type="button"
-              onClick={() => scrollToSection('platforms')}
-              className="hover:text-white transition cursor-pointer"
+              onClick={() => switchView(activeView === 'tango' ? 'main' : 'tango')}
+              className={`px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-extrabold flex items-center gap-1.5 sm:gap-2 transition-transform hover:scale-[1.03] active:scale-95 cursor-pointer shrink-0 ${
+                activeView === 'tango'
+                  ? 'tango-glow-tab-active'
+                  : 'tango-glow-tab text-[#fff5db]'
+              }`}
             >
-              {isAr ? 'المنصات المعتمدة' : 'Platforms'}
+              <span
+                className={`w-2 h-2 rounded-full shrink-0 ${
+                  activeView === 'tango' ? 'bg-black animate-pulse' : 'bg-amber-300 animate-ping'
+                }`}
+              />
+              <div className="w-4 h-4 rounded-md overflow-hidden shrink-0 border border-white/25">
+                <BrandIcons.Tango className="w-full h-full" />
+              </div>
+              <span>{isAr ? 'تحميل تانجو' : 'Tango Download'}</span>
+              <Download className="w-3.5 h-3.5 shrink-0" />
             </button>
-            <button
-              type="button"
-              onClick={openRewardsVault}
-              className="hover:text-[#f5d08a] transition cursor-pointer flex items-center gap-1"
-            >
-              <Lock className="w-3 h-3 text-[#d4af37]" />
-              <span>{isAr ? 'بوابة الامتيازات' : 'Privileges'}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToSection('benefits')}
-              className="hover:text-white transition cursor-pointer"
-            >
-              {isAr ? 'مزايا الوكالة' : 'Standards'}
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToSection('showreel')}
-              className="hover:text-white transition cursor-pointer"
-            >
-              {isAr ? 'أعمالنا' : 'Showreel'}
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToSection('apply')}
-              className="hover:text-white transition cursor-pointer"
-            >
-              {isAr ? 'الانضمام' : 'Join'}
-            </button>
-          </nav>
+
+            {/* Desktop Navigation Links */}
+            <nav className="hidden lg:flex items-center gap-5 text-xs font-medium text-[#a1a1a6]">
+              <button
+                type="button"
+                onClick={() => scrollToSection('platforms')}
+                className="hover:text-white transition cursor-pointer"
+              >
+                {isAr ? 'المنصات' : 'Platforms'}
+              </button>
+              <button
+                type="button"
+                onClick={openRewardsVault}
+                className="hover:text-[#f5d08a] transition cursor-pointer flex items-center gap-1"
+              >
+                <Lock className="w-3 h-3 text-[#d4af37]" />
+                <span>{isAr ? 'بوابة الامتيازات' : 'Privileges'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToSection('benefits')}
+                className="hover:text-white transition cursor-pointer"
+              >
+                {isAr ? 'مزايا الوكالة' : 'Standards'}
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToSection('showreel')}
+                className="hover:text-white transition cursor-pointer"
+              >
+                {isAr ? 'أعمالنا' : 'Showreel'}
+              </button>
+            </nav>
+          </div>
 
           {/* Right Controls */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setLang(isAr ? 'en' : 'ar')}
-              className="px-2.5 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-[11px] font-medium text-[#d2d2d7] flex items-center gap-1.5 transition cursor-pointer"
+              className="px-2.5 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-[11px] font-medium text-[#d2d2d7] flex items-center gap-1 transition cursor-pointer"
               aria-label="Switch Language"
             >
               <Globe className="w-3.5 h-3.5 text-[#d4af37]" />
@@ -547,13 +603,26 @@ export function MonoformSite() {
             <button
               type="button"
               onClick={() => scrollToSection('apply')}
-              className="vip-btn-shimmer px-4 sm:px-5 py-1.5 sm:py-2 rounded-full bg-[#f5f5f7] hover:bg-white text-black text-xs font-bold tracking-tight transition cursor-pointer"
+              className="vip-btn-shimmer hidden sm:inline-flex px-4 sm:px-5 py-1.5 sm:py-2 rounded-full bg-[#f5f5f7] hover:bg-white text-black text-xs font-bold tracking-tight transition cursor-pointer"
             >
               {isAr ? 'انضم الآن' : 'Join Now'}
             </button>
           </div>
         </div>
       </header>
+
+      {activeView === 'tango' ? (
+        <Suspense
+          fallback={
+            <div className="min-h-screen flex items-center justify-center bg-black text-[#f5d08a] text-sm font-bold">
+              {isAr ? 'جاري فتح مركز تحميل تانجو...' : 'Loading Tango Hub...'}
+            </div>
+          }
+        >
+          <LazyTangoHubPage isAr={isAr} onBackToMain={() => switchView('main')} />
+        </Suspense>
+      ) : (
+        <>
 
       {/* =====================================================================
           2. CINEMATIC FLAGSHIP HERO SECTION
@@ -662,10 +731,11 @@ export function MonoformSite() {
 
             <button
               type="button"
-              onClick={() => scrollToSection('platforms')}
-              className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white/[0.05] hover:bg-white/[0.11] border border-white/[0.14] text-[#f5f5f7] text-sm font-semibold transition cursor-pointer"
+              onClick={() => switchView('tango')}
+              className="tango-glow-tab w-full sm:w-auto px-6 py-3.5 rounded-full text-[#fff5db] text-sm font-extrabold flex items-center justify-center gap-2 transition cursor-pointer"
             >
-              {isAr ? 'استكشف المنصات المعتمدة' : 'Explore Partner Platforms'}
+              <Download className="w-4 h-4 text-amber-300" />
+              <span>{isAr ? 'تحميل تطبيق تانجو الرسمي' : 'Download Official Tango App'}</span>
             </button>
           </div>
         </div>
@@ -836,19 +906,27 @@ export function MonoformSite() {
               <div className="pt-6 space-y-2.5">
                 <button
                   type="button"
-                  onClick={() => choosePlatformAndApply('tango')}
-                  className="w-full py-3 rounded-2xl bg-[#f5f5f7] hover:bg-white text-black text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition cursor-pointer shadow-md"
+                  onClick={() => switchView('tango')}
+                  className="tango-glow-tab w-full py-3 rounded-2xl text-[#fff5db] text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition cursor-pointer"
                 >
-                  <span>{isAr ? 'قدّم في تانجو لايف' : 'Apply for Tango Live'}</span>
-                  <ArrowUpRight className="w-4 h-4" />
+                  <Download className="w-4 h-4 text-amber-300" />
+                  <span>{isAr ? 'صفحة تحميل تانجو وإدارة الوكالة' : 'Tango Download & Official Hub'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => choosePlatformAndApply('tango')}
+                  className="w-full py-2.5 rounded-2xl bg-[#f5f5f7] hover:bg-white text-black text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer shadow-md"
+                >
+                  <span>{isAr ? 'تقديم سريع في تانجو' : 'Quick Apply for Tango'}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
                 </button>
                 <button
                   type="button"
                   onClick={openRewardsVault}
-                  className="w-full py-2.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.09] text-xs font-semibold text-[#e5c158] flex items-center justify-center gap-1.5 transition cursor-pointer"
+                  className="w-full py-2 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.09] text-xs font-semibold text-[#e5c158] flex items-center justify-center gap-1.5 transition cursor-pointer"
                 >
                   <Lock className="w-3.5 h-3.5" />
-                  <span>{isAr ? 'استعراض بوابة نظام الثابت والمكافآت' : 'Open Fixed Privileges Vault'}</span>
+                  <span>{isAr ? 'بوابة نظام الثابت والمكافآت' : 'Fixed Privileges Vault'}</span>
                 </button>
               </div>
             </VipSpotlightCard>
@@ -1817,6 +1895,8 @@ export function MonoformSite() {
           </div>
         </div>
       </section>
+      </>
+      )}
 
       {/* =====================================================================
           7. MINIMALIST EXECUTIVE FOOTER
