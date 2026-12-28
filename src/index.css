@@ -53,14 +53,23 @@ body {
 /* Next-Gen Double-Bezel Interactive Spotlight Card (zero React re-renders) */
 .vip-card {
   position: relative;
-  border-radius: 28px;
+  border-radius: 20px;
   background: linear-gradient(165deg, rgba(24, 25, 34, 0.92) 0%, rgba(11, 12, 17, 0.96) 55%, rgba(6, 7, 10, 0.99) 100%);
   border: 1px solid rgba(255, 255, 255, 0.09);
   box-shadow:
-    0 20px 50px -15px rgba(0, 0, 0, 0.85),
+    0 14px 36px -12px rgba(0, 0, 0, 0.85),
     inset 0 1px 0 0 rgba(255, 255, 255, 0.13);
   transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease, box-shadow 0.32s ease;
   overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .vip-card {
+    border-radius: 28px;
+    box-shadow:
+      0 20px 50px -15px rgba(0, 0, 0, 0.85),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.13);
+  }
 }
 
 @media (hover: hover) and (pointer: fine) {

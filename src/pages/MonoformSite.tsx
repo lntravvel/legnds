@@ -26,13 +26,12 @@ import {
 } from 'lucide-react';
 import { BrandIcons } from '../components/BrandIcons';
 
-// Lazy-load AI Assistant & Tango Hub Page so initial mobile page load stays instantaneous
+// Lazy-load AI Assistant for instant mobile loading
 const LazyAIChat = lazy(() =>
   import('../components/AIChat').then((mod) => ({ default: mod.AIChat }))
 );
-const LazyTangoHubPage = lazy(() =>
-  import('../components/TangoHubPage').then((mod) => ({ default: mod.TangoHubPage }))
-);
+
+const OFFICIAL_TANGO_DOMAIN_URL = 'https://legendsagency.app/';
 
 export type PlatformId = 'tango' | 'xena' | 'bigo';
 
@@ -53,44 +52,44 @@ const SHOWREEL_VIDEOS: YoutubeShowreelItem[] = [
     id: 'a5I-eEkg2zM',
     code: '01',
     tagAr: 'العرض الرسمي',
-    tagEn: 'Official Showreel',
-    titleAr: 'منظومة وكالة الأساطير',
-    titleEn: 'Legends Agency Studio',
-    descAr: 'إدارة وتأهيل صناع المحتوى بأعلى المعايير الاحترافية',
-    descEn: 'Executive creator management & official verification',
+    tagEn: 'Showreel',
+    titleAr: 'منظومة الأساطير',
+    titleEn: 'Legends Studio',
+    descAr: 'إدارة وتأهيل صناع المحتوى باحترافية',
+    descEn: 'Executive creator management',
     poster: '/assets/streamers/legends_host_1.webp',
   },
   {
     id: 'mby0aMdDG2w',
     code: '02',
-    tagAr: 'توثيق المذيعين',
-    tagEn: 'VIP Verification',
+    tagAr: 'توثيق VIP',
+    tagEn: 'Verification',
     titleAr: 'نجوم البث المباشر',
-    titleEn: 'Verified Live Broadcasters',
-    descAr: 'تفعيل الحسابات الرسمية وخطط النمو الشهرية',
-    descEn: 'Official account activation & structured monthly growth',
+    titleEn: 'Verified Stars',
+    descAr: 'تفعيل الحسابات الرسمية وخطط النمو',
+    descEn: 'Official account activation',
     poster: '/assets/streamers/legends_host_7.webp',
   },
   {
     id: 'aUA1wO2q_Xk',
     code: '03',
-    tagAr: 'جولات وتحديات',
-    tagEn: 'PK Championships',
-    titleAr: 'بطولات وتصدر يومي',
-    titleEn: 'Official PK Events',
-    descAr: 'تنسيق أقوى الجولات الرسمية لرفع التفاعل والانتشار',
-    descEn: 'Coordinated daily battles & high-visibility events',
+    tagAr: 'تحديات PK',
+    tagEn: 'PK Battles',
+    titleAr: 'بطولات وتصدر',
+    titleEn: 'Official PKs',
+    descAr: 'تنسيق الجولات الرسمية لرفع التفاعل',
+    descEn: 'Coordinated daily battles',
     poster: '/assets/streamers/legends_host_6.webp',
   },
   {
     id: 'Fykwnnekw-U',
     code: '04',
     tagAr: 'قصص النجاح',
-    tagEn: 'Creator Success',
-    titleAr: 'احتراف البث المباشر',
-    titleEn: 'Live Streaming Mastery',
-    descAr: 'تحقيق مستويات التميز بإشراف فريق الإدارة المتخصص',
-    descEn: 'Consistent milestones backed by 24/7 VIP support',
+    tagEn: 'Success',
+    titleAr: 'احتراف اللايف',
+    titleEn: 'Live Mastery',
+    descAr: 'تحقيق التميز بإشراف فريق الإدارة',
+    descEn: 'Backed by 24/7 VIP support',
     poster: '/assets/streamers/legends_host_8.webp',
   },
 ];
@@ -134,14 +133,14 @@ const FIXED_PRIVILEGE_TIERS = [
     id: 0,
     code: 'TIER · 01',
     stars: 1,
-    titleAr: 'المستوى الأول — الانطلاق المعتمد',
-    titleEn: 'Level 01 — Certified Launch',
+    titleAr: 'المستوى الأول — الانطلاق',
+    titleEn: 'Level 01 — Launch',
     badgeAr: 'شريحة البداية',
     badgeEn: 'Foundation',
-    hoursAr: '90 ساعة بث خلال الشهر',
-    hoursEn: '90 Broadcast Hours / Month',
+    hoursAr: '90 ساعة بث شهرياً',
+    hoursEn: '90 Hours / Month',
     daysAr: 'حد أدنى 20 يوم بث نشط',
-    daysEn: 'Min. 20 Active Broadcast Days',
+    daysEn: 'Min. 20 Active Days',
     progressPct: 45,
     tierTypeAr: 'مكافأة ثابتة للمستوى الأول + النسبة الشهرية',
     tierTypeEn: 'Tier 1 Fixed Monthly Bonus + Revenue Share',
@@ -150,14 +149,14 @@ const FIXED_PRIVILEGE_TIERS = [
     id: 1,
     code: 'TIER · 02',
     stars: 2,
-    titleAr: 'المستوى الثاني — التميز المتقدم',
-    titleEn: 'Level 02 — Advanced Broadcaster',
+    titleAr: 'المستوى الثاني — الاحتراف',
+    titleEn: 'Level 02 — Advanced',
     badgeAr: 'شريحة الاحتراف',
     badgeEn: 'Professional',
-    hoursAr: '150 ساعة بث خلال الشهر',
-    hoursEn: '150 Broadcast Hours / Month',
+    hoursAr: '150 ساعة بث شهرياً',
+    hoursEn: '150 Hours / Month',
     daysAr: 'حد أدنى 20 يوم بث نشط',
-    daysEn: 'Min. 20 Active Broadcast Days',
+    daysEn: 'Min. 20 Active Days',
     progressPct: 75,
     tierTypeAr: 'مكافأة ثابتة مضاعفة للمستوى الثاني + النسبة الشهرية',
     tierTypeEn: 'Tier 2 Elevated Fixed Bonus + Revenue Share',
@@ -166,14 +165,14 @@ const FIXED_PRIVILEGE_TIERS = [
     id: 2,
     code: 'TIER · 03 VIP',
     stars: 3,
-    titleAr: 'المستوى الثالث — نخبة الأساطير VIP',
-    titleEn: 'Level 03 — Legends VIP Elite',
-    badgeAr: 'أعلى شريحة امتيازات',
+    titleAr: 'المستوى الثالث — نخبة VIP',
+    titleEn: 'Level 03 — VIP Elite',
+    badgeAr: 'أعلى امتيازات',
     badgeEn: 'Top VIP Tier',
-    hoursAr: '200 ساعة بث خلال الشهر',
-    hoursEn: '200 Broadcast Hours / Month',
+    hoursAr: '200 ساعة بث شهرياً',
+    hoursEn: '200 Hours / Month',
     daysAr: 'حد أدنى 20 يوم بث نشط',
-    daysEn: 'Min. 20 Active Broadcast Days',
+    daysEn: 'Min. 20 Active Days',
     progressPct: 100,
     tierTypeAr: 'أعلى شريحة مكافأة ثابتة للنخبة + النسبة الشهرية + دعم VIP',
     tierTypeEn: 'Highest Elite Fixed Bonus + Revenue Share + VIP Priority',
@@ -181,8 +180,7 @@ const FIXED_PRIVILEGE_TIERS = [
 ];
 
 // ============================================================================
-// NEXT-GEN INTERACTIVE SPOTLIGHT CARD (ZERO REACT STATE RE-RENDERS!)
-// Updates CSS custom properties directly on DOM node for silky 120fps hover glow
+// NEXT-GEN COMPACT SPOTLIGHT CARD (ZERO REACT STATE RE-RENDERS)
 // ============================================================================
 const VipSpotlightCard = React.memo(function VipSpotlightCard({
   children,
@@ -205,9 +203,8 @@ const VipSpotlightCard = React.memo(function VipSpotlightCard({
       onPointerMove={handlePointerMove}
       className={`vip-card ${gold ? 'vip-card-gold' : ''} ${className}`}
     >
-      {/* Top Precision Laser Hairline Accent */}
       <div
-        className={`pointer-events-none absolute top-0 inset-x-8 h-[1px] ${
+        className={`pointer-events-none absolute top-0 inset-x-6 h-[1px] ${
           gold
             ? 'bg-gradient-to-r from-transparent via-[#f5d08a]/60 to-transparent'
             : 'bg-gradient-to-r from-transparent via-white/25 to-transparent'
@@ -222,21 +219,24 @@ export function MonoformSite() {
   const [lang, setLang] = useState<'ar' | 'en'>('ar');
   const isAr = lang === 'ar';
 
-  // Active Page View ('main' | 'tango') synced cleanly with /tango URL path
-  const [activeView, setActiveView] = useState<'main' | 'tango'>(() =>
-    typeof window !== 'undefined' && window.location.pathname.toLowerCase().startsWith('/tango')
-      ? 'tango'
-      : 'main'
-  );
+  // Redirect /tango directly to https://legendsagency.app/
+  useEffect(() => {
+    if (
+      typeof window !== 'undefined' &&
+      window.location.pathname.toLowerCase().startsWith('/tango')
+    ) {
+      window.location.replace(OFFICIAL_TANGO_DOMAIN_URL);
+    }
+  }, []);
 
-  // Deferred background video & AI widget for instant mobile First Contentful Paint
+  // Deferred desktop video & AI widget for instant mobile First Contentful Paint
   const [enableHeroVideo, setEnableHeroVideo] = useState(false);
   const [mountAIWidget, setMountAIWidget] = useState(false);
   const [heroMuted, setHeroMuted] = useState(true);
   const heroSectionRef = useRef<HTMLElement | null>(null);
   const heroVideoRef = useRef<HTMLVideoElement | null>(null);
 
-  // Discreet Fixed System & Rewards Vault State (Collapsed by default so it stays subtle & exclusive!)
+  // Discreet Fixed System & Rewards Vault State
   const [vaultOpen, setVaultOpen] = useState(false);
   const [selectedTierIdx, setSelectedTierIdx] = useState(2);
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
@@ -246,7 +246,7 @@ export function MonoformSite() {
   const [qrModalOpen, setQrModalOpen] = useState(false);
   const [activeVideo, setActiveVideo] = useState<YoutubeShowreelItem | null>(null);
 
-  // Modern Tactile Application Form State
+  // Compact Tactile Application Form State
   const [selectedPlatform, setSelectedPlatform] = useState<PlatformId>('tango');
   const [fullName, setFullName] = useState('');
   const [country, setCountry] = useState('');
@@ -257,8 +257,8 @@ export function MonoformSite() {
 
   const experienceOptions = [
     {
-      ar: 'مبتدئ (أرغب بالتدريب)',
-      en: 'Beginner (Need Coaching)',
+      ar: 'مبتدئ',
+      en: 'Beginner',
       val: 'مبتدئ (أرغب بالتدريب والتأهيل)',
     },
     {
@@ -273,35 +273,12 @@ export function MonoformSite() {
     },
   ];
 
-  // Sync HTML dir/lang
   useEffect(() => {
     document.documentElement.dir = isAr ? 'rtl' : 'ltr';
     document.documentElement.lang = isAr ? 'ar' : 'en';
   }, [isAr]);
 
-  // Sync browser Back/Forward navigation with /tango dedicated page
   useEffect(() => {
-    const onPopState = () => {
-      setActiveView(
-        window.location.pathname.toLowerCase().startsWith('/tango') ? 'tango' : 'main'
-      );
-    };
-    window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
-  }, []);
-
-  const switchView = (nextView: 'main' | 'tango') => {
-    setActiveView(nextView);
-    const targetPath = nextView === 'tango' ? '/tango' : '/';
-    if (window.location.pathname !== targetPath) {
-      window.history.pushState({}, '', targetPath);
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  // Hardware-Accelerated Scroll Reveal Observer (fires once per element, zero scroll lag)
-  useEffect(() => {
-    if (activeView !== 'main') return;
     const items = document.querySelectorAll('.reveal-item');
     if (!('IntersectionObserver' in window)) {
       items.forEach((el) => el.classList.add('is-visible'));
@@ -316,13 +293,12 @@ export function MonoformSite() {
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.06, rootMargin: '0px 0px -20px 0px' }
     );
     items.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, [activeView]);
+  }, []);
 
-  // Defer desktop hero video & AI widget after initial render
   useEffect(() => {
     const conn = (navigator as unknown as { connection?: { saveData?: boolean } }).connection;
     const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -344,7 +320,6 @@ export function MonoformSite() {
     };
   }, []);
 
-  // Auto-pause desktop Hero video when scrolled off-screen
   useEffect(() => {
     if (!enableHeroVideo || !heroSectionRef.current) return;
     const observer = new IntersectionObserver(
@@ -378,17 +353,7 @@ export function MonoformSite() {
   };
 
   const scrollToSection = (id: string) => {
-    if (activeView !== 'main') {
-      switchView('main');
-      window.setTimeout(() => {
-        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 90);
-      return;
-    }
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   const openRewardsVault = () => {
@@ -416,7 +381,7 @@ export function MonoformSite() {
     e.preventDefault();
     const platformLabel =
       selectedPlatform === 'tango'
-        ? 'Tango Live — تانجو لايف (تقديم فوري + الاستعلام عن نظام الامتيازات)'
+        ? 'Tango Live — تانجو لايف (تقديم فوري)'
         : selectedPlatform === 'xena'
         ? 'Xena Live — زينا لايف (تقديم فوري للغرف الصوتية)'
         : 'Bigo Live — بيجو لايف (تسجيل اهتمام مسبق لافتتاح الوكالة قريباً)';
@@ -447,57 +412,49 @@ export function MonoformSite() {
       className="min-h-screen w-full bg-[#000000] text-[#f5f5f7] font-sans antialiased selection:bg-[#d4af37]/30 selection:text-white"
     >
       {/* =====================================================================
-          1. FLOATING EXECUTIVE PILL NAVBAR (APPLE × BMW 2026 ARCHITECTURE)
+          1. COMPACT FLOATING NAVBAR WITH GLOWING TANGO SITE TAB
          ===================================================================== */}
-      <header className="fixed top-3 sm:top-4 inset-x-0 z-50 px-2.5 sm:px-6 pointer-events-none">
-        <div className="max-w-6xl mx-auto h-13 sm:h-14 px-3 sm:px-5 rounded-full bg-[#090a0f]/92 border border-white/[0.12] shadow-[0_14px_40px_rgba(0,0,0,0.88),inset_0_1px_0_rgba(255,255,255,0.12)] flex items-center justify-between gap-2 sm:gap-3 pointer-events-auto">
+      <header className="fixed top-2 sm:top-3.5 inset-x-0 z-50 px-2.5 sm:px-6 pointer-events-none">
+        <div className="max-w-6xl mx-auto h-11 sm:h-14 px-2.5 sm:px-5 rounded-full bg-[#090a0f]/94 border border-white/[0.12] shadow-[0_12px_35px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.12)] flex items-center justify-between gap-2 pointer-events-auto">
           {/* Brand Mark */}
           <button
             type="button"
-            onClick={() => switchView('main')}
-            className="flex items-center gap-2 cursor-pointer group text-start shrink-0"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="flex items-center gap-1.5 sm:gap-2 cursor-pointer group text-start shrink-0"
           >
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/[0.05] border border-white/[0.12] p-1 flex items-center justify-center shrink-0">
+            <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-white/[0.05] border border-white/[0.12] p-0.5 sm:p-1 flex items-center justify-center shrink-0">
               <img
                 src="/assets/legends_official_3d.webp"
                 alt="Legends Agency"
                 className="w-full h-full object-contain"
               />
             </div>
-            <div className="leading-tight hidden xs:block sm:block">
+            <div className="leading-tight hidden sm:block">
               <div className="text-xs sm:text-sm font-bold tracking-tight text-[#f5f5f7] group-hover:text-white transition">
                 {isAr ? 'وكالة الأساطير' : 'Legends'}
               </div>
-              <div className="text-[8.5px] font-mono tracking-[0.18em] text-[#d4af37] uppercase hidden sm:block">
+              <div className="text-[8.5px] font-mono tracking-[0.18em] text-[#d4af37] uppercase">
                 STAR MAKERS
               </div>
             </div>
           </button>
 
-          {/* ALWAYS-VISIBLE GLOWING ILLUMINATED TANGO DOWNLOAD TAB (MOBILE + DESKTOP!) */}
+          {/* ALWAYS-VISIBLE GLOWING OFFICIAL TANGO DOMAIN TAB (legendsagency.app) */}
           <div className="flex items-center gap-3 lg:gap-5">
-            <button
-              type="button"
-              onClick={() => switchView(activeView === 'tango' ? 'main' : 'tango')}
-              className={`px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-extrabold flex items-center gap-1.5 sm:gap-2 transition-transform hover:scale-[1.03] active:scale-95 cursor-pointer shrink-0 ${
-                activeView === 'tango'
-                  ? 'tango-glow-tab-active'
-                  : 'tango-glow-tab text-[#fff5db]'
-              }`}
+            <a
+              href={OFFICIAL_TANGO_DOMAIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="tango-glow-tab px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-[10.5px] sm:text-xs font-extrabold text-[#fff5db] flex items-center gap-1.5 transition-transform hover:scale-[1.03] active:scale-95 cursor-pointer shrink-0"
             >
-              <span
-                className={`w-2 h-2 rounded-full shrink-0 ${
-                  activeView === 'tango' ? 'bg-black animate-pulse' : 'bg-amber-300 animate-ping'
-                }`}
-              />
-              <div className="w-4 h-4 rounded-md overflow-hidden shrink-0 border border-white/25">
+              <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-amber-300 animate-ping shrink-0" />
+              <div className="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-md overflow-hidden shrink-0 border border-white/25">
                 <BrandIcons.Tango className="w-full h-full" />
               </div>
               <span>{isAr ? 'تحميل تانجو والروابط' : 'Tango & Links'}</span>
-              <Download className="w-3.5 h-3.5 shrink-0" />
-            </button>
+              <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 text-amber-300" />
+            </a>
 
-            {/* Desktop Navigation Links */}
             <nav className="hidden lg:flex items-center gap-5 text-xs font-medium text-[#a1a1a6]">
               <button
                 type="button"
@@ -536,10 +493,10 @@ export function MonoformSite() {
             <button
               type="button"
               onClick={() => setLang(isAr ? 'en' : 'ar')}
-              className="px-2.5 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-[11px] font-medium text-[#d2d2d7] flex items-center gap-1 transition cursor-pointer"
+              className="px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-[10.5px] sm:text-[11px] font-medium text-[#d2d2d7] flex items-center gap-1 transition cursor-pointer"
               aria-label="Switch Language"
             >
-              <Globe className="w-3.5 h-3.5 text-[#d4af37]" />
+              <Globe className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#d4af37]" />
               <span>{isAr ? 'EN' : 'عربي'}</span>
             </button>
 
@@ -554,1387 +511,1159 @@ export function MonoformSite() {
         </div>
       </header>
 
-      {activeView === 'tango' ? (
-        <Suspense
-          fallback={
-            <div className="min-h-screen flex items-center justify-center bg-black text-[#f5d08a] text-sm font-bold">
-              {isAr ? 'جاري فتح مركز تحميل تانجو...' : 'Loading Tango Hub...'}
-            </div>
-          }
-        >
-          <LazyTangoHubPage isAr={isAr} onBackToMain={() => switchView('main')} />
-        </Suspense>
-      ) : (
-        <>
-
       {/* =====================================================================
-          2. CINEMATIC FLAGSHIP HERO SECTION
+          2. COMPACT PROPORTIONAL HERO SECTION (MOBILE-OPTIMIZED)
          ===================================================================== */}
-      <section
-        ref={heroSectionRef}
-        className="relative pt-24 pb-14 sm:pt-32 sm:pb-20 min-h-[86vh] flex flex-col justify-between overflow-hidden border-b border-white/[0.07]"
-      >
-        {/* Architectural Micro-Grid + Instant Poster + Deferred Desktop Video */}
-        <div className="pointer-events-none absolute inset-0 z-0">
-          <img
-            src="/assets/videos/drone_stage_poster.webp"
-            alt=""
-            fetchPriority="high"
-            decoding="async"
-            className="w-full h-full object-cover opacity-40"
-          />
-          {enableHeroVideo && (
-            <video
-              ref={heroVideoRef}
-              src="/assets/videos/drone_stage.mp4"
-              poster="/assets/videos/drone_stage_poster.webp"
-              autoPlay
-              loop
-              muted={heroMuted}
-              playsInline
-              preload="none"
-              className="absolute inset-0 w-full h-full object-cover opacity-40"
-            />
-          )}
-          <div className="absolute inset-0 vip-arch-grid opacity-80" />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                'radial-gradient(circle at 50% 22%, rgba(212,175,55,0.14) 0%, rgba(56,189,248,0.04) 38%, transparent 62%), linear-gradient(180deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.52) 46%, #000000 100%)',
-            }}
-          />
-        </div>
-
-        {/* Sound Toggle */}
-        <div className="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-8 flex justify-end">
-          <button
-            type="button"
-            onClick={toggleHeroSound}
-            className="px-3 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.12] border border-white/[0.12] text-[11px] font-medium text-[#d2d2d7] flex items-center gap-1.5 transition cursor-pointer"
+          <section
+            ref={heroSectionRef}
+            className="relative pt-17 pb-8 sm:pt-28 sm:pb-16 sm:min-h-[82vh] flex flex-col justify-between overflow-hidden border-b border-white/[0.07]"
           >
-            {heroMuted || !enableHeroVideo ? (
-              <>
-                <VolumeX className="w-3.5 h-3.5 text-[#d4af37]" />
-                <span>{isAr ? 'صوت العرض' : 'Audio'}</span>
-              </>
-            ) : (
-              <>
-                <Volume2 className="w-3.5 h-3.5 text-emerald-400" />
-                <span>{isAr ? 'كتم' : 'Mute'}</span>
-              </>
-            )}
-          </button>
-        </div>
-
-        {/* Center Hero Lockup */}
-        <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 my-auto py-8 sm:py-10 text-center space-y-5 sm:space-y-6">
-          <div className="relative inline-flex items-center justify-center">
-            <div className="pointer-events-none absolute -inset-4 rounded-full bg-[#d4af37]/15 blur-2xl" />
-            <img
-              src="/assets/legends_official_3d.webp"
-              alt="شعار وكالة الأساطير"
-              className="relative w-20 h-20 sm:w-24 sm:h-24 object-contain drop-shadow-[0_14px_35px_rgba(212,175,55,0.4)]"
-            />
-          </div>
-
-          <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.05] border border-white/[0.12] text-[11px] sm:text-xs font-medium text-[#f5d08a]">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span>
-                {isAr
-                  ? 'الوكيل الرسمي المعتمد لإدارة وتوثيق صناع المحتوى'
-                  : 'Official Certified Creator Management Agency'}
-              </span>
+            <div className="pointer-events-none absolute inset-0 z-0">
+              <img
+                src="/assets/videos/drone_stage_poster.webp"
+                alt=""
+                fetchPriority="high"
+                decoding="async"
+                className="w-full h-full object-cover opacity-40"
+              />
+              {enableHeroVideo && (
+                <video
+                  ref={heroVideoRef}
+                  src="/assets/videos/drone_stage.mp4"
+                  poster="/assets/videos/drone_stage_poster.webp"
+                  autoPlay
+                  loop
+                  muted={heroMuted}
+                  playsInline
+                  preload="none"
+                  className="absolute inset-0 w-full h-full object-cover opacity-40"
+                />
+              )}
+              <div className="absolute inset-0 vip-arch-grid opacity-80" />
+              <div
+                className="absolute inset-0"
+                style={{
+                  background:
+                    'radial-gradient(circle at 50% 22%, rgba(212,175,55,0.14) 0%, rgba(56,189,248,0.04) 38%, transparent 62%), linear-gradient(180deg, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.55) 46%, #000000 100%)',
+                }}
+              />
             </div>
-          </div>
 
-          <h1 className="text-3xl sm:text-6xl md:text-[68px] font-extrabold tracking-tight leading-[1.08] text-[#f5f5f7]">
-            <span className="block">{isAr ? 'وكالة الأساطير.' : 'Legends Agency.'}</span>
-            <span className="block mt-1.5 bg-gradient-to-r from-[#fff3d6] via-[#d4af37] to-[#f5f5f7] bg-clip-text text-transparent">
-              {isAr ? 'صناعة نجوم البث المباشر.' : 'Where Live Stars Are Made.'}
-            </span>
-          </h1>
-
-          <p className="text-sm sm:text-lg text-[#a1a1a6] max-w-2xl mx-auto leading-relaxed">
-            {isAr
-              ? 'إدارة احترافية، توثيق رسمي فوري، وتأهيل متكامل للمذيعين مع حماية ودعم للحساب على مدار الساعة عبر Tango Live و Xena Live — وقريباً انطلاق وكالتنا في Bigo Live.'
-              : 'Executive talent management, instant official verification, and 24/7 account protection on Tango Live & Xena Live — with our Bigo Live division launching soon.'}
-          </p>
-
-          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <button
-              type="button"
-              onClick={() => scrollToSection('apply')}
-              className="vip-btn-shimmer w-full sm:w-auto px-7 py-3.5 rounded-full bg-[#f5f5f7] hover:bg-white text-black text-sm font-bold flex items-center justify-center gap-2 transition cursor-pointer shadow-[0_12px_35px_rgba(255,255,255,0.16)]"
-            >
-              <span>{isAr ? 'قدّم طلب انضمامك' : 'Apply for Membership'}</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => switchView('tango')}
-              className="tango-glow-tab w-full sm:w-auto px-6 py-3.5 rounded-full text-[#fff5db] text-sm font-extrabold flex items-center justify-center gap-2 transition cursor-pointer"
-            >
-              <Download className="w-4 h-4 text-amber-300" />
-              <span>{isAr ? 'تحميل تطبيق تانجو الرسمي' : 'Download Official Tango App'}</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Modern Glass Telemetry Spec Bar */}
-        <div className="relative z-10 max-w-4xl w-full mx-auto px-5 sm:px-8">
-          <div className="rounded-2xl bg-white/[0.03] border border-white/[0.09] p-4 sm:p-5 grid grid-cols-3 gap-3 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
-            <div>
-              <div className="text-lg sm:text-2xl font-bold text-[#f5f5f7] tracking-tight">+12,000</div>
-              <div className="text-[10.5px] sm:text-xs text-[#86868b] mt-0.5">
-                {isAr ? 'مذيع وصانع محتوى' : 'Managed Creators'}
-              </div>
+            <div className="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-8 hidden sm:flex justify-end">
+              <button
+                type="button"
+                onClick={toggleHeroSound}
+                className="px-3 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.12] border border-white/[0.12] text-[11px] font-medium text-[#d2d2d7] flex items-center gap-1.5 transition cursor-pointer"
+              >
+                {heroMuted || !enableHeroVideo ? (
+                  <>
+                    <VolumeX className="w-3.5 h-3.5 text-[#d4af37]" />
+                    <span>{isAr ? 'صوت العرض' : 'Audio'}</span>
+                  </>
+                ) : (
+                  <>
+                    <Volume2 className="w-3.5 h-3.5 text-emerald-400" />
+                    <span>{isAr ? 'كتم' : 'Mute'}</span>
+                  </>
+                )}
+              </button>
             </div>
-            <div className="border-x border-white/[0.08] px-2">
-              <div className="text-lg sm:text-2xl font-bold text-[#f5d08a] tracking-tight">24/7</div>
-              <div className="text-[10.5px] sm:text-xs text-[#86868b] mt-0.5">
-                {isAr ? 'إدارة ودعم وحماية VIP' : 'VIP Account Desk'}
-              </div>
-            </div>
-            <div>
-              <div className="text-lg sm:text-2xl font-bold text-[#f5f5f7] tracking-tight">
-                {isAr ? 'مجاناً 100%' : '100% Free'}
-              </div>
-              <div className="text-[10.5px] sm:text-xs text-[#86868b] mt-0.5">
-                {isAr ? 'توثيق وتدريب بدون رسوم' : 'Zero Onboarding Fees'}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* =====================================================================
-          3. NEXT-GEN PLATFORM SHOWROOM CARDS + DISCREET VIP REWARDS VAULT
-         ===================================================================== */}
-      <section id="platforms" className="relative py-16 sm:py-24 bg-[#050508] border-b border-white/[0.07]">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-10 sm:space-y-14">
-          {/* Section Header */}
-          <div className="reveal-item max-w-2xl space-y-2.5">
-            <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.2em] text-[#d4af37]">
-              <Layers className="w-3.5 h-3.5" />
-              <span>{isAr ? 'PARTNER ECOSYSTEM · المنصات المعتمدة' : 'OFFICIAL PARTNER PLATFORMS'}</span>
-            </div>
-            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#f5f5f7]">
-              {isAr ? 'اختر منصتك المفضلة للبث المباشر.' : 'Choose Your Broadcasting Stage.'}
-            </h2>
-            <p className="text-sm sm:text-base text-[#86868b] leading-relaxed">
-              {isAr
-                ? 'توثيق وتفعيل فوري حالياً على تانجو لايف وزينا لايف، مع الاستعداد لإطلاق وكالتنا الرسمية في بيجو لايف قريباً.'
-                : 'Immediate official onboarding is active on Tango Live and Xena Live, while our Bigo Live agency prepares to launch soon.'}
-            </p>
-          </div>
-
-          {/* 3 NEXT-GEN ARCHITECTURAL PLATFORM CARDS */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {/* 01: TANGO LIVE — MODERN DOUBLE-BEZEL SPOTLIGHT CARD */}
-            <VipSpotlightCard className="reveal-item p-6 sm:p-7">
-              <div className="space-y-5">
-                {/* Card Header */}
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <div className="relative w-12 h-12 rounded-2xl p-[1.5px] bg-gradient-to-b from-white/30 to-white/5 shrink-0">
-                      <div className="w-full h-full rounded-[14px] overflow-hidden bg-black p-0.5">
-                        <BrandIcons.Tango className="w-full h-full rounded-xl" />
-                      </div>
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <h3 className="text-lg font-bold text-[#f5f5f7]">Tango Live</h3>
-                        <span className="text-[10px] font-mono text-[#86868b]">01</span>
-                      </div>
-                      <span className="text-xs text-[#a1a1a6] flex items-center gap-1">
-                        <Video className="w-3 h-3 text-[#d4af37]" />
-                        <span>{isAr ? 'تانجو لايف · بث مرئي عالمي' : 'Global Video Stream'}</span>
-                      </span>
-                    </div>
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-[11px] font-semibold text-emerald-300 shrink-0">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    <span>{isAr ? 'متاح الآن' : 'Active'}</span>
-                  </span>
-                </div>
-
-                {/* Next-Gen Glass Media Viewport with Camera HUD Reticles */}
-                <div className="group relative aspect-[16/10] rounded-2xl overflow-hidden bg-black border border-white/[0.1]">
-                  <img
-                    src="/assets/streamers/legends_host_7.webp"
-                    alt="Tango Live Broadcaster"
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover opacity-85 transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#08090d] via-black/25 to-black/30" />
-
-                  {/* Subtle HUD Camera Frame Corners */}
-                  <div className="pointer-events-none absolute top-2.5 left-2.5 w-3 h-3 border-t border-l border-white/40" />
-                  <div className="pointer-events-none absolute top-2.5 right-2.5 w-3 h-3 border-t border-r border-white/40" />
-
-                  <div className="absolute top-2.5 inset-x-3 flex items-center justify-between">
-                    <span className="px-2 py-0.5 rounded-md bg-black/70 border border-white/15 text-[10px] font-mono text-white/90 flex items-center gap-1">
-                      <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse" />
-                      LIVE · HD
-                    </span>
-                  </div>
-
-                  <div className="absolute bottom-2.5 inset-x-3 flex items-center justify-between text-xs">
-                    <span className="font-semibold text-white">
-                      {isAr ? '+10,000 صانع محتوى' : '10,000+ Creators'}
-                    </span>
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#d4af37]/20 border border-[#d4af37]/45 text-[#f5d08a] font-semibold text-[10px] flex items-center gap-1">
-                      <Lock className="w-2.5 h-2.5" />
-                      <span>{isAr ? 'نظام امتيازات ثابت' : 'Fixed Tier System'}</span>
-                    </span>
-                  </div>
-                </div>
-
-                {/* Discreet Privilege Callout (Zero Public Money!) */}
-                <div className="p-3.5 rounded-2xl bg-gradient-to-r from-[#d4af37]/[0.09] to-white/[0.02] border border-[#d4af37]/25 flex items-start gap-2.5">
-                  <Lock className="w-4 h-4 text-[#e5c158] shrink-0 mt-0.5" />
-                  <div>
-                    <div className="text-xs font-bold text-[#f5d08a]">
-                      {isAr
-                        ? 'نظام الثابت الشهري + النسبة المعتمدة'
-                        : 'Monthly Fixed Bonus Program + Revenue Share'}
-                    </div>
-                    <div className="text-[11px] text-[#a1a1a6] mt-0.5 leading-relaxed">
-                      {isAr
-                        ? 'يتوفر 3 مستويات مكافآت إضافية للملتزمين؛ تُعرض التفاصيل المالية حصرياً عبر الإدارة.'
-                        : '3 exclusive monthly reward tiers; financial details disclosed privately via Management.'}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Features List */}
-                <ul className="space-y-2.5 text-xs sm:text-[13px] text-[#d2d2d7]">
-                  <li className="flex items-start gap-2.5">
-                    <span className="w-4 h-4 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/35 flex items-center justify-center shrink-0 mt-0.5">
-                      <Check className="w-2.5 h-2.5 text-[#f5d08a]" />
-                    </span>
-                    <span>
-                      {isAr
-                        ? 'تفعيل حساب مذيع رسمي ودعم الظهور في Explore.'
-                        : 'Official broadcaster activation & Explore visibility.'}
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="w-4 h-4 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/35 flex items-center justify-center shrink-0 mt-0.5">
-                      <Check className="w-2.5 h-2.5 text-[#f5d08a]" />
-                    </span>
-                    <span>
-                      {isAr
-                        ? 'توجيه احترافي لرفع التفاعل وبناء قاعدة داعمين.'
-                        : 'Personalized coaching to grow audience & engagement.'}
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="w-4 h-4 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/35 flex items-center justify-center shrink-0 mt-0.5">
-                      <Check className="w-2.5 h-2.5 text-[#f5d08a]" />
-                    </span>
-                    <span>
-                      {isAr
-                        ? 'متابعة وحماية مباشرة للحساب على مدار الساعة.'
-                        : '24/7 direct technical support and account protection.'}
-                    </span>
-                  </li>
-                </ul>
+            {/* Compact Editorial Hero Content */}
+            <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-8 my-auto py-5 sm:py-10 text-center space-y-3.5 sm:space-y-6">
+              <div className="relative inline-flex items-center justify-center">
+                <div className="pointer-events-none absolute -inset-3 rounded-full bg-[#d4af37]/15 blur-xl" />
+                <img
+                  src="/assets/legends_official_3d.webp"
+                  alt="شعار وكالة الأساطير"
+                  className="relative w-14 h-14 sm:w-24 sm:h-24 object-contain drop-shadow-[0_10px_28px_rgba(212,175,55,0.4)]"
+                />
               </div>
 
-              <div className="pt-6 space-y-2.5">
-                <button
-                  type="button"
-                  onClick={() => switchView('tango')}
-                  className="tango-glow-tab w-full py-3 rounded-2xl text-[#fff5db] text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition cursor-pointer"
-                >
-                  <Download className="w-4 h-4 text-amber-300" />
-                  <span>{isAr ? 'صفحة تحميل تانجو وإدارة الوكالة' : 'Tango Download & Official Hub'}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => choosePlatformAndApply('tango')}
-                  className="w-full py-2.5 rounded-2xl bg-[#f5f5f7] hover:bg-white text-black text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer shadow-md"
-                >
-                  <span>{isAr ? 'تقديم سريع في تانجو' : 'Quick Apply for Tango'}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={openRewardsVault}
-                  className="w-full py-2 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.09] text-xs font-semibold text-[#e5c158] flex items-center justify-center gap-1.5 transition cursor-pointer"
-                >
-                  <Lock className="w-3.5 h-3.5" />
-                  <span>{isAr ? 'بوابة نظام الثابت والمكافآت' : 'Fixed Privileges Vault'}</span>
-                </button>
-              </div>
-            </VipSpotlightCard>
-
-            {/* 02: XENA LIVE — MODERN VOICE WAVEFORM SPOTLIGHT CARD */}
-            <VipSpotlightCard className="reveal-item p-6 sm:p-7">
-              <div className="space-y-5">
-                {/* Card Header */}
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <div className="relative w-12 h-12 rounded-2xl p-[1.5px] bg-gradient-to-b from-white/30 to-white/5 shrink-0">
-                      <div className="w-full h-full rounded-[14px] overflow-hidden bg-black p-0.5">
-                        <BrandIcons.Xena className="w-full h-full rounded-xl" />
-                      </div>
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <h3 className="text-lg font-bold text-[#f5f5f7]">Xena Live</h3>
-                        <span className="text-[10px] font-mono text-[#86868b]">02</span>
-                      </div>
-                      <span className="text-xs text-[#a1a1a6] flex items-center gap-1">
-                        <Radio className="w-3 h-3 text-sky-400" />
-                        <span>{isAr ? 'زينا لايف · غرف صوتية وتفاعل' : 'Interactive Voice Rooms'}</span>
-                      </span>
-                    </div>
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-[11px] font-semibold text-emerald-300 shrink-0">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    <span>{isAr ? 'متاح الآن' : 'Active'}</span>
-                  </span>
-                </div>
-
-                {/* Next-Gen Glass Media Viewport with Live Animated Audio Equalizer */}
-                <div className="group relative aspect-[16/10] rounded-2xl overflow-hidden bg-black border border-white/[0.1]">
-                  <img
-                    src="/assets/streamers/legends_host_1.webp"
-                    alt="Xena Live Voice Host"
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover opacity-85 transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#08090d] via-black/25 to-black/30" />
-
-                  {/* Live GPU Animated Audio Equalizer Pill */}
-                  <div className="absolute top-2.5 inset-x-3 flex items-center justify-between">
-                    <div className="px-2.5 py-1 rounded-md bg-black/75 border border-white/15 flex items-center gap-2">
-                      <div className="flex items-end gap-[2px] h-3">
-                        <span className="w-[2.5px] h-full bg-sky-400 rounded-full animate-eq-bar" />
-                        <span
-                          className="w-[2.5px] h-full bg-[#d4af37] rounded-full animate-eq-bar"
-                          style={{ animationDelay: '0.2s' }}
-                        />
-                        <span
-                          className="w-[2.5px] h-full bg-sky-400 rounded-full animate-eq-bar"
-                          style={{ animationDelay: '0.4s' }}
-                        />
-                        <span
-                          className="w-[2.5px] h-full bg-white rounded-full animate-eq-bar"
-                          style={{ animationDelay: '0.1s' }}
-                        />
-                      </div>
-                      <span className="text-[10px] font-mono text-white/90">VOICE · PK</span>
-                    </div>
-                  </div>
-
-                  <div className="absolute bottom-2.5 inset-x-3 flex items-center justify-between text-xs">
-                    <span className="font-semibold text-white">
-                      {isAr ? '+2,000 مذيع ومذيعة' : '2,000+ Voice Hosts'}
-                    </span>
-                    <span className="px-2.5 py-0.5 rounded-full bg-white/15 border border-white/20 text-white font-semibold text-[10px]">
-                      {isAr ? 'بث صوتي بدون كاميرا' : 'No Camera Needed'}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Highlight Box */}
-                <div className="p-3.5 rounded-2xl bg-white/[0.035] border border-white/[0.09] flex items-start gap-2.5">
-                  <ShieldCheck className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
-                  <div>
-                    <div className="text-xs font-bold text-[#f5f5f7]">
-                      {isAr
-                        ? 'توثيق رسمي فوري + إدارة غرف صوتية وجولات PK'
-                        : 'Instant Official Badge + Voice Room & PK Growth'}
-                    </div>
-                    <div className="text-[11px] text-[#a1a1a6] mt-0.5 leading-relaxed">
-                      {isAr
-                        ? 'مثالي لتقديم البث الحواري والترفيهي الصوتي مع نظام مستحقات يُوضح عبر الإدارة.'
-                        : 'Ideal for audio entertainment rooms; target tiers shared privately by Management.'}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Features List */}
-                <ul className="space-y-2.5 text-xs sm:text-[13px] text-[#d2d2d7]">
-                  <li className="flex items-start gap-2.5">
-                    <span className="w-4 h-4 rounded-full bg-sky-400/15 border border-sky-400/35 flex items-center justify-center shrink-0 mt-0.5">
-                      <Check className="w-2.5 h-2.5 text-sky-300" />
-                    </span>
-                    <span>
-                      {isAr
-                        ? 'ربط فوري بكود وكالة الأساطير وتفعيل شارة المذيع المعتمد.'
-                        : 'Direct linking to Legends Agency official code & host badge.'}
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="w-4 h-4 rounded-full bg-sky-400/15 border border-sky-400/35 flex items-center justify-center shrink-0 mt-0.5">
-                      <Check className="w-2.5 h-2.5 text-sky-300" />
-                    </span>
-                    <span>
-                      {isAr
-                        ? 'تنسيق تحديات PK ومسابقات ترفع تفاعل وتصدر غرفتك.'
-                        : 'Scheduled daily & weekly PK tournaments to boost room traffic.'}
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="w-4 h-4 rounded-full bg-sky-400/15 border border-sky-400/35 flex items-center justify-center shrink-0 mt-0.5">
-                      <Check className="w-2.5 h-2.5 text-sky-300" />
-                    </span>
-                    <span>
-                      {isAr
-                        ? 'تدريب مجاني للمبتدئين وإشراف مباشر من إدارة الوكالة.'
-                        : 'Step-by-step coaching for newcomers by dedicated supervisors.'}
-                    </span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="pt-6 space-y-2.5">
-                <button
-                  type="button"
-                  onClick={() => choosePlatformAndApply('xena')}
-                  className="w-full py-3 rounded-2xl bg-[#f5f5f7] hover:bg-white text-black text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition cursor-pointer shadow-md"
-                >
-                  <span>{isAr ? 'قدّم في زينا لايف' : 'Apply for Xena Live'}</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setXenaDetailsOpen(true)}
-                  className="w-full py-2.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.09] text-xs font-semibold text-[#d2d2d7] transition cursor-pointer"
-                >
-                  {isAr ? 'شروط ومستويات النشاط في زينا' : 'View Xena Activity Levels'}
-                </button>
-              </div>
-            </VipSpotlightCard>
-
-            {/* 03: BIGO LIVE — FUTURISTIC TITANIUM LAUNCH CHAMBER (COMING SOON) */}
-            <VipSpotlightCard gold className="reveal-item p-6 sm:p-7">
-              <div className="space-y-5">
-                {/* Card Header */}
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <div className="relative w-12 h-12 rounded-2xl p-[1.5px] bg-gradient-to-b from-[#d4af37]/50 to-white/10 shrink-0">
-                      <div className="w-full h-full rounded-[14px] overflow-hidden bg-black p-0.5">
-                        <BrandIcons.Bigo className="w-full h-full rounded-xl opacity-90" />
-                      </div>
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <h3 className="text-lg font-bold text-[#f5f5f7]">Bigo Live</h3>
-                        <span className="text-[10px] font-mono text-[#d4af37]">03</span>
-                      </div>
-                      <span className="text-xs text-[#e5c158]">
-                        {isAr ? 'بيجو لايف · قسم جديد قيد الإطلاق' : 'Upcoming Agency Division'}
-                      </span>
-                    </div>
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/45 text-[11px] font-bold text-[#f5d08a] shrink-0">
-                    <Clock className="w-3 h-3" />
-                    <span>{isAr ? 'قريباً' : 'Coming Soon'}</span>
-                  </span>
-                </div>
-
-                {/* Futuristic Architectural Radar Launch Chamber */}
-                <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#07070b] border border-[#d4af37]/25 flex flex-col items-center justify-center p-5 text-center">
-                  {/* Concentric Orbital Rings */}
-                  <div className="pointer-events-none absolute w-44 h-44 rounded-full border border-[#d4af37]/15" />
-                  <div className="pointer-events-none absolute w-28 h-28 rounded-full border border-[#d4af37]/25" />
-                  <div
-                    className="pointer-events-none absolute inset-0"
-                    style={{
-                      background:
-                        'radial-gradient(circle at 50% 45%, rgba(212,175,55,0.18) 0%, rgba(56,189,248,0.06) 45%, transparent 72%)',
-                    }}
-                  />
-
-                  <div className="relative z-10 w-12 h-12 rounded-2xl overflow-hidden border border-white/25 mb-2.5 shadow-[0_0_25px_rgba(212,175,55,0.25)]">
-                    <BrandIcons.Bigo className="w-full h-full" />
-                  </div>
-                  <div className="relative z-10 px-2.5 py-0.5 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/35 text-[10px] font-mono tracking-[0.22em] uppercase text-[#f5d08a] font-bold">
-                    COMING SOON
-                  </div>
-                  <div className="relative z-10 text-xs sm:text-sm font-bold text-white mt-1.5">
+              <div>
+                <div className="inline-flex items-center gap-1.5 px-3 py-0.5 sm:py-1 rounded-full bg-white/[0.05] border border-white/[0.12] text-[10px] sm:text-xs font-medium text-[#f5d08a]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <span>
                     {isAr
-                      ? 'قريباً افتتاح وكالة الأساطير في بيجو لايف'
-                      : 'Official Bigo Live Agency Launching Soon'}
-                  </div>
+                      ? 'الوكيل الرسمي المعتمد لإدارة وتوثيق صناع المحتوى'
+                      : 'Official Certified Creator Management Agency'}
+                  </span>
                 </div>
-
-                {/* Honest Status Box */}
-                <div className="p-3.5 rounded-2xl bg-black/50 border border-white/[0.08] flex items-start gap-2.5">
-                  <Bell className="w-4 h-4 text-[#e5c158] shrink-0 mt-0.5" />
-                  <div>
-                    <div className="text-xs font-bold text-[#f5d08a]">
-                      {isAr ? 'لم نبدأ التفعيل في بيجو لايف بعد' : 'Not Active Yet — Pre-Launch Phase'}
-                    </div>
-                    <div className="text-[11px] text-[#a1a1a6] mt-0.5 leading-relaxed">
-                      {isAr
-                        ? 'نستكمل حالياً تجهيز وكالتنا المعتمدة في Bigo Live. سجّل اهتمامك المسبق ليصلك إشعار خاص فور الافتتاح.'
-                        : 'Our official Bigo Live agency is in final preparation. Join the priority waitlist for launch-day access.'}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Upcoming Points */}
-                <ul className="space-y-2.5 text-xs sm:text-[13px] text-[#a1a1a6]">
-                  <li className="flex items-start gap-2.5">
-                    <Sparkles className="w-4 h-4 text-[#d4af37] shrink-0 mt-0.5" />
-                    <span>
-                      {isAr
-                        ? 'منظومة توثيق وامتيازات خاصة قيد الإعداد النهائي.'
-                        : 'Official verification & privilege system in final setup.'}
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <Sparkles className="w-4 h-4 text-[#d4af37] shrink-0 mt-0.5" />
-                    <span>
-                      {isAr
-                        ? 'أولوية القبول والتأهيل للمسجلين في قائمة الانتظار.'
-                        : 'Priority onboarding for creators on our early waitlist.'}
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <Sparkles className="w-4 h-4 text-[#d4af37] shrink-0 mt-0.5" />
-                    <span>
-                      {isAr
-                        ? 'إشعار مباشر من الإدارة فور بدء استقبال المذيعين.'
-                        : 'Direct management notification as soon as registration opens.'}
-                    </span>
-                  </li>
-                </ul>
               </div>
 
-              <div className="pt-6 space-y-2.5">
+              <h1 className="text-2xl sm:text-6xl md:text-[66px] font-extrabold tracking-tight leading-[1.12] text-[#f5f5f7]">
+                <span className="block">{isAr ? 'وكالة الأساطير.' : 'Legends Agency.'}</span>
+                <span className="block mt-1 bg-gradient-to-r from-[#fff3d6] via-[#d4af37] to-[#f5f5f7] bg-clip-text text-transparent">
+                  {isAr ? 'صناعة نجوم البث المباشر.' : 'Where Live Stars Are Made.'}
+                </span>
+              </h1>
+
+              <p className="text-xs sm:text-lg text-[#a1a1a6] max-w-2xl mx-auto leading-relaxed">
+                {isAr
+                  ? 'توثيق رسمي فوري، تدريب متكامل، وحماية لحسابك 24/7 عبر Tango Live و Xena Live — وقريباً انطلاق وكالتنا في Bigo Live.'
+                  : 'Instant verification, mentorship, and 24/7 account protection on Tango Live & Xena Live — with Bigo Live launching soon.'}
+              </p>
+
+              {/* Side-by-side Compact Buttons on Mobile */}
+              <div className="pt-1 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
                 <button
                   type="button"
-                  onClick={() => choosePlatformAndApply('bigo')}
-                  className="w-full py-3 rounded-2xl bg-[#d4af37]/15 hover:bg-[#d4af37]/25 border border-[#d4af37]/45 text-[#f5d08a] text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition cursor-pointer"
+                  onClick={() => scrollToSection('apply')}
+                  className="vip-btn-shimmer px-4 sm:px-7 py-2.5 sm:py-3.5 rounded-full bg-[#f5f5f7] hover:bg-white text-black text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition cursor-pointer shadow-[0_10px_28px_rgba(255,255,255,0.16)]"
                 >
-                  <Bell className="w-4 h-4" />
-                  <span>{isAr ? 'سجّل اهتمامك عند الافتتاح' : 'Join Priority Waitlist'}</span>
+                  <span>{isAr ? 'قدّم طلب انضمامك' : 'Apply Now'}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </button>
-                <div className="text-center text-[11px] text-[#86868b] py-1">
-                  {isAr
-                    ? 'للتفعيل الفوري اليوم، اختر تانجو لايف أو زينا لايف'
-                    : 'For immediate activation today, choose Tango or Xena'}
+
+                <a
+                  href={OFFICIAL_TANGO_DOMAIN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="tango-glow-tab px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-full text-[#fff5db] text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 transition cursor-pointer"
+                >
+                  <Download className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-300" />
+                  <span>{isAr ? 'تحميل تانجو والروابط' : 'Tango Download & Links'}</span>
+                </a>
+              </div>
+            </div>
+
+            {/* Compact Spec Bar */}
+            <div className="relative z-10 max-w-4xl w-full mx-auto px-4 sm:px-8 mt-3 sm:mt-0">
+              <div className="rounded-xl sm:rounded-2xl bg-white/[0.03] border border-white/[0.09] py-2.5 px-3 sm:p-5 grid grid-cols-3 gap-2 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+                <div>
+                  <div className="text-sm sm:text-2xl font-bold text-[#f5f5f7] tracking-tight">+12,000</div>
+                  <div className="text-[9.5px] sm:text-xs text-[#86868b]">
+                    {isAr ? 'صانع محتوى' : 'Creators'}
+                  </div>
+                </div>
+                <div className="border-x border-white/[0.08] px-1">
+                  <div className="text-sm sm:text-2xl font-bold text-[#f5d08a] tracking-tight">24/7</div>
+                  <div className="text-[9.5px] sm:text-xs text-[#86868b]">
+                    {isAr ? 'إدارة وحماية VIP' : 'VIP Support'}
+                  </div>
+                </div>
+                <div>
+                  <div className="text-sm sm:text-2xl font-bold text-[#f5f5f7] tracking-tight">
+                    {isAr ? 'مجاناً 100%' : '100% Free'}
+                  </div>
+                  <div className="text-[9.5px] sm:text-xs text-[#86868b]">
+                    {isAr ? 'توثيق بدون رسوم' : 'Zero Fees'}
+                  </div>
                 </div>
               </div>
-            </VipSpotlightCard>
-          </div>
+            </div>
+          </section>
 
           {/* =================================================================
-              DISCREET INTERACTIVE VIP PRIVILEGES & FIXED SYSTEM VAULT
-              - Tucked neatly in an executive expandable drawer ("بطريقة مخفية شوية")
-              - Zero public prices/dollars ("عرض أي فلوس أو أسعار عن طريق الإدارة")
+              3. COMPACT NEXT-GEN PLATFORM CARDS + DISCREET VIP REWARDS VAULT
              ================================================================= */}
-          <div id="vip-vault" className="reveal-item pt-2">
-            <VipSpotlightCard gold className="p-5 sm:p-7">
-              {/* Collapsible Vault Header Bar */}
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div className="flex items-start sm:items-center gap-3.5">
-                  <div className="w-11 h-11 rounded-2xl bg-[#d4af37]/15 border border-[#d4af37]/35 flex items-center justify-center text-[#f5d08a] shrink-0">
-                    <Lock className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-[10.5px] font-mono uppercase tracking-[0.18em] text-[#e5c158]">
-                        {isAr ? 'PRIVATE CREATOR VAULT · خاص بمذيعي الوكالة' : 'PRIVATE CREATOR PRIVILEGES'}
-                      </span>
-                      <span className="px-2 py-0.5 rounded-full bg-white/[0.06] border border-white/[0.1] text-[10px] text-[#d2d2d7]">
-                        Tango Live
-                      </span>
-                    </div>
-                    <h3 className="text-base sm:text-xl font-bold text-[#f5f5f7] mt-0.5">
-                      {isAr
-                        ? 'بوابة نظام الثابت والمكافآت الشهرية المعتمدة'
-                        : 'Official Fixed System & Monthly Reward Tiers'}
-                    </h3>
-                    <p className="text-xs text-[#a1a1a6] mt-0.5">
-                      {isAr
-                        ? 'استعرض مستويات ساعات البث وشروط الاستحقاق — يتم إطلاع المذيع على القيم المالية والمستحقات حصرياً عبر إدارة الوكالة.'
-                        : 'Explore monthly activity levels & eligibility rules — all financial figures are shared privately by Management.'}
-                    </p>
-                  </div>
+          <section id="platforms" className="relative py-10 sm:py-20 bg-[#050508] border-b border-white/[0.07]">
+            <div className="max-w-6xl mx-auto px-4 sm:px-8 space-y-6 sm:space-y-12">
+              <div className="reveal-item max-w-2xl space-y-1.5 sm:space-y-2.5">
+                <div className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.18em] text-[#d4af37]">
+                  <Layers className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                  <span>{isAr ? 'PARTNER PLATFORMS · المنصات المعتمدة' : 'OFFICIAL PLATFORMS'}</span>
                 </div>
-
-                <button
-                  type="button"
-                  onClick={() => setVaultOpen(!vaultOpen)}
-                  className="self-start md:self-auto px-4 py-2.5 rounded-2xl bg-white/[0.06] hover:bg-white/[0.12] border border-[#d4af37]/35 text-xs font-bold text-[#f5d08a] flex items-center gap-2 transition cursor-pointer shrink-0"
-                >
-                  <span>
-                    {vaultOpen
-                      ? isAr
-                        ? 'إخفاء تفاصيل المستويات'
-                        : 'Hide Tier Details'
-                      : isAr
-                      ? 'فتح مستويات وشروط نظام الثابت'
-                      : 'Reveal Tiers & Requirements'}
-                  </span>
-                  <ChevronDown
-                    className={`w-4 h-4 transition-transform duration-300 ${
-                      vaultOpen ? 'rotate-180' : ''
-                    }`}
-                  />
-                </button>
+                <h2 className="text-xl sm:text-4xl font-bold tracking-tight text-[#f5f5f7]">
+                  {isAr ? 'اختر منصتك المفضلة للبث المباشر.' : 'Choose Your Broadcasting Stage.'}
+                </h2>
+                <p className="text-xs sm:text-base text-[#86868b] leading-relaxed">
+                  {isAr
+                    ? 'تفعيل فوري على تانجو لايف وزينا لايف، واستعداد لإطلاق وكالتنا في بيجو لايف قريباً.'
+                    : 'Immediate onboarding on Tango Live and Xena Live, with Bigo Live launching soon.'}
+                </p>
               </div>
 
-              {/* Expandable Interactive Tier Explorer (Zero Dollars / Zero Public Prices!) */}
-              {vaultOpen && (
-                <div className="mt-6 pt-6 border-t border-white/[0.09] space-y-6">
-                  {/* Segmented Level Selector Pills */}
-                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-                    <div className="inline-flex p-1 rounded-2xl bg-black/70 border border-white/[0.1] gap-1">
-                      {FIXED_PRIVILEGE_TIERS.map((tItem, idx) => {
-                        const active = selectedTierIdx === idx;
-                        return (
-                          <button
-                            key={tItem.id}
-                            type="button"
-                            onClick={() => setSelectedTierIdx(idx)}
-                            className={`flex-1 sm:flex-initial px-3.5 sm:px-5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
-                              active
-                                ? 'bg-gradient-to-r from-[#f5e6c8] to-[#d4af37] text-black shadow-md'
-                                : 'text-[#a1a1a6] hover:text-white'
-                            }`}
-                          >
-                            {isAr ? `المستوى 0${idx + 1}` : `Level 0${idx + 1}`}
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    <div className="text-[11.5px] text-[#a1a1a6] flex items-center gap-2">
-                      <Clock className="w-3.5 h-3.5 text-[#d4af37]" />
-                      <span>
-                        {isAr
-                          ? 'مدة التعاقد: شهر واحد وقابل للتمديد حتى 3 أشهر'
-                          : 'Duration: 1 Month (Renewable up to 3 Months)'}
+              {/* 3 COMPACT PLATFORM CARDS */}
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-3.5 sm:gap-6">
+                {/* 01: TANGO LIVE */}
+                <VipSpotlightCard className="reveal-item p-3.5 sm:p-6">
+                  <div className="space-y-3 sm:space-y-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl p-[1px] bg-gradient-to-b from-white/30 to-white/5 shrink-0">
+                          <div className="w-full h-full rounded-[11px] overflow-hidden bg-black p-0.5">
+                            <BrandIcons.Tango className="w-full h-full rounded-lg" />
+                          </div>
+                        </div>
+                        <div>
+                          <h3 className="text-sm sm:text-lg font-bold text-[#f5f5f7] leading-tight">
+                            Tango Live
+                          </h3>
+                          <span className="text-[10.5px] sm:text-xs text-[#a1a1a6] flex items-center gap-1">
+                            <Video className="w-3 h-3 text-[#d4af37]" />
+                            <span>{isAr ? 'تانجو لايف · بث مرئي' : 'Global Video Stream'}</span>
+                          </span>
+                        </div>
+                      </div>
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-[10px] sm:text-[11px] font-semibold text-emerald-300 shrink-0">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                        <span>{isAr ? 'متاح الآن' : 'Active'}</span>
                       </span>
                     </div>
+
+                    {/* Sleek Compact Panoramic Strip on Mobile */}
+                    <div className="group relative h-24 sm:h-auto sm:aspect-[16/9.5] rounded-xl sm:rounded-2xl overflow-hidden bg-black border border-white/[0.09]">
+                      <img
+                        src="/assets/streamers/legends_host_7.webp"
+                        alt="Tango Live"
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover object-top opacity-85 transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#08090d] via-black/25 to-black/25" />
+                      <div className="absolute top-2 inset-x-2.5 flex items-center justify-between">
+                        <span className="px-2 py-0.5 rounded bg-black/70 border border-white/15 text-[9.5px] font-mono text-white/90 flex items-center gap-1">
+                          <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse" />
+                          LIVE · HD
+                        </span>
+                      </div>
+                      <div className="absolute bottom-2 inset-x-2.5 flex items-center justify-between text-[11px]">
+                        <span className="font-semibold text-white">
+                          {isAr ? '+10,000 صانع محتوى' : '10,000+ Creators'}
+                        </span>
+                        <span className="px-2 py-0.5 rounded-full bg-[#d4af37]/20 border border-[#d4af37]/45 text-[#f5d08a] font-semibold text-[9.5px] flex items-center gap-1">
+                          <Lock className="w-2.5 h-2.5" />
+                          <span>{isAr ? 'نظام ثابت متاح' : 'Fixed System'}</span>
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Concise Benefits */}
+                    <ul className="space-y-1.5 sm:space-y-2 text-[11.5px] sm:text-[13px] text-[#d2d2d7]">
+                      <li className="flex items-start gap-2">
+                        <Check className="w-3.5 h-3.5 text-[#f5d08a] shrink-0 mt-0.5" />
+                        <span>
+                          {isAr
+                            ? 'تفعيل مذيع رسمي وتصدر Explore + حماية 24/7.'
+                            : 'Official broadcaster activation, Explore boost & 24/7 support.'}
+                        </span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <Lock className="w-3.5 h-3.5 text-[#e5c158] shrink-0 mt-0.5" />
+                        <span>
+                          {isAr
+                            ? 'نظام مكافآت ثابتة شهرية + النسبة (تُعرض عبر الإدارة).'
+                            : 'Monthly fixed bonus + share (disclosed via Management).'}
+                        </span>
+                      </li>
+                    </ul>
                   </div>
 
-                  {/* Interactive 2-Column Telemetry & Protected Financial Disclosure */}
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                    {/* Left/Start: Hours & Activity Telemetry */}
-                    <div className="lg:col-span-7 p-5 rounded-2xl bg-black/65 border border-white/[0.09] space-y-4">
-                      <div className="flex items-center justify-between gap-2">
-                        <div>
-                          <span className="text-[10.5px] font-mono text-[#d4af37]">
-                            {activeTier.code}
-                          </span>
-                          <h4 className="text-base sm:text-lg font-bold text-white">
-                            {isAr ? activeTier.titleAr : activeTier.titleEn}
-                          </h4>
+                  {/* Compact Side-by-Side Buttons */}
+                  <div className="pt-3.5 sm:pt-5 grid grid-cols-2 gap-2">
+                    <a
+                      href={OFFICIAL_TANGO_DOMAIN_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="tango-glow-tab py-2 sm:py-2.5 px-2.5 rounded-xl text-[#fff5db] text-[11px] sm:text-xs font-extrabold flex items-center justify-center gap-1 transition cursor-pointer"
+                    >
+                      <Download className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                      <span className="truncate">{isAr ? 'التحميل والروابط' : 'Download'}</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => choosePlatformAndApply('tango')}
+                      className="py-2 sm:py-2.5 px-2.5 rounded-xl bg-[#f5f5f7] hover:bg-white text-black text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1 transition cursor-pointer"
+                    >
+                      <span className="truncate">{isAr ? 'تقديم سريع' : 'Quick Apply'}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+                    </button>
+                  </div>
+                </VipSpotlightCard>
+
+                {/* 02: XENA LIVE */}
+                <VipSpotlightCard className="reveal-item p-3.5 sm:p-6">
+                  <div className="space-y-3 sm:space-y-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl p-[1px] bg-gradient-to-b from-white/30 to-white/5 shrink-0">
+                          <div className="w-full h-full rounded-[11px] overflow-hidden bg-black p-0.5">
+                            <BrandIcons.Xena className="w-full h-full rounded-lg" />
+                          </div>
                         </div>
-                        <span className="px-3 py-1 rounded-full bg-white/[0.06] border border-white/[0.1] text-[11px] font-semibold text-[#e5c158]">
-                          {isAr ? activeTier.badgeAr : activeTier.badgeEn}
+                        <div>
+                          <h3 className="text-sm sm:text-lg font-bold text-[#f5f5f7] leading-tight">
+                            Xena Live
+                          </h3>
+                          <span className="text-[10.5px] sm:text-xs text-[#a1a1a6] flex items-center gap-1">
+                            <Radio className="w-3 h-3 text-sky-400" />
+                            <span>{isAr ? 'زينا لايف · غرف صوتية' : 'Interactive Voice Rooms'}</span>
+                          </span>
+                        </div>
+                      </div>
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-[10px] sm:text-[11px] font-semibold text-emerald-300 shrink-0">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                        <span>{isAr ? 'متاح الآن' : 'Active'}</span>
+                      </span>
+                    </div>
+
+                    {/* Sleek Compact Panoramic Strip on Mobile */}
+                    <div className="group relative h-24 sm:h-auto sm:aspect-[16/9.5] rounded-xl sm:rounded-2xl overflow-hidden bg-black border border-white/[0.09]">
+                      <img
+                        src="/assets/streamers/legends_host_1.webp"
+                        alt="Xena Live"
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover object-top opacity-85 transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#08090d] via-black/25 to-black/25" />
+                      <div className="absolute top-2 inset-x-2.5 flex items-center justify-between">
+                        <div className="px-2 py-0.5 rounded bg-black/75 border border-white/15 flex items-center gap-1.5">
+                          <div className="flex items-end gap-[2px] h-2.5">
+                            <span className="w-[2px] h-full bg-sky-400 rounded-full animate-eq-bar" />
+                            <span
+                              className="w-[2px] h-full bg-[#d4af37] rounded-full animate-eq-bar"
+                              style={{ animationDelay: '0.2s' }}
+                            />
+                            <span
+                              className="w-[2px] h-full bg-sky-400 rounded-full animate-eq-bar"
+                              style={{ animationDelay: '0.4s' }}
+                            />
+                          </div>
+                          <span className="text-[9.5px] font-mono text-white/90">VOICE · PK</span>
+                        </div>
+                      </div>
+                      <div className="absolute bottom-2 inset-x-2.5 flex items-center justify-between text-[11px]">
+                        <span className="font-semibold text-white">
+                          {isAr ? '+2,000 مذيع ومذيعة' : '2,000+ Voice Hosts'}
+                        </span>
+                        <span className="px-2 py-0.5 rounded-full bg-white/15 border border-white/20 text-white font-semibold text-[9.5px]">
+                          {isAr ? 'بدون كاميرا' : 'Voice Only'}
+                        </span>
+                      </div>
+                    </div>
+
+                    <ul className="space-y-1.5 sm:space-y-2 text-[11.5px] sm:text-[13px] text-[#d2d2d7]">
+                      <li className="flex items-start gap-2">
+                        <Check className="w-3.5 h-3.5 text-sky-400 shrink-0 mt-0.5" />
+                        <span>
+                          {isAr
+                            ? 'ربط وتوثيق فوري بكود الوكالة وبث صوتي بدون كاميرا.'
+                            : 'Instant agency badge & audio broadcasting without camera.'}
+                        </span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <Check className="w-3.5 h-3.5 text-sky-400 shrink-0 mt-0.5" />
+                        <span>
+                          {isAr
+                            ? 'تنسيق تحديات PK ومسابقات مع نظام مستحقات عبر الإدارة.'
+                            : 'Scheduled PK tournaments & rewards managed privately.'}
+                        </span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div className="pt-3.5 sm:pt-5 grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => choosePlatformAndApply('xena')}
+                      className="py-2 sm:py-2.5 px-2.5 rounded-xl bg-[#f5f5f7] hover:bg-white text-black text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1 transition cursor-pointer"
+                    >
+                      <span className="truncate">{isAr ? 'قدّم في زينا' : 'Apply Xena'}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setXenaDetailsOpen(true)}
+                      className="py-2 sm:py-2.5 px-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-[11px] sm:text-xs font-semibold text-[#d2d2d7] transition cursor-pointer truncate"
+                    >
+                      {isAr ? 'شروط ومستويات زينا' : 'Xena Tiers'}
+                    </button>
+                  </div>
+                </VipSpotlightCard>
+
+                {/* 03: BIGO LIVE (COMING SOON) */}
+                <VipSpotlightCard gold className="reveal-item p-3.5 sm:p-6">
+                  <div className="space-y-3 sm:space-y-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl p-[1px] bg-gradient-to-b from-[#d4af37]/50 to-white/10 shrink-0">
+                          <div className="w-full h-full rounded-[11px] overflow-hidden bg-black p-0.5">
+                            <BrandIcons.Bigo className="w-full h-full rounded-lg opacity-90" />
+                          </div>
+                        </div>
+                        <div>
+                          <h3 className="text-sm sm:text-lg font-bold text-[#f5f5f7] leading-tight">
+                            Bigo Live
+                          </h3>
+                          <span className="text-[10.5px] sm:text-xs text-[#e5c158]">
+                            {isAr ? 'بيجو لايف · قسم قيد الإطلاق' : 'Upcoming Division'}
+                          </span>
+                        </div>
+                      </div>
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/45 text-[10px] sm:text-[11px] font-bold text-[#f5d08a] shrink-0">
+                        <Clock className="w-3 h-3" />
+                        <span>{isAr ? 'قريباً' : 'Coming Soon'}</span>
+                      </span>
+                    </div>
+
+                    {/* Sleek Compact Coming Soon Chamber */}
+                    <div className="relative h-24 sm:h-auto sm:aspect-[16/9.5] rounded-xl sm:rounded-2xl overflow-hidden bg-[#07070b] border border-[#d4af37]/25 flex items-center sm:flex-col justify-center gap-3 sm:gap-1.5 px-4 text-start sm:text-center">
+                      <div
+                        className="pointer-events-none absolute inset-0"
+                        style={{
+                          background:
+                            'radial-gradient(circle at 50% 45%, rgba(212,175,55,0.16) 0%, transparent 72%)',
+                        }}
+                      />
+                      <div className="relative z-10 w-9 h-9 sm:w-11 sm:h-11 rounded-xl overflow-hidden border border-white/25 shrink-0">
+                        <BrandIcons.Bigo className="w-full h-full" />
+                      </div>
+                      <div className="relative z-10">
+                        <div className="text-[9.5px] font-mono tracking-[0.2em] uppercase text-[#f5d08a] font-bold">
+                          COMING SOON
+                        </div>
+                        <div className="text-xs font-bold text-white mt-0.5">
+                          {isAr
+                            ? 'قريباً افتتاح وكالتنا في بيجو لايف'
+                            : 'Official Bigo Agency Launching Soon'}
+                        </div>
+                      </div>
+                    </div>
+
+                    <ul className="space-y-1.5 sm:space-y-2 text-[11.5px] sm:text-[13px] text-[#a1a1a6]">
+                      <li className="flex items-start gap-2">
+                        <Sparkles className="w-3.5 h-3.5 text-[#d4af37] shrink-0 mt-0.5" />
+                        <span>
+                          {isAr
+                            ? 'لم نبدأ التفعيل في بيجو بعد — المنظومة قيد التجهيز النهائي.'
+                            : 'Not active yet — official host system in final setup.'}
+                        </span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <Bell className="w-3.5 h-3.5 text-[#d4af37] shrink-0 mt-0.5" />
+                        <span>
+                          {isAr
+                            ? 'سجّل اهتمامك المسبق لإشعارك فور الافتتاح الرسمي.'
+                            : 'Join our waitlist to get notified on launch day.'}
+                        </span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div className="pt-3.5 sm:pt-5">
+                    <button
+                      type="button"
+                      onClick={() => choosePlatformAndApply('bigo')}
+                      className="w-full py-2 sm:py-2.5 px-3 rounded-xl bg-[#d4af37]/15 hover:bg-[#d4af37]/25 border border-[#d4af37]/45 text-[#f5d08a] text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer"
+                    >
+                      <Bell className="w-3.5 h-3.5" />
+                      <span>{isAr ? 'سجّل اهتمامك عند الافتتاح' : 'Join Priority Waitlist'}</span>
+                    </button>
+                  </div>
+                </VipSpotlightCard>
+              </div>
+
+              {/* DISCREET COMPACT VIP PRIVILEGES & FIXED SYSTEM VAULT */}
+              <div id="vip-vault" className="reveal-item">
+                <VipSpotlightCard gold className="p-3.5 sm:p-6">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="flex items-start sm:items-center gap-2.5 sm:gap-3.5">
+                      <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#d4af37]/15 border border-[#d4af37]/35 flex items-center justify-center text-[#f5d08a] shrink-0">
+                        <Lock className="w-4 h-4 sm:w-5 sm:h-5" />
+                      </div>
+                      <div>
+                        <div className="text-[9.5px] sm:text-[10.5px] font-mono uppercase tracking-[0.16em] text-[#e5c158]">
+                          {isAr ? 'PRIVATE VAULT · نظام الثابت والمكافآت' : 'PRIVATE CREATOR PRIVILEGES'}
+                        </div>
+                        <h3 className="text-sm sm:text-lg font-bold text-[#f5f5f7]">
+                          {isAr
+                            ? 'بوابة نظام الثابت والمكافآت الشهرية (تانجو لايف)'
+                            : 'Official Fixed System & Monthly Reward Tiers'}
+                        </h3>
+                        <p className="text-[11px] sm:text-xs text-[#a1a1a6] mt-0.5">
+                          {isAr
+                            ? 'استعرض ساعات الالتزام — تُعرض القيم المالية حصرياً عبر إدارة الوكالة.'
+                            : 'Explore hour milestones — financial figures shared privately by Management.'}
+                        </p>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setVaultOpen(!vaultOpen)}
+                      className="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-[#d4af37]/35 text-[11px] sm:text-xs font-bold text-[#f5d08a] flex items-center gap-1.5 transition cursor-pointer shrink-0"
+                    >
+                      <span>
+                        {vaultOpen
+                          ? isAr
+                            ? 'إخفاء المستويات'
+                            : 'Hide Tiers'
+                          : isAr
+                          ? 'عرض مستويات وشروط النظام'
+                          : 'Reveal Tiers'}
+                      </span>
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 transition-transform duration-300 ${
+                          vaultOpen ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
+                  </div>
+
+                  {vaultOpen && (
+                    <div className="mt-4 pt-4 border-t border-white/[0.09] space-y-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="inline-flex p-1 rounded-xl bg-black/70 border border-white/[0.1] gap-1">
+                          {FIXED_PRIVILEGE_TIERS.map((tItem, idx) => (
+                            <button
+                              key={tItem.id}
+                              type="button"
+                              onClick={() => setSelectedTierIdx(idx)}
+                              className={`px-3 sm:px-4 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition cursor-pointer ${
+                                selectedTierIdx === idx
+                                  ? 'bg-gradient-to-r from-[#f5e6c8] to-[#d4af37] text-black'
+                                  : 'text-[#a1a1a6] hover:text-white'
+                              }`}
+                            >
+                              {isAr ? `المستوى 0${idx + 1}` : `Level 0${idx + 1}`}
+                            </button>
+                          ))}
+                        </div>
+
+                        <span className="text-[10.5px] sm:text-xs text-[#a1a1a6] flex items-center gap-1.5">
+                          <Clock className="w-3.5 h-3.5 text-[#d4af37]" />
+                          <span>
+                            {isAr
+                              ? 'شهر واحد وقابل للتمديد لـ 3 أشهر'
+                              : '1 Month (Renewable up to 3 Months)'}
+                          </span>
                         </span>
                       </div>
 
-                      {/* Visual Commitment Gauge */}
-                      <div className="space-y-1.5">
-                        <div className="flex items-center justify-between text-xs">
-                          <span className="text-[#a1a1a6]">
-                            {isAr ? 'مؤشر ساعات البث المطلوبة' : 'Monthly Broadcast Target'}
-                          </span>
-                          <span className="font-bold text-white">
-                            {isAr ? activeTier.hoursAr : activeTier.hoursEn}
-                          </span>
+                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-5">
+                        <div className="lg:col-span-7 p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-black/65 border border-white/[0.09] space-y-3">
+                          <div className="flex items-center justify-between gap-2">
+                            <h4 className="text-sm sm:text-base font-bold text-white">
+                              {isAr ? activeTier.titleAr : activeTier.titleEn}
+                            </h4>
+                            <span className="px-2.5 py-0.5 rounded-full bg-white/[0.06] text-[10px] font-semibold text-[#e5c158]">
+                              {isAr ? activeTier.badgeAr : activeTier.badgeEn}
+                            </span>
+                          </div>
+
+                          <div className="space-y-1">
+                            <div className="flex items-center justify-between text-[11px] sm:text-xs">
+                              <span className="text-[#a1a1a6]">
+                                {isAr ? 'الساعات المطلوبة' : 'Monthly Hours'}
+                              </span>
+                              <span className="font-bold text-white">
+                                {isAr ? activeTier.hoursAr : activeTier.hoursEn}
+                              </span>
+                            </div>
+                            <div className="w-full h-1.5 rounded-full bg-white/[0.07] overflow-hidden">
+                              <div
+                                className="h-full rounded-full bg-gradient-to-r from-[#d4af37] to-[#fff0c2] transition-all duration-500"
+                                style={{ width: `${activeTier.progressPct}%` }}
+                              />
+                            </div>
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-2 text-[11px] text-[#d2d2d7]">
+                            <div className="p-2 rounded-lg bg-white/[0.03] border border-white/[0.07] flex items-center gap-1.5">
+                              <CheckCircle2 className="w-3.5 h-3.5 text-[#d4af37] shrink-0" />
+                              <span>{isAr ? activeTier.daysAr : activeTier.daysEn}</span>
+                            </div>
+                            <div className="p-2 rounded-lg bg-white/[0.03] border border-white/[0.07] flex items-center gap-1.5">
+                              <CheckCircle2 className="w-3.5 h-3.5 text-[#d4af37] shrink-0" />
+                              <span>{isAr ? 'بدون كتم أو إغلاق كاميرا' : 'No mute / cam off'}</span>
+                            </div>
+                          </div>
                         </div>
-                        <div className="w-full h-2 rounded-full bg-white/[0.07] overflow-hidden">
-                          <div
-                            className="h-full rounded-full bg-gradient-to-r from-[#d4af37] to-[#fff0c2] transition-all duration-500"
-                            style={{ width: `${activeTier.progressPct}%` }}
+
+                        <div className="lg:col-span-5 p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-gradient-to-b from-[#17140d] to-[#09090d] border border-[#d4af37]/35 flex flex-col justify-between space-y-3">
+                          <div className="space-y-1.5">
+                            <div className="flex items-center justify-between">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/35 text-[10px] font-bold text-[#f5d08a]">
+                                <Lock className="w-2.5 h-2.5" />
+                                <span>{isAr ? 'خاص بالإدارة' : 'Confidential'}</span>
+                              </span>
+                              <span className="text-xs text-[#d4af37]">
+                                {'★'.repeat(activeTier.stars)}
+                                {'☆'.repeat(3 - activeTier.stars)}
+                              </span>
+                            </div>
+                            <div className="text-xs sm:text-sm font-bold text-white">
+                              {isAr ? activeTier.tierTypeAr : activeTier.tierTypeEn}
+                            </div>
+                            <p className="text-[11px] text-[#a1a1a6] leading-relaxed">
+                              {isAr
+                                ? 'يتم إطلاع المذيع على قيمة المكافأة وجدول الصرف مباشرة عبر إدارة الوكالة.'
+                                : 'Exact payout figures are provided directly by Agency Management.'}
+                            </p>
+                          </div>
+
+                          <button
+                            type="button"
+                            onClick={() =>
+                              inquireManagementAboutTier(
+                                isAr ? activeTier.titleAr : activeTier.titleEn
+                              )
+                            }
+                            className="w-full py-2 px-3 rounded-xl bg-[#f5f5f7] hover:bg-white text-black text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer"
+                          >
+                            <BrandIcons.WhatsApp className="w-3.5 h-3.5" />
+                            <span>{isAr ? 'استعلم عن المكافأة من الإدارة' : 'Ask Management'}</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </VipSpotlightCard>
+              </div>
+            </div>
+          </section>
+
+          {/* =================================================================
+              4. WHY LEGENDS — COMPACT 2-COLUMN MOBILE BENTO GRID (6 REASONS)
+             ================================================================= */}
+          <section id="benefits" className="py-10 sm:py-20 bg-[#000000] border-b border-white/[0.07]">
+            <div className="max-w-6xl mx-auto px-4 sm:px-8 space-y-6 sm:space-y-10">
+              <div className="reveal-item max-w-2xl space-y-1.5 sm:space-y-2">
+                <div className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.18em] text-[#d4af37]">
+                  {isAr ? 'WHY LEGENDS · لماذا ليجندز' : 'WHY LEGENDS'}
+                </div>
+                <h2 className="text-xl sm:text-4xl font-bold tracking-tight text-[#f5f5f7]">
+                  {isAr
+                    ? 'صُممت للمبدعين الذين لم يعودوا يقبلون بالقليل.'
+                    : 'Built for creators who are done settling.'}
+                </h2>
+              </div>
+
+              {/* 2-Column Compact Grid on Mobile -> 3-Column on Desktop */}
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5">
+                {[
+                  {
+                    num: '01',
+                    Icon: TrendingUp,
+                    titleAr: 'نسب وعوائد متميزة',
+                    titleEn: 'Top-Tier Splits',
+                    descAr: 'نسب مشاركة معتمدة ومكافآت تضاعف ثمار مجهودك عبر الإدارة.',
+                    descEn: 'Top-tier revenue splits and goal-based rewards.',
+                  },
+                  {
+                    num: '02',
+                    Icon: Award,
+                    titleAr: 'مكافآت شهرية منتظمة',
+                    titleEn: 'Monthly Bonuses',
+                    descAr: 'نظام مكافآت شهرية إضافية للمذيعين النشطين في موعدها كل شهر.',
+                    descEn: 'Monthly agency bonuses on top of platform shares.',
+                  },
+                  {
+                    num: '03',
+                    Icon: Sparkles,
+                    titleAr: 'إرشاد وتدريب شخصي',
+                    titleEn: 'Direct Mentorship',
+                    descAr: 'تعلّم مباشرة من أنجح المبدعين لتصدر البث وجذب الداعمين.',
+                    descEn: 'Real coaching directly from top broadcasters.',
+                  },
+                  {
+                    num: '04',
+                    Icon: Headphones,
+                    titleAr: 'دعم بشري 24/7',
+                    titleEn: '24/7 Support',
+                    descAr: 'مشرف حقيقي يرد عليك خلال دقائق في أي وقت وأي توقيت.',
+                    descEn: 'A real human replies in minutes, any timezone.',
+                  },
+                  {
+                    num: '05',
+                    Icon: ShieldCheck,
+                    titleAr: 'حماية الحساب المباشرة',
+                    titleEn: 'Account Protection',
+                    descAr: 'خط مباشر مع إدارات المنصات لمعالجة أي مشكلة بسرعة وأمان.',
+                    descEn: 'Direct line to platform partners for fast fixes.',
+                  },
+                  {
+                    num: '06',
+                    Icon: Users,
+                    titleAr: 'مجتمع عالمي للنجوم',
+                    titleEn: 'Global Community',
+                    descAr: 'عائلة تضم آلاف المذيعين عبر الشرق الأوسط والعالم.',
+                    descEn: 'Thousands of creators growing together worldwide.',
+                  },
+                ].map((item) => (
+                  <VipSpotlightCard key={item.num} className="reveal-item p-3 sm:p-6">
+                    <div className="space-y-2 sm:space-y-3.5">
+                      <div className="flex items-center justify-between">
+                        <div className="w-8 h-8 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-gradient-to-b from-[#d4af37]/20 to-[#d4af37]/5 border border-[#d4af37]/30 flex items-center justify-center text-[#f5d08a]">
+                          <item.Icon className="w-4 h-4 sm:w-5 sm:h-5" />
+                        </div>
+                        <span className="text-[10px] font-mono text-white/30">{item.num}</span>
+                      </div>
+                      <div className="space-y-1">
+                        <h3 className="text-xs sm:text-base font-bold text-[#f5f5f7] leading-snug">
+                          {isAr ? item.titleAr : item.titleEn}
+                        </h3>
+                        <p className="text-[10.5px] sm:text-[13px] text-[#86868b] leading-snug sm:leading-relaxed">
+                          {isAr ? item.descAr : item.descEn}
+                        </p>
+                      </div>
+                    </div>
+                  </VipSpotlightCard>
+                ))}
+              </div>
+
+              {/* Compact 3-Step Strip */}
+              <VipSpotlightCard className="reveal-item p-3.5 sm:p-7">
+                <div className="text-[10px] sm:text-xs font-mono uppercase tracking-[0.16em] text-[#d4af37] mb-3 sm:mb-5">
+                  {isAr ? 'خطوات الانضمام السريعة (مجاناً 100%)' : '3 QUICK STEPS TO JOIN'}
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 sm:gap-5">
+                  {[
+                    {
+                      step: '01',
+                      titleAr: 'اختر منصتك',
+                      titleEn: 'Pick Platform',
+                      descAr: 'تانجو لايف للمرئي أو زينا لايف للصوتي (أو قائمة انتظار بيجو).',
+                      descEn: 'Tango for video, Xena for voice, or Bigo waitlist.',
+                    },
+                    {
+                      step: '02',
+                      titleAr: 'أرسل بياناتك',
+                      titleEn: 'Submit Form',
+                      descAr: 'عبّئ الاستمارة المختصرة بالأسفل في أقل من دقيقة.',
+                      descEn: 'Complete the quick form below in under a minute.',
+                    },
+                    {
+                      step: '03',
+                      titleAr: 'التوثيق والانطلاق',
+                      titleEn: 'Verify & Stream',
+                      descAr: 'يتواصل معك المشرف فوراً لتفعيل الكود وشرح نظام المكافآت.',
+                      descEn: 'Supervisor activates your host code & reward plan.',
+                    },
+                  ].map((s) => (
+                    <div
+                      key={s.step}
+                      className="p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-white/[0.025] border border-white/[0.07] flex items-center sm:items-start gap-2.5 sm:gap-3.5"
+                    >
+                      <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-[#d4af37]/15 border border-[#d4af37]/30 flex items-center justify-center text-[11px] sm:text-xs font-mono font-bold text-[#f5d08a] shrink-0">
+                        {s.step}
+                      </div>
+                      <div className="min-w-0">
+                        <h4 className="text-xs sm:text-sm font-bold text-[#f5f5f7]">
+                          {isAr ? s.titleAr : s.titleEn}
+                        </h4>
+                        <p className="text-[10.5px] sm:text-xs text-[#86868b] leading-snug mt-0.5">
+                          {isAr ? s.descAr : s.descEn}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </VipSpotlightCard>
+            </div>
+          </section>
+
+          {/* =================================================================
+              5. COMPACT STORY-SIZED SHOWREEL CARDS (2+ VISIBLE ON MOBILE)
+             ================================================================= */}
+          <section id="showreel" className="py-10 sm:py-20 bg-[#050508] border-b border-white/[0.07]">
+            <div className="max-w-6xl mx-auto px-4 sm:px-8 space-y-5 sm:space-y-8">
+              <div className="reveal-item space-y-1">
+                <div className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.18em] text-[#d4af37]">
+                  {isAr ? 'STUDIO HIGHLIGHTS · لمحات مصورة' : 'AGENCY SHOWREEL'}
+                </div>
+                <h2 className="text-xl sm:text-4xl font-bold tracking-tight text-[#f5f5f7]">
+                  {isAr ? 'أجواء النجاح داخل وكالة الأساطير.' : 'Inside the Legends Ecosystem.'}
+                </h2>
+              </div>
+
+              <div className="reveal-item flex sm:grid sm:grid-cols-4 gap-3 sm:gap-5 overflow-x-auto pb-1 snap-x snap-mandatory hide-scrollbar">
+                {SHOWREEL_VIDEOS.map((vid) => (
+                  <button
+                    key={vid.id}
+                    type="button"
+                    onClick={() => setActiveVideo(vid)}
+                    className="vip-card group relative min-w-[150px] max-w-[165px] sm:min-w-0 sm:max-w-none snap-start aspect-[9/12.8] text-start flex flex-col justify-between p-2.5 sm:p-4 cursor-pointer shrink-0"
+                  >
+                    <img
+                      src={vid.poster}
+                      alt={isAr ? vid.titleAr : vid.titleEn}
+                      loading="lazy"
+                      decoding="async"
+                      className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/25 to-black/30" />
+
+                    <div className="relative z-10 flex items-center justify-between w-full">
+                      <span className="px-2 py-0.5 rounded-full bg-black/75 border border-white/15 text-[9px] sm:text-[10px] font-semibold text-[#f5d08a]">
+                        {isAr ? vid.tagAr : vid.tagEn}
+                      </span>
+                    </div>
+
+                    <div className="relative z-10 my-auto self-center w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-white/90 group-hover:bg-white text-black flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:scale-110">
+                      <Play className="w-4 h-4 sm:w-5 sm:h-5 fill-black ml-0.5" />
+                    </div>
+
+                    <div className="relative z-10 p-2 sm:p-3 rounded-xl sm:rounded-2xl bg-black/75 border border-white/10">
+                      <h3 className="text-[11.5px] sm:text-sm font-bold text-white truncate">
+                        {isAr ? vid.titleAr : vid.titleEn}
+                      </h3>
+                      <p className="text-[9.5px] sm:text-[11px] text-white/70 line-clamp-1 sm:line-clamp-2 mt-0.5">
+                        {isAr ? vid.descAr : vid.descEn}
+                      </p>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* =================================================================
+              6. COMPACT FAQ ACCORDION
+             ================================================================= */}
+          <section id="faq" className="py-10 sm:py-18 bg-[#000000] border-b border-white/[0.07]">
+            <div className="max-w-4xl mx-auto px-4 sm:px-8 space-y-5 sm:space-y-8">
+              <div className="reveal-item text-center space-y-1">
+                <div className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.18em] text-[#d4af37]">
+                  {isAr ? 'FAQ · الأسئلة الشائعة' : 'FAQ'}
+                </div>
+                <h2 className="text-xl sm:text-3xl font-bold tracking-tight text-[#f5f5f7]">
+                  {isAr ? 'أسئلة، بإجاباتها الواضحة.' : 'Questions, answered.'}
+                </h2>
+              </div>
+
+              <div className="reveal-item space-y-2 sm:space-y-3">
+                {AGENCY_FAQS.map((faq, idx) => {
+                  const open = openFaqIdx === idx;
+                  return (
+                    <div
+                      key={idx}
+                      className="rounded-xl sm:rounded-2xl bg-[#0b0c11] border border-white/[0.09] overflow-hidden"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setOpenFaqIdx(open ? null : idx)}
+                        className="w-full p-3.5 sm:p-4.5 text-start flex items-center justify-between gap-2.5 cursor-pointer hover:bg-white/[0.02] transition"
+                      >
+                        <span className="text-xs sm:text-sm font-bold text-[#f5f5f7]">
+                          {isAr ? faq.qAr : faq.qEn}
+                        </span>
+                        <ChevronDown
+                          className={`w-4 h-4 text-[#d4af37] shrink-0 transition-transform duration-200 ${
+                            open ? 'rotate-180' : ''
+                          }`}
+                        />
+                      </button>
+                      {open && (
+                        <div className="px-3.5 sm:px-4.5 pb-3.5 sm:pb-4.5 text-[11.5px] sm:text-[13px] text-[#a1a1a6] leading-relaxed border-t border-white/[0.06] pt-2.5">
+                          {isAr ? faq.aAr : faq.aEn}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+
+          {/* =================================================================
+              7. COMPACT TACTILE APPLICATION FORM & TANGO SITE PORTAL
+             ================================================================= */}
+          <section id="apply" className="py-10 sm:py-20 bg-[#050508]">
+            <div className="max-w-6xl mx-auto px-4 sm:px-8">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-7 items-start">
+                {/* COMPACT APPLICATION FORM (7 COLS) */}
+                <VipSpotlightCard className="reveal-item lg:col-span-7 p-4 sm:p-8">
+                  <div className="space-y-4 sm:space-y-5">
+                    <div className="space-y-1">
+                      <div className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.18em] text-[#d4af37]">
+                        {isAr ? 'OFFICIAL ONBOARDING · استمارة التسجيل' : 'DIRECT APPLICATION'}
+                      </div>
+                      <h2 className="text-lg sm:text-3xl font-bold text-[#f5f5f7]">
+                        {isAr ? 'قدّم طلب انضمامك لوكالة الأساطير' : 'Apply to Join Legends Agency'}
+                      </h2>
+                      <p className="text-[11px] sm:text-sm text-[#86868b]">
+                        {isAr
+                          ? 'انضمام مجاني للبالغين (+18). يراجع فريق الإدارة طلبك ويوضح كافة الأنظمة عبر الواتساب.'
+                          : 'Free for adults (18+). Management reviews your request directly on WhatsApp.'}
+                      </p>
+                    </div>
+
+                    <form onSubmit={handleWhatsAppSubmit} className="space-y-3.5 sm:space-y-4">
+                      {/* 3-Column Horizontal Platform Selector even on Mobile! */}
+                      <div className="space-y-1.5">
+                        <label className="block text-[11px] sm:text-xs font-semibold text-[#d2d2d7]">
+                          {isAr ? 'اختر المنصة المطلوبة *' : 'Select Platform *'}
+                        </label>
+                        <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5">
+                          {[
+                            {
+                              id: 'tango' as PlatformId,
+                              name: 'Tango',
+                              subAr: 'متاح الآن',
+                              subEn: 'Active',
+                              Icon: BrandIcons.Tango,
+                              soon: false,
+                            },
+                            {
+                              id: 'xena' as PlatformId,
+                              name: 'Xena',
+                              subAr: 'متاح الآن',
+                              subEn: 'Active',
+                              Icon: BrandIcons.Xena,
+                              soon: false,
+                            },
+                            {
+                              id: 'bigo' as PlatformId,
+                              name: 'Bigo',
+                              subAr: 'قريباً',
+                              subEn: 'Soon',
+                              Icon: BrandIcons.Bigo,
+                              soon: true,
+                            },
+                          ].map((opt) => {
+                            const active = selectedPlatform === opt.id;
+                            return (
+                              <button
+                                key={opt.id}
+                                type="button"
+                                onClick={() => setSelectedPlatform(opt.id)}
+                                className={`p-2 sm:p-3 rounded-xl sm:rounded-2xl border text-start flex items-center gap-1.5 sm:gap-2.5 transition cursor-pointer ${
+                                  active
+                                    ? opt.soon
+                                      ? 'bg-[#d4af37]/15 border-[#d4af37] text-white'
+                                      : 'bg-[#f5f5f7] text-black border-white shadow-sm'
+                                    : 'bg-white/[0.03] border-white/[0.1] text-[#d2d2d7]'
+                                }`}
+                              >
+                                <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-lg overflow-hidden shrink-0 border border-black/15">
+                                  <opt.Icon className="w-full h-full" />
+                                </div>
+                                <div className="min-w-0">
+                                  <div className="text-[11px] sm:text-xs font-bold truncate leading-tight">
+                                    {opt.name}
+                                  </div>
+                                  <div
+                                    className={`text-[9px] sm:text-[10px] truncate ${
+                                      active
+                                        ? opt.soon
+                                          ? 'text-[#f5d08a]'
+                                          : 'text-black/70 font-medium'
+                                        : opt.soon
+                                        ? 'text-[#e5c158]'
+                                        : 'text-[#86868b]'
+                                    }`}
+                                  >
+                                    {isAr ? opt.subAr : opt.subEn}
+                                  </div>
+                                </div>
+                              </button>
+                            );
+                          })}
+                        </div>
+
+                        {selectedPlatform === 'bigo' && (
+                          <div className="p-2.5 rounded-xl bg-[#d4af37]/10 border border-[#d4af37]/30 text-[11px] text-[#f5d08a]">
+                            {isAr
+                              ? 'وكالتنا في بيجو لايف ستنطلق قريباً — إرسالك للطلب يسجلك في قائمة الأولوية.'
+                              : 'Our Bigo agency launches soon — submitting reserves your waitlist spot.'}
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Compact 2-Column Inputs even on Mobile */}
+                      <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
+                        <div>
+                          <label className="block text-[11px] sm:text-xs font-medium text-[#a1a1a6] mb-1">
+                            {isAr ? 'الاسم أو اللقب *' : 'Name *'}
+                          </label>
+                          <input
+                            type="text"
+                            required
+                            value={fullName}
+                            onChange={(e) => setFullName(e.target.value)}
+                            placeholder={isAr ? 'سارة أحمد' : 'Name'}
+                            className="w-full px-3 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-black/75 border border-white/[0.11] focus:border-[#d4af37] text-xs sm:text-sm text-white placeholder:text-white/30 focus:outline-none"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[11px] sm:text-xs font-medium text-[#a1a1a6] mb-1">
+                            {isAr ? 'الدولة *' : 'Country *'}
+                          </label>
+                          <input
+                            type="text"
+                            required
+                            value={country}
+                            onChange={(e) => setCountry(e.target.value)}
+                            placeholder={isAr ? 'السعودية، مصر...' : 'Country'}
+                            className="w-full px-3 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-black/75 border border-white/[0.11] focus:border-[#d4af37] text-xs sm:text-sm text-white placeholder:text-white/30 focus:outline-none"
                           />
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-xs">
-                        <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.07] flex items-center gap-2 text-[#d2d2d7]">
-                          <CheckCircle2 className="w-4 h-4 text-[#d4af37] shrink-0" />
-                          <span>{isAr ? activeTier.daysAr : activeTier.daysEn}</span>
+                      <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
+                        <div className="col-span-2">
+                          <label className="block text-[11px] sm:text-xs font-medium text-[#a1a1a6] mb-1">
+                            {isAr ? 'رقم الواتساب *' : 'WhatsApp *'}
+                          </label>
+                          <input
+                            type="tel"
+                            required
+                            value={phone}
+                            onChange={(e) => setPhone(e.target.value)}
+                            placeholder="+966 / +20 ..."
+                            className="w-full px-3 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-black/75 border border-white/[0.11] focus:border-[#d4af37] text-xs sm:text-sm text-white placeholder:text-white/30 focus:outline-none"
+                          />
                         </div>
-                        <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.07] flex items-center gap-2 text-[#d2d2d7]">
-                          <CheckCircle2 className="w-4 h-4 text-[#d4af37] shrink-0" />
-                          <span>
-                            {isAr
-                              ? 'بث تفاعلي بدون كتم أو إغلاق كاميرا'
-                              : 'Active stream (no mute / no cam off)'}
-                          </span>
+                        <div>
+                          <label className="block text-[11px] sm:text-xs font-medium text-[#a1a1a6] mb-1">
+                            {isAr ? 'العمر (+18) *' : 'Age (18+) *'}
+                          </label>
+                          <input
+                            type="number"
+                            min={18}
+                            max={70}
+                            required
+                            value={age}
+                            onChange={(e) => setAge(e.target.value)}
+                            placeholder="22"
+                            className="w-full px-3 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-black/75 border border-white/[0.11] focus:border-[#d4af37] text-xs sm:text-sm text-white placeholder:text-white/30 focus:outline-none"
+                          />
                         </div>
                       </div>
-                    </div>
 
-                    {/* Right/End: Management-Gated Financial Card (Zero Exposed Prices!) */}
-                    <div className="lg:col-span-5 p-5 rounded-2xl bg-gradient-to-b from-[#17140d] to-[#09090d] border border-[#d4af37]/35 flex flex-col justify-between space-y-4">
-                      <div className="space-y-2.5">
-                        <div className="flex items-center justify-between">
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/35 text-[10.5px] font-bold text-[#f5d08a]">
-                            <Lock className="w-3 h-3" />
-                            <span>{isAr ? 'بيانات مالية خاصة بالإدارة' : 'Management Confidential'}</span>
-                          </span>
-                          <span className="text-sm text-[#d4af37] tracking-widest">
-                            {'★'.repeat(activeTier.stars)}
-                            {'☆'.repeat(3 - activeTier.stars)}
-                          </span>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-4 items-end">
+                        <div>
+                          <label className="block text-[11px] sm:text-xs font-medium text-[#a1a1a6] mb-1">
+                            {isAr ? 'الخبرة في البث' : 'Experience'}
+                          </label>
+                          <div className="grid grid-cols-3 gap-1.5">
+                            {experienceOptions.map((exp, idx) => (
+                              <button
+                                key={idx}
+                                type="button"
+                                onClick={() => setExperienceIdx(idx)}
+                                className={`py-2 px-1.5 rounded-xl border text-[10.5px] sm:text-xs font-semibold transition cursor-pointer truncate ${
+                                  experienceIdx === idx
+                                    ? 'bg-white/[0.14] border-[#d4af37] text-white'
+                                    : 'bg-black/60 border-white/[0.09] text-[#86868b]'
+                                }`}
+                              >
+                                {isAr ? exp.ar : exp.en}
+                              </button>
+                            ))}
+                          </div>
                         </div>
-
-                        <div className="text-sm sm:text-base font-bold text-white pt-1">
-                          {isAr ? activeTier.tierTypeAr : activeTier.tierTypeEn}
+                        <div>
+                          <label className="block text-[11px] sm:text-xs font-medium text-[#a1a1a6] mb-1">
+                            {isAr ? 'آيدي الحساب (اختياري)' : 'App ID (Optional)'}
+                          </label>
+                          <input
+                            type="text"
+                            value={accountId}
+                            onChange={(e) => setAccountId(e.target.value)}
+                            placeholder={isAr ? 'اختياري' : 'Optional'}
+                            className="w-full px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-black/75 border border-white/[0.11] focus:border-[#d4af37] text-xs sm:text-sm text-white placeholder:text-white/30 focus:outline-none"
+                          />
                         </div>
-
-                        <p className="text-xs text-[#a1a1a6] leading-relaxed">
-                          {isAr
-                            ? 'وفقاً لسياسة الخصوصية في وكالة الأساطير، لا يتم نشر أي أرقام أو مبالغ مالية علناً على الموقع. يتم عرض قيمة المكافأة وجدول الصرف النهائي مباشرة عبر إدارة الوكالة.'
-                            : 'Per Legends Agency privacy policy, financial figures are never displayed publicly. Exact payout details are provided directly by Management.'}
-                        </p>
                       </div>
 
                       <button
-                        type="button"
-                        onClick={() =>
-                          inquireManagementAboutTier(
-                            isAr ? activeTier.titleAr : activeTier.titleEn
-                          )
-                        }
-                        className="w-full py-2.5 px-4 rounded-xl bg-[#f5f5f7] hover:bg-white text-black text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer"
+                        type="submit"
+                        className="vip-btn-shimmer w-full py-3 rounded-xl sm:rounded-2xl bg-[#f5f5f7] hover:bg-white text-black text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition cursor-pointer shadow-lg"
                       >
                         <BrandIcons.WhatsApp className="w-4 h-4" />
                         <span>
-                          {isAr
-                            ? 'استعلم عن قيمة المكافأة من الإدارة'
-                            : 'Request Payout Details from Management'}
+                          {selectedPlatform === 'bigo'
+                            ? isAr
+                              ? 'إرسال تسجيل الاهتمام المسبق (بيجو قريباً)'
+                              : 'Submit Bigo Waitlist Request'
+                            : isAr
+                            ? 'إرسال الطلب والتواصل مع الإدارة'
+                            : 'Submit via WhatsApp'}
                         </span>
                       </button>
+                    </form>
+                  </div>
+                </VipSpotlightCard>
+
+                {/* COMPACT SIDE CARDS (5 COLS) */}
+                <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5 sm:gap-5">
+                  <VipSpotlightCard gold className="reveal-item p-4 sm:p-6">
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-2.5">
+                        <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#25D366]/15 border border-[#25D366]/35 flex items-center justify-center shrink-0">
+                          <BrandIcons.WhatsApp className="w-5 h-5 sm:w-6 sm:h-6" />
+                        </div>
+                        <div>
+                          <h3 className="text-sm sm:text-base font-bold text-[#f5f5f7]">
+                            {isAr ? 'مكتب الإدارة والاستعلام المالي' : 'VIP Management Desk'}
+                          </h3>
+                          <p className="text-[11px] sm:text-xs text-[#a1a1a6]">
+                            {isAr ? 'تواصل خاص للاستفسار عن المكافآت والتوثيق' : 'Direct consultation 24/7'}
+                          </p>
+                        </div>
+                      </div>
+                      <a
+                        href={`https://wa.me/201069560025?text=${encodeURIComponent(
+                          'السلام عليكم، أرغب في التواصل مع إدارة وكالة الأساطير للاستفسار عن الانضمام ونظام المكافآت المعتمد'
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full py-2.5 rounded-xl bg-[#25D366] hover:bg-[#22c35e] text-black text-xs font-bold flex items-center justify-center gap-1.5 transition"
+                      >
+                        <BrandIcons.WhatsApp className="w-4 h-4" />
+                        <span>{isAr ? 'تحدث مع الإدارة مباشرة (24/7)' : 'Message Management'}</span>
+                      </a>
                     </div>
-                  </div>
+                  </VipSpotlightCard>
 
-                  {/* General Compliance Note */}
-                  <div className="p-3.5 rounded-xl bg-white/[0.025] border border-white/[0.07] flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-[#86868b]">
-                    <span>
-                      {isAr
-                        ? '• تصرف النسبة الشهرية في نهاية كل شهر، ويشترط استيفاء كامل ساعات وأيام المستوى لاستحقاق المكافأة الثابتة الإضافية.'
-                        : '• Monthly share settles at month-end; full completion of tier hours & active days is required for the extra fixed reward.'}
-                    </span>
-                  </div>
-                </div>
-              )}
-            </VipSpotlightCard>
-          </div>
-        </div>
-      </section>
+                  <VipSpotlightCard className="reveal-item p-4 sm:p-6">
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2.5">
+                          <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl overflow-hidden border border-white/15 p-0.5 bg-black shrink-0">
+                            <BrandIcons.Tango className="w-full h-full rounded-lg" />
+                          </div>
+                          <div>
+                            <h3 className="text-sm sm:text-base font-bold text-[#f5f5f7]">
+                              {isAr ? 'موقع التحميل والروابط الرسمي' : 'Tango Download & Links'}
+                            </h3>
+                            <p className="text-[11px] text-[#86868b]">
+                              legendsagency.app
+                            </p>
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setQrModalOpen(true)}
+                          className="p-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.12] text-[#f5d08a] transition cursor-pointer shrink-0"
+                          title="QR"
+                        >
+                          <QrCode className="w-4 h-4" />
+                        </button>
+                      </div>
 
-      {/* =====================================================================
-          4. WHY LEGENDS (ALL 6 REASONS EXCLUSIVE TO MAIN PAGE — ZERO DUPLICATION)
-         ===================================================================== */}
-      <section id="benefits" className="py-16 sm:py-24 bg-[#000000] border-b border-white/[0.07]">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-12">
-          <div className="reveal-item max-w-2xl space-y-2.5">
-            <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#d4af37]">
-              {isAr ? 'WHY LEGENDS · لماذا ليجندز' : 'WHY LEGENDS'}
-            </div>
-            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#f5f5f7]">
-              {isAr
-                ? 'صُممت للمبدعين الذين لم يعودوا يقبلون بالقليل.'
-                : 'Built for creators who are done settling.'}
-            </h2>
-            <p className="text-sm sm:text-base text-[#86868b]">
-              {isAr
-                ? 'ستة أسباب تجعل أفضل صناع المحتوى والمذيعين يختارون وكالة الأساطير.'
-                : 'Six reasons top creators choose Legends Agency over everyone else.'}
-            </p>
-          </div>
-
-          {/* 6 Modern Bento 2.0 Spotlight Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {[
-              {
-                num: '01',
-                Icon: TrendingUp,
-                chipAr: 'عوائد متميزة',
-                chipEn: 'Top Splits',
-                titleAr: 'نسب وعوائد من الطراز الأول',
-                titleEn: 'Top-Tier Revenue Splits',
-                descAr:
-                  'نسب مشاركة متميزة ومكافآت قائمة على الأهداف تضاعف ثمار مجهودك، وتُعرض تفاصيلها عبر الإدارة.',
-                descEn:
-                  'Top-tier revenue splits and goal-based rewards tailored to multiply your effort.',
-              },
-              {
-                num: '02',
-                Icon: Award,
-                chipAr: 'مكافآت منتظمة',
-                chipEn: 'Monthly Bonus',
-                titleAr: 'مكافآت شهرية دائمة',
-                titleEn: 'Permanent Monthly Bonuses',
-                descAr:
-                  'كل مبدع نشط يحصل على نظام مكافآت شهرية إضافية بجانب حصته الأساسية، تُعتمد في موعدها كل شهر.',
-                descEn:
-                  'Active broadcasters qualify for monthly agency bonuses on top of platform shares.',
-              },
-              {
-                num: '03',
-                Icon: Sparkles,
-                chipAr: 'توجيه مباشر',
-                chipEn: 'Mentorship',
-                titleAr: 'إرشاد وتدريب شخصي',
-                titleEn: 'Direct 1-on-1 Mentorship',
-                descAr:
-                  'تعلّم مباشرة من أنجح المبدعين ومشرفي البث؛ تدريب عملي حقيقي لتصدر البث بدون حشو.',
-                descEn:
-                  'Learn directly from top broadcasters and supervisors. Real coaching, zero fluff.',
-              },
-              {
-                num: '04',
-                Icon: Headphones,
-                chipAr: 'استجابة 24/7',
-                chipEn: '24/7 Support',
-                titleAr: 'دعم بشري فوري 24/7',
-                titleEn: '24/7 Human Support',
-                descAr:
-                  'علقت أثناء البث أو لديك استفسار؟ مشرف بشري حقيقي يرد عليك خلال دقائق في أي توقيت.',
-                descEn:
-                  'Got stuck mid-live? A real human supervisor replies in minutes across any timezone.',
-              },
-              {
-                num: '05',
-                Icon: ShieldCheck,
-                chipAr: 'حماية رسمية',
-                chipEn: 'Protection',
-                titleAr: 'حماية الحساب المباشرة',
-                titleEn: 'Direct Account Protection',
-                descAr:
-                  'خط تواصل مباشر مع شركاء وإدارات المنصات لمعالجة أي مشكلة تقنية أو طارئة بسرعة ونظافة.',
-                descEn:
-                  'Direct line to platform partners so account issues get resolved fast and clean.',
-              },
-              {
-                num: '06',
-                Icon: Users,
-                chipAr: '+12,000 مبدع',
-                chipEn: 'Global Family',
-                titleAr: 'مجتمع عالمي من النجوم',
-                titleEn: 'Global Creator Community',
-                descAr:
-                  'عائلة من آلاف المذيعين عبر الشرق الأوسط وأوروبا وآسيا والأمريكتين ينمون ويتألقون معاً.',
-                descEn:
-                  'A family of thousands of broadcasters across MENA, Europe, Asia, and the Americas.',
-              },
-            ].map((item) => (
-              <VipSpotlightCard key={item.num} className="reveal-item p-6">
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <div className="w-11 h-11 rounded-2xl bg-gradient-to-b from-[#d4af37]/20 to-[#d4af37]/5 border border-[#d4af37]/30 flex items-center justify-center text-[#f5d08a] shadow-inner">
-                      <item.Icon className="w-5 h-5" />
+                      <a
+                        href={OFFICIAL_TANGO_DOMAIN_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="tango-glow-tab w-full py-2.5 px-3 rounded-xl text-[#fff5db] text-xs font-extrabold flex items-center justify-center gap-1.5 transition cursor-pointer"
+                      >
+                        <Download className="w-3.5 h-3.5 text-amber-300" />
+                        <span>{isAr ? 'فتح موقع legendsagency.app الرسمي' : 'Open legendsagency.app'}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 text-amber-300" />
+                      </a>
                     </div>
-                    <span className="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-[10px] font-mono text-[#a1a1a6]">
-                      {isAr ? item.chipAr : item.chipEn}
-                    </span>
-                  </div>
-                  <div className="space-y-1.5 pt-1">
-                    <h3 className="text-base font-bold text-[#f5f5f7]">
-                      {isAr ? item.titleAr : item.titleEn}
-                    </h3>
-                    <p className="text-xs sm:text-[13px] text-[#86868b] leading-relaxed">
-                      {isAr ? item.descAr : item.descEn}
-                    </p>
-                  </div>
+                  </VipSpotlightCard>
                 </div>
-                <div className="pt-5 mt-4 border-t border-white/[0.06] flex items-center justify-between text-[10px] font-mono text-white/35">
-                  <span>LEGENDS · VIP</span>
-                  <span>{item.num}</span>
-                </div>
-              </VipSpotlightCard>
-            ))}
-          </div>
-
-          {/* 3-Step Connected Architectural Timeline Card */}
-          <VipSpotlightCard className="reveal-item p-6 sm:p-8">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-6 border-b border-white/[0.07]">
-              <div className="text-xs font-mono uppercase tracking-[0.18em] text-[#d4af37]">
-                {isAr ? 'ONBOARDING FLOW · خطوات الانضمام في 3 دقائق' : '3 SIMPLE STEPS TO JOIN'}
               </div>
-              <span className="text-xs text-[#86868b]">
-                {isAr ? 'انضمام مجاني بالكامل بدون أي رسوم' : '100% Free Official Registration'}
-              </span>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6">
-              {[
-                {
-                  step: '01',
-                  titleAr: 'اختر منصتك المتاحة',
-                  titleEn: 'Select Your Platform',
-                  descAr: 'اختر تانجو لايف للبث المرئي أو زينا لايف للغرف الصوتية (أو سجّل اهتمامك لبيجو قريباً).',
-                  descEn: 'Pick Tango Live for video, Xena Live for voice rooms, or join the Bigo waitlist.',
-                },
-                {
-                  step: '02',
-                  titleAr: 'أرسل استمارة التقديم',
-                  titleEn: 'Submit VIP Application',
-                  descAr: 'أدخل بياناتك الأساسية بالأسفل ليتم تحويل طلبك فوراً لمكتب إدارة الوكالة.',
-                  descEn: 'Complete your basic profile below to connect directly with our onboarding desk.',
-                },
-                {
-                  step: '03',
-                  titleAr: 'التوثيق واستلام النظام',
-                  titleEn: 'Verify & Receive Brief',
-                  descAr: 'يتواصل معك المشرف المختص لتوثيق حسابك وشرح نظام المستحقات والمكافآت الخاص بك.',
-                  descEn: 'A supervisor activates your agency code and shares your private reward schedule.',
-                },
-              ].map((s) => (
-                <div
-                  key={s.step}
-                  className="p-4 rounded-2xl bg-white/[0.025] border border-white/[0.07] flex items-start gap-3.5"
-                >
-                  <div className="w-9 h-9 rounded-xl bg-[#d4af37]/15 border border-[#d4af37]/30 flex items-center justify-center text-xs font-mono font-bold text-[#f5d08a] shrink-0">
-                    {s.step}
-                  </div>
-                  <div className="space-y-1">
-                    <h4 className="text-sm font-bold text-[#f5f5f7]">
-                      {isAr ? s.titleAr : s.titleEn}
-                    </h4>
-                    <p className="text-xs text-[#86868b] leading-relaxed">
-                      {isAr ? s.descAr : s.descEn}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </VipSpotlightCard>
-        </div>
-      </section>
+          </section>
 
       {/* =====================================================================
-          5. CURATED CINEMA SHOWREEL CARDS (ON-DEMAND PLAYBACK)
+          8. COMPACT EXECUTIVE FOOTER
          ===================================================================== */}
-      <section id="showreel" className="py-16 sm:py-24 bg-[#050508] border-b border-white/[0.07]">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
-          <div className="reveal-item max-w-2xl space-y-2.5">
-            <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#d4af37]">
-              {isAr ? 'STUDIO HIGHLIGHTS · لمحات من الأساطير' : 'AGENCY SHOWREEL'}
-            </div>
-            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#f5f5f7]">
-              {isAr ? 'أجواء النجاح داخل وكالة الأساطير.' : 'Inside the Legends Ecosystem.'}
-            </h2>
-          </div>
-
-          <div className="reveal-item flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-5 overflow-x-auto pb-2 snap-x snap-mandatory hide-scrollbar">
-            {SHOWREEL_VIDEOS.map((vid) => (
-              <button
-                key={vid.id}
-                type="button"
-                onClick={() => setActiveVideo(vid)}
-                className="vip-card group relative min-w-[240px] sm:min-w-0 snap-start aspect-[9/13.5] text-start flex flex-col justify-between p-4 cursor-pointer"
-              >
-                <img
-                  src={vid.poster}
-                  alt={isAr ? vid.titleAr : vid.titleEn}
-                  loading="lazy"
-                  decoding="async"
-                  className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/30 to-black/35" />
-
-                <div className="relative z-10 flex items-center justify-between w-full">
-                  <span className="px-2.5 py-1 rounded-full bg-black/75 border border-white/15 text-[10px] font-semibold text-[#f5d08a]">
-                    {isAr ? vid.tagAr : vid.tagEn}
-                  </span>
-                  <span className="text-[10px] font-mono text-white/60">EP·{vid.code}</span>
-                </div>
-
-                <div className="relative z-10 my-auto self-center w-12 h-12 rounded-full bg-white/90 group-hover:bg-white text-black flex items-center justify-center shadow-[0_0_25px_rgba(255,255,255,0.3)] transition-transform duration-300 group-hover:scale-110">
-                  <Play className="w-5 h-5 fill-black ml-0.5" />
-                </div>
-
-                <div className="relative z-10 p-3 rounded-2xl bg-black/70 border border-white/10 space-y-0.5">
-                  <h3 className="text-sm font-bold text-white">
-                    {isAr ? vid.titleAr : vid.titleEn}
-                  </h3>
-                  <p className="text-[11px] text-white/70 line-clamp-2">
-                    {isAr ? vid.descAr : vid.descEn}
-                  </p>
-                </div>
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          5B. FAQ SECTION (EXCLUSIVE TO MAIN PAGE — ZERO DUPLICATION)
-         ===================================================================== */}
-      <section id="faq" className="py-16 sm:py-20 bg-[#000000] border-b border-white/[0.07]">
-        <div className="max-w-4xl mx-auto px-5 sm:px-8 space-y-8">
-          <div className="reveal-item text-center space-y-2">
-            <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#d4af37]">
-              {isAr ? 'FAQ · الأسئلة الشائعة' : 'FREQUENTLY ASKED QUESTIONS'}
-            </div>
-            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#f5f5f7]">
-              {isAr ? 'أسئلة، بإجاباتها الواضحة.' : 'Questions, answered.'}
-            </h2>
-          </div>
-
-          <div className="reveal-item space-y-3">
-            {AGENCY_FAQS.map((faq, idx) => {
-              const open = openFaqIdx === idx;
-              return (
-                <div
-                  key={idx}
-                  className="rounded-2xl bg-[#0b0c11] border border-white/[0.09] overflow-hidden"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaqIdx(open ? null : idx)}
-                    className="w-full p-4 sm:p-5 text-start flex items-center justify-between gap-3 cursor-pointer hover:bg-white/[0.02] transition"
-                  >
-                    <span className="text-xs sm:text-sm font-bold text-[#f5f5f7]">
-                      {isAr ? faq.qAr : faq.qEn}
-                    </span>
-                    <ChevronDown
-                      className={`w-4 h-4 text-[#d4af37] shrink-0 transition-transform duration-200 ${
-                        open ? 'rotate-180' : ''
-                      }`}
-                    />
-                  </button>
-                  {open && (
-                    <div className="px-4 sm:px-5 pb-4 sm:pb-5 text-xs sm:text-[13px] text-[#a1a1a6] leading-relaxed border-t border-white/[0.06] pt-3">
-                      {isAr ? faq.aAr : faq.aEn}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          6. TACTILE VIP APPLICATION DESK & PORTAL TO DOWNLOAD/LINKS PAGE
-         ===================================================================== */}
-      <section id="apply" className="py-16 sm:py-24 bg-[#050508]">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
-            {/* APPLICATION CARD (7 COLS) */}
-            <VipSpotlightCard className="reveal-item lg:col-span-7 p-6 sm:p-9">
-              <div className="space-y-6">
-                <div className="space-y-1.5">
-                  <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#d4af37]">
-                    {isAr ? 'OFFICIAL ONBOARDING · بوابة التسجيل المعتمدة' : 'DIRECT VIP APPLICATION'}
-                  </div>
-                  <h2 className="text-2xl sm:text-3xl font-bold text-[#f5f5f7]">
-                    {isAr ? 'قدّم طلب انضمامك لوكالة الأساطير' : 'Apply to Join Legends Agency'}
-                  </h2>
-                  <p className="text-xs sm:text-sm text-[#86868b]">
-                    {isAr
-                      ? 'التسجيل مجاني 100% للبالغين (+18). يقوم فريق الإدارة بمراجعة طلبك وتوضيح كافة الأنظمة والمكافآت مباشرة عبر الواتساب.'
-                      : '100% free for adults (18+). Our management desk reviews your request and shares all reward tiers directly via WhatsApp.'}
-                  </p>
-                </div>
-
-                <form onSubmit={handleWhatsAppSubmit} className="space-y-5">
-                  {/* Tactile Platform Selector */}
-                  <div className="space-y-2">
-                    <label className="block text-xs font-semibold text-[#d2d2d7]">
-                      {isAr ? '1. اختر المنصة المطلوبة *' : '1. Select Platform *'}
-                    </label>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                      {[
-                        {
-                          id: 'tango' as PlatformId,
-                          name: 'Tango Live',
-                          subAr: 'متاح الآن · بث مرئي',
-                          subEn: 'Active · Video',
-                          Icon: BrandIcons.Tango,
-                          soon: false,
-                        },
-                        {
-                          id: 'xena' as PlatformId,
-                          name: 'Xena Live',
-                          subAr: 'متاح الآن · غرف صوتية',
-                          subEn: 'Active · Voice',
-                          Icon: BrandIcons.Xena,
-                          soon: false,
-                        },
-                        {
-                          id: 'bigo' as PlatformId,
-                          name: 'Bigo Live',
-                          subAr: 'قريباً · تسجيل اهتمام',
-                          subEn: 'Coming Soon · Waitlist',
-                          Icon: BrandIcons.Bigo,
-                          soon: true,
-                        },
-                      ].map((opt) => {
-                        const active = selectedPlatform === opt.id;
-                        return (
-                          <button
-                            key={opt.id}
-                            type="button"
-                            onClick={() => setSelectedPlatform(opt.id)}
-                            className={`p-3 rounded-2xl border text-start flex items-center gap-2.5 transition cursor-pointer ${
-                              active
-                                ? opt.soon
-                                  ? 'bg-[#d4af37]/15 border-[#d4af37] text-white shadow-[0_0_20px_rgba(212,175,55,0.15)]'
-                                  : 'bg-[#f5f5f7] text-black border-white shadow-md'
-                                : 'bg-white/[0.03] border-white/[0.1] text-[#d2d2d7] hover:border-white/25'
-                            }`}
-                          >
-                            <div className="w-8 h-8 rounded-xl overflow-hidden shrink-0 border border-black/15">
-                              <opt.Icon className="w-full h-full" />
-                            </div>
-                            <div className="min-w-0">
-                              <div className="text-xs font-bold truncate">{opt.name}</div>
-                              <div
-                                className={`text-[10px] truncate ${
-                                  active
-                                    ? opt.soon
-                                      ? 'text-[#f5d08a]'
-                                      : 'text-black/70 font-medium'
-                                    : opt.soon
-                                    ? 'text-[#e5c158]'
-                                    : 'text-[#86868b]'
-                                }`}
-                              >
-                                {isAr ? opt.subAr : opt.subEn}
-                              </div>
-                            </div>
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    {selectedPlatform === 'bigo' && (
-                      <div className="p-3 rounded-xl bg-[#d4af37]/10 border border-[#d4af37]/30 text-[11.5px] text-[#f5d08a]">
-                        {isAr
-                          ? 'ملاحظة: وكالتنا في بيجو لايف ستنطلق قريباً (لم نبدأ هناك بعد). إرسالك للطلب يحجز اسمك في قائمة الأولوية لإبلاغك فور الافتتاح.'
-                          : 'Note: Our Bigo Live agency has not launched yet. Submitting reserves your spot on our priority notification waitlist.'}
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Inputs */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-xs font-medium text-[#a1a1a6] mb-1.5">
-                        {isAr ? 'الاسم أو اللقب الفني *' : 'Full Name / Stage Name *'}
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={fullName}
-                        onChange={(e) => setFullName(e.target.value)}
-                        placeholder={isAr ? 'مثال: سارة أحمد' : 'e.g. Sara Ahmed'}
-                        className="w-full px-4 py-3 rounded-xl bg-black/75 border border-white/[0.11] focus:border-[#d4af37] text-sm text-white placeholder:text-white/30 focus:outline-none transition"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-medium text-[#a1a1a6] mb-1.5">
-                        {isAr ? 'الدولة *' : 'Country *'}
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={country}
-                        onChange={(e) => setCountry(e.target.value)}
-                        placeholder={isAr ? 'السعودية، مصر، سوريا، الإمارات...' : 'Country'}
-                        className="w-full px-4 py-3 rounded-xl bg-black/75 border border-white/[0.11] focus:border-[#d4af37] text-sm text-white placeholder:text-white/30 focus:outline-none transition"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-xs font-medium text-[#a1a1a6] mb-1.5">
-                        {isAr ? 'رقم الواتساب للتواصل *' : 'WhatsApp Number *'}
-                      </label>
-                      <input
-                        type="tel"
-                        required
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        placeholder="+966 / +20 ..."
-                        className="w-full px-4 py-3 rounded-xl bg-black/75 border border-white/[0.11] focus:border-[#d4af37] text-sm text-white placeholder:text-white/30 focus:outline-none transition"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-medium text-[#a1a1a6] mb-1.5">
-                        {isAr ? 'العمر (+18 فقط) *' : 'Age (18+ Only) *'}
-                      </label>
-                      <input
-                        type="number"
-                        min={18}
-                        max={70}
-                        required
-                        value={age}
-                        onChange={(e) => setAge(e.target.value)}
-                        placeholder="22"
-                        className="w-full px-4 py-3 rounded-xl bg-black/75 border border-white/[0.11] focus:border-[#d4af37] text-sm text-white placeholder:text-white/30 focus:outline-none transition"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Modern Tactile Segmented Experience Pills (Replaces outdated native <select>) */}
-                  <div className="space-y-2">
-                    <label className="block text-xs font-medium text-[#a1a1a6]">
-                      {isAr ? 'مستوى الخبرة في البث المباشر' : 'Streaming Experience'}
-                    </label>
-                    <div className="grid grid-cols-3 gap-2">
-                      {experienceOptions.map((exp, idx) => {
-                        const active = experienceIdx === idx;
-                        return (
-                          <button
-                            key={idx}
-                            type="button"
-                            onClick={() => setExperienceIdx(idx)}
-                            className={`py-2.5 px-2 rounded-xl border text-[11px] sm:text-xs font-semibold transition cursor-pointer ${
-                              active
-                                ? 'bg-white/[0.14] border-[#d4af37] text-white'
-                                : 'bg-black/60 border-white/[0.09] text-[#86868b] hover:text-white'
-                            }`}
-                          >
-                            {isAr ? exp.ar : exp.en}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-medium text-[#a1a1a6] mb-1.5">
-                      {isAr ? 'آيدي الحساب إن وجد (اختياري)' : 'App Account ID (Optional)'}
-                    </label>
-                    <input
-                      type="text"
-                      value={accountId}
-                      onChange={(e) => setAccountId(e.target.value)}
-                      placeholder={isAr ? 'اختياري' : 'Optional'}
-                      className="w-full px-4 py-3 rounded-xl bg-black/75 border border-white/[0.11] focus:border-[#d4af37] text-sm text-white placeholder:text-white/30 focus:outline-none transition"
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="vip-btn-shimmer w-full py-3.5 rounded-2xl bg-[#f5f5f7] hover:bg-white text-black text-sm font-bold flex items-center justify-center gap-2 transition cursor-pointer shadow-lg"
-                  >
-                    <BrandIcons.WhatsApp className="w-4 h-4" />
-                    <span>
-                      {selectedPlatform === 'bigo'
-                        ? isAr
-                          ? 'إرسال طلب تسجيل الاهتمام المسبق (بيجو قريباً)'
-                          : 'Submit Bigo Early Waitlist Request'
-                        : isAr
-                        ? 'إرسال الطلب والتواصل مع الإدارة عبر واتساب'
-                        : 'Submit & Connect with Management on WhatsApp'}
-                    </span>
-                  </button>
-                </form>
-              </div>
-            </VipSpotlightCard>
-
-            {/* SIDE COLUMN: EXECUTIVE MANAGEMENT DESK & SOCIAL CHANNELS (5 COLS) */}
-            <div className="lg:col-span-5 space-y-5">
-              {/* Direct Management Inquiry Card */}
-              <VipSpotlightCard gold className="reveal-item p-6">
-                <div className="space-y-4">
-                  <div className="flex items-center gap-3">
-                    <div className="w-11 h-11 rounded-2xl bg-[#25D366]/15 border border-[#25D366]/35 flex items-center justify-center shrink-0">
-                      <BrandIcons.WhatsApp className="w-6 h-6" />
-                    </div>
-                    <div>
-                      <h3 className="text-base font-bold text-[#f5f5f7]">
-                        {isAr ? 'مكتب الإدارة والاستعلام المالي' : 'VIP Management & Rewards Desk'}
-                      </h3>
-                      <p className="text-xs text-[#a1a1a6]">
-                        {isAr
-                          ? 'تواصل خاص ومباشر للاستفسار عن أنظمة المكافآت والتوثيق'
-                          : 'Private consultation on reward tiers & instant verification'}
-                      </p>
-                    </div>
-                  </div>
-                  <a
-                    href={`https://wa.me/201069560025?text=${encodeURIComponent(
-                      'السلام عليكم، أرغب في التواصل مع إدارة وكالة الأساطير للاستفسار عن الانضمام ونظام المكافآت المعتمد'
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full py-3 rounded-2xl bg-[#25D366] hover:bg-[#22c35e] text-black text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition shadow-md"
-                  >
-                    <BrandIcons.WhatsApp className="w-4 h-4" />
-                    <span>{isAr ? 'تحدث مع الإدارة مباشرة (24/7)' : 'Message Management Desk'}</span>
-                  </a>
-                </div>
-              </VipSpotlightCard>
-
-              {/* Portal Card to Dedicated Download, Links, Team & QR Page (Zero Duplicate Link Grids!) */}
-              <VipSpotlightCard className="reveal-item p-6">
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <div className="w-11 h-11 rounded-2xl overflow-hidden border border-white/15 p-0.5 bg-black shrink-0">
-                        <BrandIcons.Tango className="w-full h-full rounded-xl" />
-                      </div>
-                      <div>
-                        <h3 className="text-base font-bold text-[#f5f5f7]">
-                          {isAr ? 'صفحة التحميل والروابط الرسمية' : 'Download, Links & Admins Hub'}
-                        </h3>
-                        <p className="text-xs text-[#86868b]">
-                          {isAr
-                            ? 'تحميل تانجو (أندرويد وآيفون) + روابط السوشيال وحسابات الإداريين بالـ QR'
-                            : 'Tango APK/iOS downloads, all social QR codes & admin profiles'}
-                        </p>
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setQrModalOpen(true)}
-                      className="px-3 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.12] text-xs font-semibold text-[#f5d08a] flex items-center gap-1.5 transition cursor-pointer shrink-0"
-                      title="QR"
-                    >
-                      <QrCode className="w-4 h-4" />
-                    </button>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => switchView('tango')}
-                    className="tango-glow-tab w-full py-3 px-4 rounded-2xl text-[#fff5db] text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition cursor-pointer"
-                  >
-                    <Download className="w-4 h-4 text-amber-300" />
-                    <span>
-                      {isAr
-                        ? 'افتح صفحة التحميل والروابط وفريق الإدارة'
-                        : 'Open Download, Links & Team Page'}
-                    </span>
-                  </button>
-                </div>
-              </VipSpotlightCard>
-            </div>
-          </div>
-        </div>
-      </section>
-      </>
-      )}
-
-      {/* =====================================================================
-          7. MINIMALIST EXECUTIVE FOOTER
-         ===================================================================== */}
-      <footer className="py-8 bg-[#000000] border-t border-white/[0.08]">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#86868b]">
-          <div className="flex items-center gap-2.5">
+      <footer className="py-6 bg-[#000000] border-t border-white/[0.08]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-[11px] sm:text-xs text-[#86868b] text-center sm:text-start">
+          <div className="flex items-center gap-2">
             <img
               src="/assets/legends_official_3d.webp"
               alt="Legends"
               loading="lazy"
-              className="w-6 h-6 object-contain"
+              className="w-5 h-5 object-contain"
             />
             <span>
               {isAr
@@ -1944,15 +1673,13 @@ export function MonoformSite() {
           </div>
           <div>
             {isAr
-              ? 'انضمام مجاني 100% · للبالغين (+18 فقط) · تُعتمد كافة الأنظمة عبر الإدارة'
+              ? 'انضمام مجاني 100% · للبالغين (+18 فقط)'
               : '100% Free Onboarding · Adults 18+ Only'}
           </div>
         </div>
       </footer>
 
-      {/* =====================================================================
-          FLOATING WHATSAPP + LAZY-LOADED AI CONCIERGE
-         ===================================================================== */}
+      {/* FLOATING WHATSAPP + LAZY AI CONCIERGE */}
       <a
         href={`https://wa.me/201069560025?text=${encodeURIComponent(
           'السلام عليكم، أرغب في الاستفسار والانضمام لوكالة الأساطير (Legends Agency)'
@@ -1961,9 +1688,9 @@ export function MonoformSite() {
         rel="noopener noreferrer"
         aria-label="WhatsApp"
         style={{ bottom: 'calc(1rem + env(safe-area-inset-bottom, 0px))' }}
-        className="fixed right-4 sm:right-6 z-40 w-12 h-12 rounded-full bg-[#111f17] hover:bg-[#183022] border border-[#25D366]/50 shadow-[0_8px_24px_rgba(0,0,0,0.75)] flex items-center justify-center transition-transform hover:scale-105 active:scale-95"
+        className="fixed right-3.5 sm:right-6 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#111f17] hover:bg-[#183022] border border-[#25D366]/50 shadow-[0_8px_24px_rgba(0,0,0,0.75)] flex items-center justify-center transition-transform hover:scale-105 active:scale-95"
       >
-        <BrandIcons.WhatsApp className="w-6 h-6" />
+        <BrandIcons.WhatsApp className="w-5 h-5 sm:w-6 sm:h-6" />
       </a>
 
       {mountAIWidget && (
@@ -1973,79 +1700,78 @@ export function MonoformSite() {
       )}
 
       {/* =====================================================================
-          ON-DEMAND LIGHTWEIGHT MODALS (ZERO FINANCIAL FIGURES EXPOSED)
+          ON-DEMAND COMPACT MODALS
          ===================================================================== */}
-      {/* 1. XENA LIVE ACTIVITY LEVELS MODAL */}
       {xenaDetailsOpen && (
         <div
-          className="fixed inset-0 z-[100] bg-black/90 flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 z-[100] bg-black/90 flex items-center justify-center p-3.5 overflow-y-auto"
           onClick={() => setXenaDetailsOpen(false)}
         >
           <div
-            className="vip-card relative max-w-lg w-full p-6 sm:p-7 space-y-5"
+            className="vip-card relative max-w-md w-full p-4.5 sm:p-6 space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl overflow-hidden border border-white/15">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-xl overflow-hidden border border-white/15">
                   <BrandIcons.Xena className="w-full h-full" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-white">
-                    {isAr ? 'مستويات النشاط والتأهيل — زينا لايف' : 'Xena Live Activity Tiers'}
+                  <h3 className="text-sm sm:text-base font-bold text-white">
+                    {isAr ? 'مستويات النشاط — زينا لايف' : 'Xena Live Activity Tiers'}
                   </h3>
-                  <p className="text-xs text-[#86868b]">
-                    {isAr ? 'الغرف الصوتية الرسمية · وكالة الأساطير' : 'Official Voice Rooms'}
+                  <p className="text-[11px] text-[#86868b]">
+                    {isAr ? 'الغرف الصوتية الرسمية' : 'Official Voice Rooms'}
                   </p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setXenaDetailsOpen(false)}
-                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer"
+                className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer"
               >
-                <X className="w-4 h-4" />
+                <X className="w-3.5 h-3.5" />
               </button>
             </div>
 
-            <div className="space-y-2.5">
+            <div className="space-y-2">
               {[
                 {
                   tAr: 'المستوى التأسيسي (40 ساعة / 18 يوم)',
-                  dAr: 'تفعيل شارة المذيع الرسمي + متابعة وتوجيه أسبوعي.',
+                  dAr: 'تفعيل شارة المذيع الرسمي + متابعة أسبوعية.',
                   tEn: 'Starter Tier (40 hrs / 18 days)',
                   dEn: 'Official host badge activation + weekly coaching.',
                 },
                 {
                   tAr: 'المستوى الاحترافي (55 ساعة / 20 يوم)',
-                  dAr: 'إدارة غرفة صوتية احترافية + جدولة جولات PK رسمية.',
+                  dAr: 'إدارة غرفة صوتية + جدولة جولات PK رسمية.',
                   tEn: 'Pro Host Tier (55 hrs / 20 days)',
-                  dEn: 'Voice room growth management + scheduled PK battles.',
+                  dEn: 'Voice room growth + scheduled PK battles.',
                 },
                 {
                   tAr: 'نخبة الأساطير VIP (70 ساعة / 22 يوم)',
-                  dAr: 'أولوية الترويج والتصدر في الفعاليات + رعاية VIP كاملة.',
+                  dAr: 'أولوية الترويج والتصدر + رعاية VIP كاملة.',
                   tEn: 'VIP Star Tier (70 hrs / 22 days)',
-                  dEn: 'Priority promotion in official events + full VIP support.',
+                  dEn: 'Priority promotion + full VIP support.',
                 },
               ].map((tier, i) => (
-                <div key={i} className="p-3.5 rounded-2xl bg-black/60 border border-white/[0.08]">
-                  <div className="text-xs sm:text-sm font-bold text-[#f5d08a]">
+                <div key={i} className="p-3 rounded-xl bg-black/60 border border-white/[0.08]">
+                  <div className="text-xs font-bold text-[#f5d08a]">
                     {isAr ? tier.tAr : tier.tEn}
                   </div>
-                  <div className="text-xs text-[#a1a1a6] mt-0.5">
+                  <div className="text-[11px] text-[#a1a1a6] mt-0.5">
                     {isAr ? tier.dAr : tier.dEn}
                   </div>
                 </div>
               ))}
             </div>
 
-            <div className="p-3 rounded-xl bg-[#d4af37]/10 border border-[#d4af37]/25 text-xs text-[#f5d08a] flex items-center gap-2">
-              <Lock className="w-4 h-4 shrink-0" />
+            <div className="p-2.5 rounded-xl bg-[#d4af37]/10 border border-[#d4af37]/25 text-[11px] text-[#f5d08a] flex items-center gap-2">
+              <Lock className="w-3.5 h-3.5 shrink-0" />
               <span>
                 {isAr
-                  ? 'يتم توضيح تفاصيل التارجت والمكافآت مباشرة عبر إدارة الوكالة عند التسجيل.'
-                  : 'Target and reward details are shared directly by Management upon registration.'}
+                  ? 'تُوضح تفاصيل التارجت والمكافآت مباشرة عبر الإدارة عند التسجيل.'
+                  : 'Reward details are shared directly by Management upon registration.'}
               </span>
             </div>
 
@@ -2055,7 +1781,7 @@ export function MonoformSite() {
                 setXenaDetailsOpen(false);
                 choosePlatformAndApply('xena');
               }}
-              className="w-full py-3 rounded-2xl bg-[#f5f5f7] hover:bg-white text-black text-xs sm:text-sm font-bold cursor-pointer"
+              className="w-full py-2.5 rounded-xl bg-[#f5f5f7] hover:bg-white text-black text-xs font-bold cursor-pointer"
             >
               {isAr ? 'قدّم الآن في زينا لايف' : 'Apply Now for Xena Live'}
             </button>
@@ -2063,55 +1789,53 @@ export function MonoformSite() {
         </div>
       )}
 
-      {/* 2. OFFICIAL QR MODAL */}
       {qrModalOpen && (
         <div
           className="fixed inset-0 z-[100] bg-black/90 flex items-center justify-center p-4"
           onClick={() => setQrModalOpen(false)}
         >
           <div
-            className="vip-card relative max-w-sm w-full p-5 text-center space-y-3"
+            className="vip-card relative max-w-xs w-full p-4 text-center space-y-3"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setQrModalOpen(false)}
-              className="absolute top-4 left-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer"
+              className="absolute top-3.5 left-3.5 w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer"
             >
-              <X className="w-4 h-4" />
+              <X className="w-3.5 h-3.5" />
             </button>
-            <div className="text-sm font-bold text-white pt-1">
+            <div className="text-xs font-bold text-white pt-1">
               {isAr ? 'رمز QR الرسمي — وكالة الأساطير' : 'Official Legends Agency QR'}
             </div>
             <img
               src="/assets/legends_qr_official.webp"
               alt="Legends QR"
-              className="w-full h-auto rounded-2xl border border-white/10"
+              className="w-full h-auto rounded-xl border border-white/10"
             />
           </div>
         </div>
       )}
 
-      {/* 3. YOUTUBE VIDEO MODAL (ON-DEMAND ONLY) */}
       {activeVideo && (
         <div
           className="fixed inset-0 z-[100] bg-black/92 flex items-center justify-center p-4"
           onClick={() => setActiveVideo(null)}
         >
           <div
-            className="vip-card relative w-full max-w-sm overflow-hidden"
+            className="vip-card relative w-full max-w-xs sm:max-w-sm overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
+            <div className="flex items-center justify-between px-3.5 py-2.5 border-b border-white/10">
               <span className="text-xs font-bold text-white">
                 {isAr ? activeVideo.titleAr : activeVideo.titleEn}
               </span>
               <button
                 type="button"
                 onClick={() => setActiveVideo(null)}
-                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer"
+                className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer"
               >
-                <X className="w-4 h-4" />
+                <X className="w-3.5 h-3.5" />
               </button>
             </div>
             <div className="aspect-[9/16] w-full bg-black">
